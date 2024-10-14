@@ -9,7 +9,7 @@ void default_constants();
 
 void auton_pos_1();
 void turn_test();
-void swing_test();
+void six_point_auton();
 void full_test();
 void odom_test();
 void tank_odom_test();

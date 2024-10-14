@@ -195,7 +195,7 @@ hook_out();
  * Should swing in a fun S shape.
  */
  
-void swing_test(){
+void six_point_auton(){
   //Facing the field, this code runs on the left side. It scores 2 rings on 2 stakes. 
 //Preload is in the chain
 bouncing_intake_up(); 
@@ -220,7 +220,7 @@ chain_ring_up();
 wait(1.25,seconds);
 chain_stop();
 chassis.drive_distance(10);
-//Outtaked and rammed into the stake
+//Outtaked into the stake
 chassis.right_swing_to_angle(120);
 hook_out(); 
 chassis.drive_distance(-26);

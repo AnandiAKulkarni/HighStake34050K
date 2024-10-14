@@ -178,16 +178,16 @@ void autonomous(void) {
   auto_started = true;
   switch(current_auton_selection){ 
     case 0:
-      swing_test();
+      six_point_auton();
       break;
     case 1:         
-      swing_test();
+      six_point_auton();
       break;
     case 2:
-     swing_test();
+     six_point_auton();
       break;
     case 3:
-      swing_test();
+      six_point_auton();
       break;
     case 4:
       full_test();
