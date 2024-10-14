@@ -194,7 +194,7 @@ hook_out();
 /**
  * Should swing in a fun S shape.
  */
-
+ 
 void swing_test(){
   //Facing the field, this code runs on the left side. It scores 2 rings on 2 stakes. 
 //Preload is in the chain
