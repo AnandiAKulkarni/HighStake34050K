@@ -117,26 +117,28 @@ void odom_constants(){
  * The expected behavior is to return to the start position.
  */
 
-void auton_pos_1(){
-  hook_in(); //hook out
-  chassis.drive_distance(-5);
-  chassis.turn_to_angle(30);
+void three_point_auton_left(){ //Slot 5
+  set_drive_velocity(60);
+  hook_out();
+  chassis.drive_distance(-8);
+  chassis.turn_to_angle(330);
   wait(0.1,seconds);
-  chassis.drive_distance(-21);
-  hook_out(); //hook in
+  chassis.drive_distance(-16);
+  set_drive_velocity(30);
+  chassis.drive_distance(-5);
+  hook_in(); //hook in
   wait(0.5,seconds);
 // Shove ring on the stake
   chain_ring_up();
-  wait(1,seconds);
+  wait(2,seconds);
   chain_stop();
-//Push ring is down.
-  chain_ring_down();
-  wait(0.5,seconds);
-  chain_stop();
+  hook_out();
+
   //take stake out
   //Touch central structure
   chassis.turn_to_angle(45);
-  hook_in(); //hook out
+  chassis.drive_distance(-15);
+  hook_out(); //hook out
   wait(0.5,seconds);
   //hook_out()
   chassis.drive_stop(coast);
@@ -147,7 +149,7 @@ void auton_pos_1(){
  * The expected behavior is to return to the start angle, after making a complete turn.
  */
 
-void turn_test(){
+void six_point_auton_right(){  //
 //Facing the field, this code runs on the right side. It scores 2 rings on 2 stakes. 
 //Preload is in the chain
 bouncing_intake_up(); 
@@ -195,7 +197,7 @@ hook_out();
  * Should swing in a fun S shape.
  */
  
-void six_point_auton(){
+void six_point_auton_left(){
   //Facing the field, this code runs on the left side. It scores 2 rings on 2 stakes. 
 //Preload is in the chain
 bouncing_intake_up(); 
@@ -211,7 +213,7 @@ chassis.drive_distance(-8);
 //Top 1st ring is in intake
 set_drive_velocity(90);
 intake_stop();
-chassis.drive_distance(15);
+chassis.drive_distance(14.8);//used to be 15
 wait(0.2,seconds);
 chassis.right_swing_to_angle(316);//May need to change left swing to right. Flipped the angles.          
 chassis.drive_distance(-14.2);
@@ -223,8 +225,9 @@ chassis.drive_distance(10);
 //Outtaked into the stake
 chassis.right_swing_to_angle(120);
 hook_out(); 
-chassis.drive_distance(-26);
+chassis.drive_distance(-23);
 set_drive_velocity(30);
+chassis.left_swing_to_angle(115);
 chassis.drive_distance(-5);
 wait(0.1,seconds);
 hook_in(); 
@@ -245,13 +248,51 @@ hook_out();
  * A little of this, a little of that; it should end roughly where it started.
  */
 
-void full_test(){
-  chassis.drive_distance(24);
-  chassis.turn_to_angle(-45);
-  chassis.drive_distance(-36);
-  chassis.right_swing_to_angle(-90);
-  chassis.drive_distance(24);
+void skills(){
+  set_drive_velocity(80);
+  chain_ring_up();
+  wait(2,seconds);
+  chain_stop();
+  //Preload scored on alliance stake
+  chassis.drive_distance(22);
+  chassis.turn_to_angle(65);
+  hook_out();
+  chassis.drive_distance(-15);
+  set_drive_velocity(30);
+  chassis.drive_distance(-5);
+  hook_in();
+  wait(0.2,seconds);
+  //Grabbed onto mogo
+  set_drive_velocity(80);
+  chassis.turn_to_angle(269);
+  intake_ring_in();
+  chain_ring_up();
+  chassis.drive_distance(19);
+  set_drive_velocity(50);
+  chassis.drive_distance(5);
+  wait(0.5,seconds);
+  //Intaked 1st red ring, now scoring onto mogo
+  chassis.turn_to_angle(45);
+  chassis.drive_distance(-22);
+  chain_stop();
+  intake_stop();
+  hook_out();
+  //realease stake into corner
+  chassis.drive_distance(10);
   chassis.turn_to_angle(0);
+  intake_ring_in();
+  chassis.drive_distance(40);
+  chassis.turn_to_angle(18);
+  chassis.drive_distance(60);
+  chassis.turn_to_angle(240);
+  chassis.drive_distance(-13);
+  set_drive_velocity(30);
+  hook_out();
+  chassis.drive_distance(-5);
+  hook_in();
+  //Traveled to and grabbed mogo with no blue ring
+
+
 }
 
 /**
@@ -261,16 +302,7 @@ void full_test(){
  */
 
 void odom_test(){
-  chassis.set_coordinates(0, 0, 0);
-  while(1){
-    Brain.Screen.clearScreen();
-    Brain.Screen.printAt(5,20, "X: %f", chassis.get_X_position());
-    Brain.Screen.printAt(5,40, "Y: %f", chassis.get_Y_position());
-    Brain.Screen.printAt(5,60, "Heading: %f", chassis.get_absolute_heading());
-    Brain.Screen.printAt(5,80, "ForwardTracker: %f", chassis.get_ForwardTracker_position());
-    Brain.Screen.printAt(5,100, "SidewaysTracker: %f", chassis.get_SidewaysTracker_position());
-    task::sleep(20);
-  }
+  
 }
 
 /**

@@ -1,7 +1,7 @@
 {
 	"project": {
 		"name": "JAR-Template",
-		"slot": 4,
+		"slot": 5,
 		"description": "Empty V5 C++ Project",
 		"platform": "V5",
 		"creationDate": "Sun, 22 Sep 2024 23:54:34 GMT",

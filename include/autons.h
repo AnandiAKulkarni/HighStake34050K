@@ -7,10 +7,10 @@ extern Drive chassis;
 
 void default_constants();
 
-void auton_pos_1();
-void turn_test();
-void six_point_auton();
-void full_test();
+void three_point_auton_left();
+void six_point_auton_right();
+void six_point_auton_left();
+void skills();
 void odom_test();
 void tank_odom_test();
 void holonomic_odom_test();

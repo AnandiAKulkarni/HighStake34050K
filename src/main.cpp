@@ -178,19 +178,19 @@ void autonomous(void) {
   auto_started = true;
   switch(current_auton_selection){ 
     case 0:
-      six_point_auton();
+      three_point_auton_left();
       break;
     case 1:         
-      six_point_auton();
+      three_point_auton_left();
       break;
     case 2:
-     six_point_auton();
+      three_point_auton_left();
       break;
     case 3:
-      six_point_auton();
+      three_point_auton_left();
       break;
     case 4:
-      full_test();
+      skills();
       break;
     case 5:
       odom_test();
