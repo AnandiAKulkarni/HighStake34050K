@@ -11,7 +11,7 @@ void three_point_auton_left();
 void six_point_auton_right();
 void six_point_auton_left();
 void skills();
-void odom_test();
+void three_point_auton_right();
 void tank_odom_test();
 void holonomic_odom_test();
 void intake_ring_in();

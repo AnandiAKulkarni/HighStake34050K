@@ -113,9 +113,8 @@ void odom_constants(){
   chassis.drive_min_voltage = 0;
 }
 
-/**
- * The expected behavior is to return to the start position.
- */
+
+
 
 void three_point_auton_left(){ //Slot 5
   set_drive_velocity(60);
@@ -149,7 +148,7 @@ void three_point_auton_left(){ //Slot 5
  * The expected behavior is to return to the start angle, after making a complete turn.
  */
 
-void six_point_auton_right(){  //
+void six_point_auton_right(){  //slot 3
 //Facing the field, this code runs on the right side. It scores 2 rings on 2 stakes. 
 //Preload is in the chain
 bouncing_intake_up(); 
@@ -197,10 +196,11 @@ hook_out();
  * Should swing in a fun S shape.
  */
  
-void six_point_auton_left(){
+void six_point_auton_left(){ //slot 4
   //Facing the field, this code runs on the left side. It scores 2 rings on 2 stakes. 
 //Preload is in the chain
 bouncing_intake_up(); 
+wait(0.2,seconds);
 intake_ring_in();
 chassis.drive_distance(5);
 set_drive_velocity(30);
@@ -213,10 +213,10 @@ chassis.drive_distance(-8);
 //Top 1st ring is in intake
 set_drive_velocity(90);
 intake_stop();
-chassis.drive_distance(14.8);//used to be 15
+chassis.drive_distance(15.5);//used to be 15
 wait(0.2,seconds);
-chassis.right_swing_to_angle(316);//May need to change left swing to right. Flipped the angles.          
-chassis.drive_distance(-14.2);
+chassis.turn_to_angle(315);//May need to change left swing to right. Flipped the angles.          
+chassis.drive_distance(-11);
 //Go in front of alliance stake
 chain_ring_up();
 wait(1.25,seconds);
@@ -248,7 +248,7 @@ hook_out();
  * A little of this, a little of that; it should end roughly where it started.
  */
 
-void skills(){
+void skills(){ //Slot 2
   set_drive_velocity(80);
   chain_ring_up();
   wait(2,seconds);
@@ -301,7 +301,31 @@ void skills(){
  * see if the coordinates increase like you'd expect.
  */
 
-void odom_test(){
+void three_point_auton_right(){ //slot 6
+  set_drive_velocity(60);
+  hook_out();
+  chassis.drive_distance(-8);
+  chassis.turn_to_angle(30);
+  wait(0.1,seconds);
+  chassis.drive_distance(-16);
+  set_drive_velocity(30);
+  chassis.drive_distance(-5);
+  hook_in(); //hook in
+  wait(0.5,seconds);
+// Shove ring on the stake
+  chain_ring_up();
+  wait(2,seconds);
+  chain_stop();
+  hook_out();
+
+  //take stake out
+  //Touch central structure
+  chassis.turn_to_angle(315);
+  chassis.drive_distance(-15);
+  hook_out(); //hook out
+  wait(0.5,seconds);
+  //hook_out()
+  chassis.drive_stop(coast);
   
 }
 
