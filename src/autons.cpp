@@ -203,32 +203,32 @@ bouncing_intake_up();
 intake_ring_in();
 chassis.drive_distance(5);
 set_drive_velocity(5);
-chassis.drive_distance(5);
+chassis.drive_distance(6);
 wait(0.3,seconds);
 set_drive_velocity(90);
 wait(0.1,seconds);
 bouncing_intake_down();
 set_drive_velocity(30);
-chassis.drive_distance(-8);
+chassis.drive_distance(-9);
 //Top 1st ring is in intake
 set_drive_velocity(90);
 intake_stop();
 chassis.drive_distance(15.5);//used to be 15
 wait(0.2,seconds);
 chassis.turn_to_angle(315);//May need to change left swing to right. Flipped the angles.          
-chassis.drive_distance(-10.9);
+chassis.drive_distance(-10.5);
 //Go in front of alliance stake
 chain_ring_up();
 wait(1.25,seconds);
 chain_stop();
 chassis.drive_distance(10);
 //Outtaked into the stake
-chassis.turn_to_angle(95);
+chassis.turn_to_angle(90);
 hook_out(); 
-chassis.drive_distance(-20);
-set_drive_velocity(30);
+chassis.drive_distance(-24);
+set_drive_velocity(10);
 //chassis.turn_to_angle(120);
-chassis.drive_distance(-9);
+chassis.drive_distance(-5);
 wait(0.1,seconds);
 hook_in(); 
 //grab the mobile stake
@@ -236,6 +236,8 @@ chain_ring_up();
 intake_ring_in();
 wait(2.5,seconds);
 hook_out(); 
+chain_stop();
+chassis.drive_distance(4);
 //Put ring on stake and let go of stake
 }
 
