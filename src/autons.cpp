@@ -200,11 +200,11 @@ void six_point_auton_left(){ //slot 4
   //Facing the field, this code runs on the left side. It scores 2 rings on 2 stakes. 
 //Preload is in the chain
 bouncing_intake_up(); 
-wait(0.2,seconds);
 intake_ring_in();
 chassis.drive_distance(5);
-set_drive_velocity(30);
+set_drive_velocity(5);
 chassis.drive_distance(5);
+wait(0.3,seconds);
 set_drive_velocity(90);
 wait(0.1,seconds);
 bouncing_intake_down();
@@ -216,30 +216,25 @@ intake_stop();
 chassis.drive_distance(15.5);//used to be 15
 wait(0.2,seconds);
 chassis.turn_to_angle(315);//May need to change left swing to right. Flipped the angles.          
-chassis.drive_distance(-11);
+chassis.drive_distance(-10.9);
 //Go in front of alliance stake
 chain_ring_up();
 wait(1.25,seconds);
 chain_stop();
 chassis.drive_distance(10);
 //Outtaked into the stake
-chassis.right_swing_to_angle(120);
+chassis.turn_to_angle(95);
 hook_out(); 
-chassis.drive_distance(-23);
+chassis.drive_distance(-20);
 set_drive_velocity(30);
-chassis.left_swing_to_angle(115);
-chassis.drive_distance(-5);
+//chassis.turn_to_angle(120);
+chassis.drive_distance(-9);
 wait(0.1,seconds);
 hook_in(); 
-wait(0.1,seconds);
-hook_out();
-wait(0.1,seconds);
-chassis.drive_distance(-1.5);
-hook_in();
 //grab the mobile stake
 chain_ring_up();
 intake_ring_in();
-wait(4,seconds);
+wait(2.5,seconds);
 hook_out(); 
 //Put ring on stake and let go of stake
 }
