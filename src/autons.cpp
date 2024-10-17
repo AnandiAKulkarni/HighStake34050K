@@ -279,22 +279,23 @@ void skills(){ //Slot 2
   chassis.turn_to_angle(45);
   chassis.drive_distance(-9);
   set_drive_velocity(10);
-  chassis.drive_distance(-5);
+  chassis.drive_distance(-6);
   chain_stop();
   intake_stop();
   chain_ring_down();
   wait(0.4,seconds);
   chain_stop();
+  ChainMotor.stop();
   hook_out();
   wait(0.2,seconds);
   //realeased stake into corner
   set_drive_velocity(80);
-  chassis.drive_distance(14);
+  chassis.drive_distance(15);
   chassis.turn_to_angle(0);
   intake_ring_in();
   chassis.drive_distance(25);//used to be 40
   chassis.turn_to_angle(18);
-  chassis.drive_distance(50); //used to be 50
+  chassis.drive_distance(46); //used to be 50
   chassis.turn_to_angle(240);
   chassis.drive_distance(-20);
   set_drive_velocity(30);
@@ -304,9 +305,7 @@ void skills(){ //Slot 2
   //Traveled to and grabbed mogo with no blue ring
   set_drive_velocity(80);
   wait(0.2,seconds);
-  chassis.drive_distance(25);
-  set_drive_velocity(20);
-  chassis.turn_to_angle(95);
+  chassis.turn_to_angle(105);
   chassis.drive_distance(-15);
   chassis.turn_to_angle(115);
   wait(0.2,seconds);
