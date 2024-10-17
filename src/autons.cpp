@@ -255,7 +255,7 @@ void skills(){ //Slot 2
   wait(2,seconds);
   chain_stop();
   //Preload scored on alliance stake
-  chassis.drive_distance(22);
+  chassis.drive_distance(21.5);
   chassis.turn_to_angle(65);
   hook_out();
   chassis.drive_distance(-15);
@@ -263,35 +263,67 @@ void skills(){ //Slot 2
   chassis.drive_distance(-5);
   hook_in();
   wait(0.2,seconds);
-  //Grabbed onto mogo
+  //Grabbed onto 1st mogo
   set_drive_velocity(80);
   chassis.turn_to_angle(269);
   intake_ring_in();
   chain_ring_up();
-  chassis.drive_distance(19);
+  chassis.drive_distance(22);
   set_drive_velocity(50);
-  chassis.drive_distance(5);
-  wait(0.5,seconds);
+  chassis.drive_distance(6);
+  wait(1,seconds);
   //Intaked 1st red ring, now scoring onto mogo
+  chassis.drive_distance(-20);
+  chassis.turn_to_angle(91);
+  chassis.drive_distance(-20);
   chassis.turn_to_angle(45);
-  chassis.drive_distance(-22);
+  chassis.drive_distance(-14);
   chain_stop();
   intake_stop();
   hook_out();
-  //realease stake into corner
-  chassis.drive_distance(10);
+  //realeased stake into corner
+  chassis.drive_distance(14);
   chassis.turn_to_angle(0);
   intake_ring_in();
-  chassis.drive_distance(40);
+  chassis.drive_distance(25);//used to be 40
   chassis.turn_to_angle(18);
-  chassis.drive_distance(60);
+  chassis.drive_distance(57);
   chassis.turn_to_angle(240);
-  chassis.drive_distance(-13);
+  chassis.drive_distance(-20);
   set_drive_velocity(30);
   hook_out();
-  chassis.drive_distance(-5);
+  chassis.drive_distance(-10);
   hook_in();
   //Traveled to and grabbed mogo with no blue ring
+  set_drive_velocity(80);
+  wait(0.2,seconds);
+  chassis.drive_distance(25);
+  set_drive_velocity(20);
+  chassis.turn_to_angle(95);
+  chassis.drive_distance(-15);
+  chassis.turn_to_angle(115);
+  wait(0.2,seconds);
+  chassis.turn_to_angle(75);
+  wait(0.2,seconds);
+  chassis.turn_to_angle(95);
+  chassis.drive_distance(-10);
+  chassis.turn_to_angle(135);
+  set_drive_velocity(80);
+  chassis.drive_distance(-6);
+  hook_out();
+  wait(0.3,seconds);
+  chassis.drive_distance(15);
+  //shoved mogo #2 into corner and backed out
+  chassis.turn_to_angle(270);
+  chassis.drive_distance(-40);
+  chassis.turn_to_angle(300);
+  
+
+
+  
+  
+  
+
 
 
 }
