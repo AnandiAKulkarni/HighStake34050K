@@ -277,10 +277,15 @@ void skills(){ //Slot 2
   chassis.turn_to_angle(91);
   chassis.drive_distance(-20);
   chassis.turn_to_angle(45);
-  chassis.drive_distance(-14);
+  chassis.drive_distance(-9);
+  set_drive_velocity(20);
+  chassis.drive_distance(-5);
   chain_stop();
   intake_stop();
+  chain_ring_down();
+  wait(0.4,seconds);
   hook_out();
+  wait(0.2,seconds);
   //realeased stake into corner
   chassis.drive_distance(14);
   chassis.turn_to_angle(0);
