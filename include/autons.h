@@ -27,4 +27,5 @@ void bouncing_intake_down();
 void hook_control();
 void set_drive_velocity();
 void velocity_variable();
-
+void four_point_auton_left();
+void four_point_auton_right();

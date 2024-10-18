@@ -116,6 +116,94 @@ void odom_constants(){
 
 
 
+void four_point_auton_left(){ //Slot 7
+  set_drive_velocity(60);
+  hook_out();
+  chassis.drive_distance(-8);
+  chassis.turn_to_angle(330);
+  wait(0.1,seconds);
+  chassis.drive_distance(-16);
+  set_drive_velocity(30);
+  chassis.drive_distance(-5);
+  hook_in(); //hook in
+  wait(0.5,seconds);
+// Shove ring on the stake
+  chain_ring_up();
+  wait(2,seconds);
+  chain_stop();
+//Pick up ring 2
+  chassis.drive_distance(-3);
+  chassis.turn_to_angle(90);
+  bouncing_intake_up();
+  intake_ring_out();
+  chassis.drive_distance(24);
+  chassis.drive_distance(-10);
+  bouncing_intake_down();
+  intake_ring_in();
+  chassis.drive_distance(15);
+  wait(1,seconds);
+  chain_ring_up();
+  wait(1.5,seconds);
+  chassis.drive_distance(-27);
+  chain_stop();
+  intake_stop();
+  hook_out();
+
+  //take stake out
+  //Touch central structure
+  chassis.turn_to_angle(45);
+  chassis.drive_distance(-15);
+  hook_out(); //hook out
+  wait(0.5,seconds);
+  //hook_out()
+  chassis.drive_stop(coast);
+  
+}
+
+void four_point_auton_right(){ //Slot 8
+  set_drive_velocity(60);
+  hook_out();
+  chassis.drive_distance(-8);
+  chassis.turn_to_angle(30);
+  wait(0.1,seconds);
+  chassis.drive_distance(-16);
+  set_drive_velocity(30);
+  chassis.drive_distance(-5);
+  hook_in(); //hook in
+  wait(0.5,seconds);
+// Shove ring on the stake
+  chain_ring_up();
+  wait(2,seconds);
+  chain_stop();
+//Pick up ring 2
+  chassis.drive_distance(-3);
+  chassis.turn_to_angle(270);
+  bouncing_intake_up();
+  intake_ring_out();
+  chassis.drive_distance(24);
+  chassis.drive_distance(-10);
+  bouncing_intake_down();
+  intake_ring_in();
+  chassis.drive_distance(15);
+  wait(1,seconds);
+  chain_ring_up();
+  wait(1.5,seconds);
+  chassis.drive_distance(-27);
+  chain_stop();
+  intake_stop();
+  hook_out();
+
+  //take stake out
+  //Touch central structure
+  chassis.turn_to_angle(315);
+  chassis.drive_distance(-15);
+  hook_out(); //hook out
+  wait(0.5,seconds);
+  //hook_out()
+  chassis.drive_stop(coast);
+  
+}
+
 void three_point_auton_left(){ //Slot 5
   set_drive_velocity(60);
   hook_out();
@@ -156,11 +244,17 @@ void six_point_auton_right(){  //slot 3
 bouncing_intake_up(); 
 intake_ring_in();
 chassis.drive_distance(5);
-set_drive_velocity(5);
+//Attempt to drive at slow velocity
+set_drive_velocity(1);
+LeftFront.spinFor(0.5, turns);
+LeftMiddle.spinFor(0.5,turns);
+LeftBack.spinFor(0.5, turns);
+RightFront.spinFor(0.5, turns);
+RightMiddle.spinFor(0.5,turns);
+RightBack.spinFor(0.5, turns);
+//
 chassis.drive_distance(6);
-wait(0.3,seconds);
-set_drive_velocity(90);
-wait(0.1,seconds);
+wait(0.4,seconds);
 bouncing_intake_down();
 set_drive_velocity(30);
 chassis.drive_distance(-9);
@@ -169,7 +263,7 @@ set_drive_velocity(90);
 intake_stop();
 chassis.drive_distance(15.5);//used to be 15
 wait(0.2,seconds);
-chassis.turn_to_angle(45);//May need to change left swing to right. Flipped the angles.          
+chassis.turn_to_angle(47);//changed to angle 47 from 45
 chassis.drive_distance(-10.7);
 //Go in front of alliance stake
 chain_ring_up();
@@ -329,15 +423,6 @@ void skills(){ //Slot 2
   set_drive_velocity(20);
   chassis.drive_distance(-5);
   hook_in();
-
-
-
-  
-  
-  
-
-
-
 }
 
 /**
