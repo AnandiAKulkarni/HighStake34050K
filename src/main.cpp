@@ -193,13 +193,13 @@ void autonomous(void) {
       skills();
       break;
     case 5:
-      three_point_auton_right();
+      skills();
       break;
     case 6:
-      tank_odom_test();
+      skills();
       break;
     case 7:
-      holonomic_odom_test();
+      skills();
       break;
  }
 }

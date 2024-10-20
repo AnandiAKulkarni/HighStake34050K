@@ -243,17 +243,7 @@ void six_point_auton_right(){  //slot 3
 //Preload is in the chain
 bouncing_intake_up(); 
 intake_ring_in();
-chassis.drive_distance(5);
-//Attempt to drive at slow velocity
-set_drive_velocity(1);
-LeftFront.spinFor(0.5, turns);
-LeftMiddle.spinFor(0.5,turns);
-LeftBack.spinFor(0.5, turns);
-RightFront.spinFor(0.5, turns);
-RightMiddle.spinFor(0.5,turns);
-RightBack.spinFor(0.5, turns);
-//
-chassis.drive_distance(6);
+chassis.drive_distance(11);
 wait(0.4,seconds);
 bouncing_intake_down();
 set_drive_velocity(30);
@@ -352,9 +342,10 @@ void skills(){ //Slot 2
   chassis.drive_distance(21.5);
   chassis.turn_to_angle(65);
   hook_out();
-  chassis.drive_distance(-15);
+  chassis.drive_distance(-18);
   set_drive_velocity(30);
-  chassis.drive_distance(-5);
+  chassis.turn_to_angle(30);
+  chassis.drive_distance(-2);
   hook_in();
   wait(0.2,seconds);
   //Grabbed onto 1st mogo
@@ -390,7 +381,7 @@ void skills(){ //Slot 2
   chassis.drive_distance(25);//used to be 40
   chassis.turn_to_angle(18);
   chassis.drive_distance(48); //used to be 50
-  chassis.turn_to_angle(240);
+  chassis.turn_to_angle(230);
   chassis.drive_distance(-20);
   set_drive_velocity(30);
   hook_out();
@@ -416,13 +407,26 @@ void skills(){ //Slot 2
   //shoved mogo #2 into corner and backed out
   chassis.turn_to_angle(270);
   chassis.drive_distance(-40);
-  chassis.turn_to_angle(300);
-  chassis.drive_distance(-6);
-  chassis.turn_to_angle(30);
-  chassis.drive_distance(-25);
-  set_drive_velocity(20);
-  chassis.drive_distance(-5);
+  chassis.turn_to_angle(240);
+  chassis.drive_distance(-35);
   hook_in();
+  chassis.turn_to_angle(270);
+  chassis.drive_distance(-20);
+  chassis.turn_to_angle(255);
+  wait(0.2,seconds);
+  chassis.turn_to_angle(285);
+  wait(0.2,seconds);
+  chassis.turn_to_angle(270);
+  chassis.drive_distance(-10);
+  chassis.turn_to_angle(225);
+  chassis.drive_distance(-5);
+  hook_out();
+  chain_ring_down();
+  wait(0.4,seconds);
+  chain_stop();
+  chassis.drive_distance(25);
+
+
 }
 
 /**
