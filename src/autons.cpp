@@ -160,6 +160,7 @@ void four_point_auton_left(){ //Slot 7
   
 }
 
+// shoves 2 rings on a single mobile stake
 void four_point_auton_right(){ //Slot 8
   set_drive_velocity(60);
   hook_out();
