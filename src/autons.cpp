@@ -235,6 +235,7 @@ void three_point_auton_left(){ //Slot 5
 
 /**
  * The expected behavior is to return to the start angle, after making a complete turn.
+ * This will be used for blue only.
  */
 
 void six_point_auton_right(){  //slot 3
