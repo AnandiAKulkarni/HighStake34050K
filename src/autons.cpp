@@ -1,15 +1,14 @@
 #include "vex.h"
 
-void set_drive_velocity(int velocity_variable)
+void set_drive_velocity(double velocity_variable)
 {
-LeftMiddle.setVelocity(velocity_variable, percent);
-LeftBack.setVelocity(velocity_variable, percent);
-LeftFront.setVelocity(velocity_variable, percent);
-RightMiddle.setVelocity(velocity_variable, percent);
-RightBack.setVelocity(velocity_variable, percent);
-RightFront.setVelocity(velocity_variable, percent);
-//setMotor(Motor.LeftMiddle, 50, Motor.Direction.Forward );
-
+chassis.drive_with_voltage(6, 6);
+// LeftMiddle.setVelocity(velocity_variable, pct);
+// LeftBack.setVelocity(velocity_variable, pct);
+// LeftFront.setVelocity(velocity_variable, pct);
+// RightMiddle.setVelocity(velocity_variable, pct);
+// RightBack.setVelocity(velocity_variable, pct);
+// RightFront.setVelocity(velocity_variable, pct);
 }
 
 void intake_ring_in() {
@@ -114,10 +113,7 @@ void odom_constants(){
   chassis.drive_min_voltage = 0;
 }
 
-
-
-
-void four_point_auton_left(){ //Slot 7
+void preload_mogo () {
   set_drive_velocity(60);
   hook_out();
   chassis.drive_distance(-8);
@@ -132,6 +128,11 @@ void four_point_auton_left(){ //Slot 7
   chain_ring_up();
   wait(2,seconds);
   chain_stop();
+}
+
+
+void four_point_auton_left(){ //Slot 7
+  preload_mogo();
 //Pick up ring 2
   chassis.drive_distance(-3);
   chassis.turn_to_angle(90);
@@ -161,25 +162,7 @@ void four_point_auton_left(){ //Slot 7
   
 }
 
-// shove 2 rings on mogo
-void four_point_auton_right(){ //Slot 8
-  set_drive_velocity(60);
-  hook_out();
-  chassis.drive_distance(-8);
-  chassis.turn_to_angle(30);
-  wait(0.1,seconds);
-  chassis.drive_distance(-16);
-  set_drive_velocity(30);
-  chassis.drive_distance(-5);
-  hook_in(); //hook in
-  wait(0.5,seconds);
-// Shove ring on the stake
-  chain_ring_up();
-  wait(2,seconds);
-  chain_stop();
-//Pick up ring 2
-  chassis.drive_distance(-3);
-  chassis.turn_to_angle(270);
+void pickup_bottom_ring_stack() {
   bouncing_intake_up();
   intake_ring_out();
   chassis.drive_distance(24);
@@ -188,6 +171,15 @@ void four_point_auton_right(){ //Slot 8
   intake_ring_in();
   chassis.drive_distance(15);
   wait(1,seconds);
+}
+
+// shove 2 rings on mogo
+void four_point_auton_right(){ //Slot 8
+   preload_mogo();
+ //Go towards  ring 2
+  chassis.drive_distance(-3);
+  chassis.turn_to_angle(270);
+  pickup_bottom_ring_stack();
   chain_ring_up();
   wait(1.5,seconds);
   chassis.drive_distance(-27);
@@ -205,8 +197,33 @@ void four_point_auton_right(){ //Slot 8
   chassis.drive_stop(coast);
   
 }
+void score_ring_mogo(){
+  hook_in(); //hook in
+  wait(0.5,seconds);
+// Shove ring on the stake
+  chain_ring_up();
+  wait(2,seconds);
+  chain_stop();
+}
 
-void three_point_auton_left(){ //Slot 5
+void six_point_two_mogo_right() { // slot 6
+  Controller.Screen.print("sixpoint");
+  preload_mogo(); //first ring done
+  chassis.drive_distance(-3);
+  chassis.turn_to_angle(270);
+  hook_out();
+  pickup_bottom_ring_stack(); //get 2nd ring
+  chassis.drive_distance(3);
+  intake_stop();
+  chassis.drive_distance(-3);
+  chassis.turn_to_angle(330);
+  wait(0.1, seconds);
+  chassis.drive_distance(-12);  
+  score_ring_mogo(); //score 2nd ring on 2nd mogo
+  hook_out(); 
+}
+
+void three_point_auton_left(){ 
   set_drive_velocity(60);
   hook_out();
   chassis.drive_distance(-8);
@@ -434,7 +451,7 @@ void skills(){ //Slot 2
  * see if the coordinates increase like you'd expect.
  */
 
-void three_point_auton_right(){ //slot 6
+void three_point_auton_right(){ 
   set_drive_velocity(60);
   hook_out();
   chassis.drive_distance(-8);
