@@ -2,7 +2,7 @@
 
 void set_drive_velocity(double velocity_variable)
 {
-chassis.drive_with_voltage(6, 6);
+// chassis.drive_with_voltage(6, 6);
 // LeftMiddle.setVelocity(velocity_variable, pct);
 // LeftBack.setVelocity(velocity_variable, pct);
 // LeftFront.setVelocity(velocity_variable, pct);
@@ -353,6 +353,7 @@ chassis.drive_distance(-10);
  */
 
 void skills(){ //Slot 2
+  Controller.Screen.print("skills");
   set_drive_velocity(80);
   chain_ring_up();
   wait(2,seconds);
@@ -361,36 +362,41 @@ void skills(){ //Slot 2
   chassis.drive_distance(11.5);
   chassis.turn_to_angle(90);
   hook_out();  
-  chassis.drive_distance(-20);
+  chassis.drive_distance(-10);
+  chain_ring_down(); //To keep the mogo in correct position
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12);
   wait(0.3,seconds);
   hook_in();
   wait(0.2,seconds);
   //Grabbed onto 1st mogo
-  chassis.drive_distance(-6);
+  chassis.drive_distance(-4);
   chassis.turn_to_angle(0);
-  intake_ring_in();
   chain_ring_up();
+  intake_ring_in();
   chassis.drive_distance(22);
   //Picked up 1st ring 
-  chassis.drive_distance(4);
+  chassis.drive_distance(2);
+  wait(1,seconds);
   chassis.turn_to_angle(270);
-  chassis.drive_distance(34);
-  wait(2, seconds);
+  chassis.drive_distance(29);
+  wait(1.5, seconds);
   //Picked 2st red ring, now scoring onto mogo
-  chassis.drive_distance(-8);
+  chassis.drive_distance(-3);
   chassis.turn_to_angle(180);
-  chassis.drive_distance(35);
-  wait(2, seconds);
+  chassis.drive_distance(28);
+  wait(1, seconds);
+  chassis.drive_distance(7);
+  wait(1, seconds);
   //Picked up 3rd and 4th ring, waiting to score them
-  chassis.drive_distance(-9);
+  chassis.drive_distance(-5);
   chassis.turn_to_angle(270);
   chassis.drive_distance(10);
   wait(1,seconds);
   chassis.drive_distance(-6);
   wait(2,seconds);
   //Picked up 5th ring, waiting to score it
-  chassis.turn_to_angle(45);
-  chassis.drive_distance(-20);
+  chassis.turn_to_angle(40);
+  chassis.drive_distance(-10);
   chain_stop();
   intake_stop();
   chain_ring_down();
@@ -400,47 +406,62 @@ void skills(){ //Slot 2
   hook_out();
   wait(0.2,seconds);
   //realeased  1st stake into corner with 5 rings
-  chassis.turn_to_angle(20);
-  chassis.drive_distance(60);
-  chassis.turn_to_angle(180);
-  chassis.drive_distance(-20);
-  chassis.turn_to_angle(110);
+  
+  
+  chassis.drive_distance(12);
+  chassis.turn_to_angle(-90);
   hook_out();
-  chassis.drive_distance(-20);
-  hook_in();
-  //Traveled to and grabbed 2nd mogo with blue ring
-  chassis.turn_to_angle(270);
   intake_ring_in();
-  chassis.drive_distance(30);
-  chassis.turn_to_angle(255);
-  chassis.drive_distance(-10);
-  chassis.turn_to_angle(135);
-  set_drive_velocity(80);
-  chassis.drive_distance(-6);
-  hook_out();
+  chain_ring_up();
+  chassis.drive_distance(-60);
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12);
   wait(0.3,seconds);
-  chassis.drive_distance(15);
-  //shoved mogo #2 into corner and backed out
-  chassis.turn_to_angle(270);
-  chassis.drive_distance(-40);
-  chassis.turn_to_angle(240);
-  chassis.drive_distance(-35);
   hook_in();
-  chassis.turn_to_angle(270);
-  chassis.drive_distance(-20);
-  chassis.turn_to_angle(255);
   wait(0.2,seconds);
-  chassis.turn_to_angle(285);
-  wait(0.2,seconds);
-  chassis.turn_to_angle(270);
-  chassis.drive_distance(-10);
-  chassis.turn_to_angle(225);
+  //Grabbed onto 2nd mogo
+  
+  
+  
+  //Reverse code of the 1st corner:
+  chassis.drive_distance(-4);
+  chassis.turn_to_angle(0);
+  chain_ring_up();
+  intake_ring_in();
+  chassis.drive_distance(22);
+  //Picked up 1st ring 
+  chassis.drive_distance(2);
+  wait(1,seconds);
+  chassis.turn_to_angle(90);
+  chassis.drive_distance(29);
+  wait(1.5, seconds);
+  //Picked 2st red ring, now scoring onto mogo
+  chassis.drive_distance(-3);
+  chassis.turn_to_angle(180);
+  chassis.drive_distance(28);
+  wait(1, seconds);
+  chassis.drive_distance(7);
+  wait(1, seconds);
+  //Picked up 3rd and 4th ring, waiting to score them
   chassis.drive_distance(-5);
-  hook_out();
+  chassis.turn_to_angle(90);
+  chassis.drive_distance(10);
+  wait(1,seconds);
+  chassis.drive_distance(-6);
+  wait(2,seconds);
+  //Picked up 5th ring, waiting to score it
+  chassis.turn_to_angle(320);
+  chassis.drive_distance(-10);
+  chain_stop();
+  intake_stop();
   chain_ring_down();
   wait(0.4,seconds);
   chain_stop();
-  chassis.drive_distance(25);
+  ChainMotor.stop();
+  hook_out();
+  wait(0.2,seconds);
+
+
+  
 
 
 }
