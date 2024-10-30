@@ -176,12 +176,7 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  
-  // This should lead to ~33% speed as max voltage is 12
-  // chassis.drive_distance(20, chassis.get_absolute_heading(), 4, 12);
-  six_point_two_mogo_right();
-
-  
+  skills();
 }
 
 
