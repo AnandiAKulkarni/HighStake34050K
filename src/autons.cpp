@@ -364,7 +364,7 @@ void skills(){ //Slot 2
   hook_out();  
   chassis.drive_distance(-10);
   chain_ring_down(); //To keep the mogo in correct position
-  chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12);
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
   wait(0.3,seconds);
   hook_in();
   wait(0.2,seconds);
@@ -408,13 +408,13 @@ void skills(){ //Slot 2
   //realeased  1st stake into corner with 5 rings
   
   
-  chassis.drive_distance(12);
+  chassis.drive_distance(8);
   chassis.turn_to_angle(-90);
   hook_out();
   intake_ring_in();
   chain_ring_up();
-  chassis.drive_distance(-60);
-  chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12);
+  chassis.drive_distance(-62); //used to be 60
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);//3rd parameter used to be 4
   wait(0.3,seconds);
   hook_in();
   wait(0.2,seconds);
