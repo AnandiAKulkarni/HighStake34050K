@@ -478,26 +478,29 @@ void skills(){ //Slot 2
 
   //Push 3rd mogo into corner
   chassis.drive_distance(5);
-  chassis.turn_to_angle(260);
+  chassis.turn_to_angle(270);
   chassis.drive_distance(-20);
+  chassis.turn_to_angle(225);
+  chassis.drive_distance(-4);
   hook_out();
-  chassis.drive_distance(-5);
   wait(0.2,seconds);
   
   //Grab 4th mogo
   hook_out();
-  chassis.drive_distance(31);
-  chassis.turn_to_angle(30);
+  chassis.drive_distance(25);
+  chassis.turn_to_angle(90);
+  chassis.drive_distance(-5);
   chassis.drive_distance(-5, chassis.get_absolute_heading(), 3, 12);
   wait(0.2,seconds);
   hook_in();
   wait(0.2,seconds);
   intake_ring_in();
   chain_ring_up();
-  chassis.drive_distance(5);
-  chassis.turn_to_angle(90);
+  chassis.turn_to_angle(100);
   chassis.drive_distance(-60);
   hook_out();
+  
+
 
 
 
