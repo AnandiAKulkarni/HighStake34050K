@@ -390,11 +390,11 @@ void skills(){ //Slot 2
   //Picked up 3rd and 4th ring, waiting to score them
   chassis.drive_distance(-5);
   chassis.turn_to_angle(270);
-  chassis.drive_distance(10);
-  wait(1,seconds);
-  chassis.drive_distance(-6);
-  wait(2,seconds);
-  //Picked up 5th ring, waiting to score it
+  chassis.drive_distance(4);
+  // wait(1,seconds);
+  // chassis.drive_distance(-6);
+  // wait(2,seconds);
+  //skipped picked up 5th ring, not waiting to score it
   chassis.turn_to_angle(40);
   chassis.drive_distance(-10);
   chain_stop();
@@ -444,10 +444,10 @@ void skills(){ //Slot 2
   //Picked up 3rd and 4th ring, waiting to score them
   chassis.drive_distance(-5);
   chassis.turn_to_angle(90);
-  chassis.drive_distance(10);
-  wait(1,seconds);
-  chassis.drive_distance(-6);
-  wait(2,seconds);
+  chassis.drive_distance(4);
+  // wait(1,seconds);
+  // chassis.drive_distance(-6);
+  // wait(2,seconds);
   //Picked up 5th ring, waiting to score it
   chassis.turn_to_angle(320);
   chassis.drive_distance(-10);
@@ -461,7 +461,41 @@ void skills(){ //Slot 2
   wait(0.2,seconds);
 
 
+  //Go to pick up mogo with blue ring 
+  chassis.drive_distance(20);
+  chassis.turn_to_angle(0);
+  chassis.drive_distance(60);
+  intake_ring_in();
+  chassis.drive_distance(10);
+  chassis.turn_to_angle(150);
+  intake_stop();
+  chassis.drive_distance(-30);
+  hook_out();
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
+  wait(0.2,seconds);
+  hook_in();
   
+  wait(0.2,seconds);
+  chassis.turn_to_angle(110);
+  chassis.drive_distance(-30);
+  hook_out();
+  chassis.drive_distance(30);
+  chassis.turn_to_angle(90);
+  chassis.drive_distance(-25);
+  hook_out();
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
+  wait(0.2,seconds);
+  hook_in();
+  wait(0.2,seconds);
+  intake_ring_in();
+  chain_ring_up();
+  chassis.drive_distance(-25);
+  chassis.turn_to_angle(120);
+  chassis.drive_distance(-25);
+  chassis.turn_to_angle(100);
+  chassis.drive_distance(-20);
+  hook_out();
+
 
 
 }
