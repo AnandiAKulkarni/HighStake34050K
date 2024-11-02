@@ -381,7 +381,7 @@ void skills(){ //Slot 2
   chassis.drive_distance(29);
   wait(1, seconds);
   //Picked 2st red ring, now scoring onto mogo
-  chassis.drive_distance(-3);
+  chassis.drive_distance(-4);
   chassis.turn_to_angle(180);
   chassis.drive_distance(28);
   wait(0.5, seconds);
@@ -435,7 +435,7 @@ void skills(){ //Slot 2
   chassis.drive_distance(29);
   wait(1, seconds);
   //Picked 2st red ring, now scoring onto mogo
-  chassis.drive_distance(-3);
+  chassis.drive_distance(-4);
   chassis.turn_to_angle(180);
   chassis.drive_distance(28);
   wait(0.5, seconds);
@@ -449,7 +449,7 @@ void skills(){ //Slot 2
   // chassis.drive_distance(-6);
   // wait(2,seconds);
   //Picked up 5th ring, waiting to score it
-  chassis.turn_to_angle(320);
+  chassis.turn_to_angle(317);
   chassis.drive_distance(-10);
   chain_stop();
   intake_stop();
