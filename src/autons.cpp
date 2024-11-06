@@ -113,15 +113,29 @@ void odom_constants(){
   chassis.drive_min_voltage = 0;
 }
 
-void preload_mogo () {
+void preload_mogo_left_side () {
   set_drive_velocity(60);
   hook_out();
   chassis.drive_distance(-8);
   chassis.turn_to_angle(330);
   wait(0.1,seconds);
-  chassis.drive_distance(-16);
-  set_drive_velocity(30);
-  chassis.drive_distance(-5);
+  chassis.drive_distance(-11);
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
+  hook_in(); //hook in
+  wait(0.5,seconds);
+// Shove ring on the stake
+  chain_ring_up();
+  wait(2,seconds);
+  chain_stop();
+}
+void preload_mogo_right_side () {
+  set_drive_velocity(60);
+  hook_out();
+  chassis.drive_distance(-8);
+  chassis.turn_to_angle(30);
+  wait(0.1,seconds);
+  chassis.drive_distance(-11);
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
   hook_in(); //hook in
   wait(0.5,seconds);
 // Shove ring on the stake
@@ -132,7 +146,7 @@ void preload_mogo () {
 
 
 void four_point_auton_left(){ //Slot 7
-  preload_mogo();
+  preload_mogo_left_side();
 //Pick up ring 2
   chassis.drive_distance(-3);
   chassis.turn_to_angle(90);
@@ -169,13 +183,14 @@ void pickup_bottom_ring_stack() {
   chassis.drive_distance(-10);
   bouncing_intake_down();
   intake_ring_in();
+  chain_ring_up();
   chassis.drive_distance(15);
   wait(1,seconds);
 }
 
 // shove 2 rings on mogo
-void four_point_auton_right(){ //Slot 8
-   preload_mogo();
+void four_point_auton_right(){ //Slot 7
+   preload_mogo_right_side();
  //Go towards  ring 2
   chassis.drive_distance(-3);
   chassis.turn_to_angle(270);
@@ -262,7 +277,7 @@ void six_point_auton_right(){  //slot 3
 //Preload is in the chain
 bouncing_intake_up(); 
 intake_ring_in();
-chassis.drive_distance(11);
+chassis.drive_distance(11, chassis.get_absolute_heading(), 3, 12);
 wait(0.4,seconds);
 bouncing_intake_down();
 set_drive_velocity(30);
@@ -280,12 +295,11 @@ wait(1.25,seconds);
 chain_stop();
 chassis.drive_distance(10);
 //Outtaked into the stake
-chassis.turn_to_angle(270);
+chassis.turn_to_angle(260);
 hook_out(); 
-chassis.drive_distance(-24);
-set_drive_velocity(10);
+chassis.drive_distance(-19);
 //chassis.turn_to_angle(120);
-chassis.drive_distance(-5);
+chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
 wait(0.1,seconds);
 hook_in(); 
 //grab the mobile stake
