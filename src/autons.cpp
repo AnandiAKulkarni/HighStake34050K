@@ -183,9 +183,9 @@ void pickup_bottom_ring_stack() {
   chassis.drive_distance(-10);
   bouncing_intake_down();
   intake_ring_in();
-  chain_ring_up();
   chassis.drive_distance(15);
   wait(1,seconds);
+  intake_stop();
 }
 
 // shove 2 rings on mogo
@@ -223,17 +223,18 @@ void score_ring_mogo(){
 
 void six_point_two_mogo_right() { // slot 6
   Controller.Screen.print("sixpoint");
-  preload_mogo(); //first ring done
+  preload_mogo_right_side(); //first ring done
   chassis.drive_distance(-3);
   chassis.turn_to_angle(270);
-  hook_out();
+  //hook_out();
   pickup_bottom_ring_stack(); //get 2nd ring
-  chassis.drive_distance(3);
-  intake_stop();
-  chassis.drive_distance(-3);
-  chassis.turn_to_angle(330);
+  chassis.drive_distance(-22);
+  hook_out();
+  chassis.drive_distance(5);
+  chassis.turn_to_angle(30);
   wait(0.1, seconds);
   chassis.drive_distance(-12);  
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
   score_ring_mogo(); //score 2nd ring on 2nd mogo
   hook_out(); 
 }
@@ -293,11 +294,11 @@ chassis.drive_distance(-10.7);
 chain_ring_up();
 wait(1.25,seconds);
 chain_stop();
-chassis.drive_distance(10);
+chassis.drive_distance(1);
 //Outtaked into the stake
 chassis.turn_to_angle(260);
 hook_out(); 
-chassis.drive_distance(-19);
+chassis.drive_distance(-21);
 //chassis.turn_to_angle(120);
 chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
 wait(0.1,seconds);
@@ -309,8 +310,8 @@ wait(2.5,seconds);
 hook_out(); 
 chain_stop();
 chassis.drive_distance(4);
-chassis.turn_to_angle(180);
-chassis.drive_distance(-10);
+chassis.turn_to_angle(205);
+chassis.drive_distance(-15);
 //Put ring on stake and let go of stake
 }
 
@@ -320,10 +321,8 @@ void six_point_auton_left(){ //slot 4
 //Preload is in the chain
 bouncing_intake_up(); 
 intake_ring_in();
-chassis.drive_distance(5);
-set_drive_velocity(5);
-chassis.drive_distance(6);
-wait(0.3,seconds);
+chassis.drive_distance(11, chassis.get_absolute_heading(), 3, 12);
+wait(0.4,seconds);
 set_drive_velocity(90);
 wait(0.1,seconds);
 bouncing_intake_down();
@@ -334,22 +333,21 @@ set_drive_velocity(90);
 intake_stop();
 chassis.drive_distance(15.5);//used to be 15
 wait(0.2,seconds);
-chassis.turn_to_angle(315);//May need to change left swing to right. Flipped the angles.          
+chassis.turn_to_angle(313);//May need to change to 315        
 chassis.drive_distance(-10.7);
 //Go in front of alliance stake
 chain_ring_up();
 wait(1.25,seconds);
 chain_stop();
-chassis.drive_distance(10);
+chassis.drive_distance(1);
 //Outtaked into the stake
-chassis.turn_to_angle(90);
+chassis.turn_to_angle(100);
 hook_out(); 
-chassis.drive_distance(-24);
-set_drive_velocity(10);
+chassis.drive_distance(-21);
 //chassis.turn_to_angle(120);
-chassis.drive_distance(-5);
+chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
 wait(0.1,seconds);
-hook_in(); 
+hook_in();  
 //grab the mobile stake
 chain_ring_up();
 intake_ring_in();
@@ -357,8 +355,8 @@ wait(2.5,seconds);
 hook_out(); 
 chain_stop();
 chassis.drive_distance(4);
-chassis.turn_to_angle(180);
-chassis.drive_distance(-10);
+chassis.turn_to_angle(155);
+chassis.drive_distance(-15);
 //Put ring on stake and let go of stake
 }
 
