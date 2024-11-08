@@ -31,3 +31,4 @@ void four_point_auton_left();
 void four_point_auton_right();
 void preload_mogo();
 void six_point_two_mogo_right();
+void six_point_two_mogo_left();
