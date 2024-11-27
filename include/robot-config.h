@@ -15,6 +15,5 @@ extern motor IntakeMotor;
 extern digital_out HookPiston;
 extern digital_out BouncingIntakePiston;
 extern digital_out SweeperPiston;
-extern bool hook_piston_out;
 
 void  vexcodeInit( void );

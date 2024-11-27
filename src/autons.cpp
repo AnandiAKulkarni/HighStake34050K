@@ -1,6 +1,8 @@
 #include "vex.h"
 
 bool isHookOut = false;
+bool isSweeperDown = false;
+bool isBouncingIntakeDown = false;
 
 void intake_ring_in() {
 IntakeMotor.setVelocity(90, percent);
@@ -40,8 +42,30 @@ void hook_toggle() {
   } else {
     HookPiston.set(true);
   }
-  isHookOut = !isHookOut;
+  // Toggle variable value
+  isHookOut = !isHookOut; 
 }
+
+void sweeper_toggle() {
+  if (isSweeperDown) {
+    SweeperPiston.set(false);
+  } else {
+    SweeperPiston.set(true);
+  }
+  // Toggle variable value
+  isSweeperDown = !isSweeperDown; 
+}
+
+void bouncing_intake_toggle() {
+  if (isBouncingIntakeDown) {
+    BouncingIntakePiston.set(true);
+  } else {
+    BouncingIntakePiston.set(false);
+  }
+  // Toggle variable value
+  isBouncingIntakeDown = !isBouncingIntakeDown; 
+}
+
 
 void hook_in() {
 HookPiston.set(false);
@@ -67,21 +91,7 @@ void sweeper_up(){
  SweeperPiston.set(false);
 }
 
-void hook_control()  {
-    Brain.Screen.printAt(5, 140, " HOOK %b ", hook_piston_out);
 
-  if (hook_piston_out == true)
-  {
-    HookPiston.set(false);
-    hook_piston_out = false;
-  } else {
-    HookPiston.set(true);
-    hook_piston_out = true;
-  }
-  
-  
-  
-}
  
 
 

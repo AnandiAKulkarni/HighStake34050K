@@ -212,10 +212,11 @@ void usercontrol(void) {
     Controller.ButtonR1.released(chain_stop);
     Controller.ButtonR2.released(chain_stop);
     Controller.ButtonX.pressed(hook_toggle);
-    Controller.ButtonB.pressed(bouncing_intake_down);
-    Controller.ButtonY.pressed(bouncing_intake_up);
-    Controller.ButtonUp.pressed(sweeper_up);
+    Controller.ButtonA.pressed(bouncing_intake_toggle);
+    Controller.ButtonY.pressed(sweeper_toggle);
     Controller.ButtonDown.pressed(sweeper_down);
+    Controller.ButtonUp.pressed(sweeper_up);
+    
 
     //Replace this line with chassis.control_tank(); for tank drive 
     //or chassis.control_holonomic(); for holo drive.

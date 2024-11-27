@@ -21,7 +21,6 @@ motor IntakeMotor = motor(PORT17, ratio6_1, true);
 digital_out HookPiston = digital_out(Brain.ThreeWirePort.B);
 digital_out BouncingIntakePiston = digital_out(Brain.ThreeWirePort.A);
 digital_out SweeperPiston = digital_out(Brain.ThreeWirePort.C);
-bool hook_piston_out = true;
 
 //Add your devices below, and don't forget to do the same in robot-config.h:
 

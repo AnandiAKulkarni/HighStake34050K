@@ -5,6 +5,8 @@ class Drive;
 
 extern Drive chassis;
 extern bool isHookOut;
+extern bool isSweeperDown;
+extern bool isBouncingIntakeDown;
 
 void default_constants();
 
@@ -22,6 +24,8 @@ void chain_ring_up();
 void chain_ring_down();
 void chain_stop();
 void hook_toggle();
+void bouncing_intake_toggle();
+void sweeper_toggle();
 void hook_in();
 void hook_out();
 void bouncing_intake_up();
