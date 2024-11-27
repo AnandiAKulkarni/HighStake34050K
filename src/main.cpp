@@ -120,8 +120,6 @@ void pre_auton() {
   // Initializing Robot Configuration. DO NOT REMOVE!
   vexcodeInit();
   default_constants();
-  hook_piston_out = true;
-
 
   while(!auto_started){
     Brain.Screen.clearScreen();
@@ -176,7 +174,7 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  skills_117();
+  six_point_two_mogo_left();
 }
 
 
@@ -213,10 +211,11 @@ void usercontrol(void) {
     Controller.ButtonR1.pressed(chain_ring_up);
     Controller.ButtonR1.released(chain_stop);
     Controller.ButtonR2.released(chain_stop);
-    Controller.ButtonX.pressed(hook_out);
-    Controller.ButtonA.pressed(hook_in);
+    Controller.ButtonX.pressed(hook_toggle);
     Controller.ButtonB.pressed(bouncing_intake_down);
     Controller.ButtonY.pressed(bouncing_intake_up);
+    Controller.ButtonUp.pressed(sweeper_up);
+    Controller.ButtonDown.pressed(sweeper_down);
 
     //Replace this line with chassis.control_tank(); for tank drive 
     //or chassis.control_holonomic(); for holo drive.

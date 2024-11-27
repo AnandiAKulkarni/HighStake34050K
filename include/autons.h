@@ -4,14 +4,14 @@
 class Drive;
 
 extern Drive chassis;
+extern bool isHookOut;
 
 void default_constants();
 
 void three_point_auton_left();
 void six_point_auton_right();
 void six_point_auton_left();
-void old_skills();
-void skills_117();
+void skills();
 void three_point_auton_right();
 void tank_odom_test();
 void holonomic_odom_test();
@@ -21,6 +21,7 @@ void intake_stop();
 void chain_ring_up();
 void chain_ring_down();
 void chain_stop();
+void hook_toggle();
 void hook_in();
 void hook_out();
 void bouncing_intake_up();
@@ -33,3 +34,5 @@ void four_point_auton_right();
 void preload_mogo();
 void six_point_two_mogo_right();
 void six_point_two_mogo_left();
+void sweeper_up();
+void sweeper_down();
