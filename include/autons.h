@@ -40,3 +40,6 @@ void six_point_two_mogo_right();
 void six_point_two_mogo_left();
 void sweeper_up();
 void sweeper_down();
+void arm_to_rest();
+void arm_to_pickup();
+void arm_to_score();

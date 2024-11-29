@@ -12,8 +12,9 @@ extern motor RightMiddle;
 extern motor RightBack;
 extern motor ChainMotor;
 extern motor IntakeMotor;
+extern motor ArmMotor;
 extern digital_out HookPiston;
 extern digital_out BouncingIntakePiston;
 extern digital_out SweeperPiston;
-
+extern rotation RotationSensor;
 void  vexcodeInit( void );

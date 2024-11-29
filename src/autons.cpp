@@ -4,36 +4,94 @@ bool isHookOut = false;
 bool isSweeperDown = false;
 bool isBouncingIntakeDown = false;
 
+
+
+void arm_to_pickup(){
+  ArmMotor.setStopping(coast);
+  ArmMotor.spin(reverse);
+
+  while (true){
+    if (RotationSensor.value() > 28000)
+    {
+      ArmMotor.stop();
+      break;
+   }   
+  }
+}
+
+void arm_to_rest(){
+  ArmMotor.setStopping(coast);
+  ArmMotor.spin(forward);
+  while (true){
+    if (RotationSensor.value() < 4000)
+    {
+      ArmMotor.stop();
+      break;
+   }   
+  }
+}
+
+void arm_to_score(){
+  // Set stopping to hold to keep arm stable in scoring position
+  ArmMotor.setStopping(hold);
+  // Going from rest postion to scoring position
+  if (RotationSensor.value() < 19100)
+  {
+    ArmMotor.spin(reverse);
+    while (true){
+    if ( RotationSensor.value() > 19100)
+    {
+      ArmMotor.stop();
+      break;
+   }   
+  }
+  }
+  
+  // Going from pickup postion to scoring position
+  if (RotationSensor.value() > 19300)
+  {
+    ArmMotor.spin(forward);
+    while (true){
+    if ( RotationSensor.value() < 19300)
+    {
+      ArmMotor.stop();
+      break;
+    }   
+    
+  }
+  }
+}
+
+
+
 void intake_ring_in() {
 IntakeMotor.setVelocity(90, percent);
 IntakeMotor.spin(reverse);
 }
 
-
 void intake_ring_out(){
-IntakeMotor.setVelocity(90, percent);
-IntakeMotor.spin(forward);
-
+  IntakeMotor.setVelocity(90, percent);
+  IntakeMotor.spin(forward);
 }
 
 void intake_stop() {
-IntakeMotor.setBrake(coast);
-IntakeMotor.stop();
+  IntakeMotor.setBrake(coast);
+  IntakeMotor.stop();
 }
 
 void chain_stop() {
-ChainMotor.setBrake(coast);
-ChainMotor.stop();
+  ChainMotor.setBrake(coast);
+  ChainMotor.stop();
 }
 
 void chain_ring_up() {
-ChainMotor.setVelocity(90,percent);
-ChainMotor.spin(forward);
+  ChainMotor.setVelocity(90,percent);
+  ChainMotor.spin(forward);
 }
 
 void chain_ring_down() {
-ChainMotor.setVelocity(90,percent);
-ChainMotor.spin(reverse);
+  ChainMotor.setVelocity(90,percent);
+  ChainMotor.spin(reverse);
 }
 
 void hook_toggle() {
@@ -408,7 +466,7 @@ void skills(){ //Slot 2
   hook_in();
   wait(0.2,seconds);
   //Grabbed onto 1st mogo
-  chassis.drive_distance(-4);
+  chassis.drive_distance(-3.5);
   chassis.turn_to_angle(0);
   chain_ring_up();
   intake_ring_in();

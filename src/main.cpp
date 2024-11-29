@@ -120,6 +120,7 @@ void pre_auton() {
   // Initializing Robot Configuration. DO NOT REMOVE!
   vexcodeInit();
   default_constants();
+  RotationSensor.setPosition(0.0, degrees);
 
   while(!auto_started){
     Brain.Screen.clearScreen();
@@ -174,7 +175,6 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  skills();
 }
 
 
@@ -214,8 +214,9 @@ void usercontrol(void) {
     Controller.ButtonX.pressed(hook_toggle);
     Controller.ButtonA.pressed(bouncing_intake_toggle);
     Controller.ButtonY.pressed(sweeper_toggle);
-    Controller.ButtonDown.pressed(sweeper_down);
-    Controller.ButtonUp.pressed(sweeper_up);
+    Controller.ButtonDown.pressed(arm_to_rest);
+    Controller.ButtonLeft.pressed(arm_to_pickup);
+    Controller.ButtonUp.pressed(arm_to_score);
     
 
     //Replace this line with chassis.control_tank(); for tank drive 
