@@ -208,8 +208,8 @@ void preload_mogo_right_side () {
   chassis.drive_distance(-8);
   chassis.turn_to_angle(30);
   wait(0.1,seconds);
-  chassis.drive_distance(-11);
-  chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
+  chassis.drive_distance(-14);
+  chassis.drive_distance(-7, chassis.get_absolute_heading(), 3, 12);
   hook_in(); //hook in
   wait(0.3,seconds);
 // Shove ring on the stake
@@ -307,13 +307,13 @@ void six_point_two_mogo_right() { // slot 6
   chassis.turn_to_angle(270);
   //hook_out();
   pickup_bottom_ring_stack(); //get 2nd ring
-  chassis.drive_distance(-22);
+  chassis.drive_distance(-20);
   hook_out();
   chassis.drive_distance(4);
   chassis.turn_to_angle(30);
   wait(0.1, seconds);
-  chassis.drive_distance(-7.5);  
-  chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
+  chassis.drive_distance(-11.5);  
+  chassis.drive_distance(-7, chassis.get_absolute_heading(), 3, 12);
   score_ring_mogo(); //score 2nd ring on 2nd mogo
   hook_out(); 
 }
