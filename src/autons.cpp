@@ -11,7 +11,7 @@ void arm_to_pickup(){
   ArmMotor.spin(reverse);
 
   while (true){
-    if (RotationSensor.value() > 28000)
+    if (RotationSensor.value() > 27500) //should be 27500
     {
       ArmMotor.stop();
       break;
@@ -466,7 +466,7 @@ void skills(){ //Slot 2
   hook_out();  
   chassis.drive_distance(-10);
   chain_ring_down(); //To keep the mogo in correct position
-  chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12); 
   wait(0.4,seconds);
   hook_in();
   wait(0.4,seconds);
@@ -494,7 +494,7 @@ void skills(){ //Slot 2
   //skipped picked up 5th ring, not waiting to score it
   chassis.turn_to_angle(270);
   chassis.turn_to_angle(45);//used to be 42
-  chassis.drive_distance(-17);//used to be -10
+  chassis.drive_distance(-13);//used to be -10
   chain_stop();
   intake_stop();
   chain_ring_down();
@@ -546,7 +546,7 @@ void skills(){ //Slot 2
   // wait(2,seconds);
   //Picked up 5th ring, waiting to score it
   chassis.turn_to_angle(315);
-  chassis.drive_distance(-17);//used to be -10
+  chassis.drive_distance(-13);//used to be -10
   chain_stop();
   intake_stop();
   chain_ring_down();
@@ -561,9 +561,9 @@ void skills(){ //Slot 2
   chassis.turn_to_angle(0);
   chassis.drive_distance(60);
   intake_ring_in();
-  chassis.drive_distance(9);//used to be 10
+  chassis.drive_distance(6);//used to be 10
   wait(0.2,seconds);
-  chassis.drive_distance(-6);
+  chassis.drive_distance(-10);
   hook_out();
   chassis.turn_to_angle(150);
   chassis.drive_distance(-20);
