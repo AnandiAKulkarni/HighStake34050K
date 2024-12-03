@@ -457,7 +457,7 @@ void skills(){ //Slot 2
   // chain_ring_up();
   // arm_to_rest();
   chain_ring_up();
-  wait(1.5,seconds);
+  wait(1.2,seconds);
   //When arm motor is working, uncomment 1st 4 lines and comment past 2 lines
   chain_stop();
   //Preload scored on alliance stake
@@ -546,7 +546,7 @@ void skills(){ //Slot 2
   // wait(2,seconds);
   //Picked up 5th ring, waiting to score it
   chassis.turn_to_angle(315);
-  chassis.drive_distance(-14);//used to be -10
+  chassis.drive_distance(-14.5);//used to be -10
   chain_stop();
   intake_stop();
   chain_ring_down();
@@ -557,9 +557,9 @@ void skills(){ //Slot 2
   wait(0.2,seconds);
 
   //Go to pick up mogo with blue ring 
-  chassis.drive_distance(22);//used to be 20
+  chassis.drive_distance(19);//used to be 20
   chassis.turn_to_angle(0);
-  chassis.drive_distance(60);
+  chassis.drive_distance(63);
   intake_ring_in();
   chassis.drive_distance(6);//used to be 10
   wait(0.2,seconds);
@@ -575,11 +575,13 @@ void skills(){ //Slot 2
   intake_stop();
   intake_ring_in();
   chain_ring_up();
-  chassis.drive_distance(2);
+  chassis.drive_distance(-3);
 
   //Push 3rd mogo into corner
+  chassis.turn_to_angle(110);
+  chassis.drive_distance(25);
   chassis.drive_distance(-5);
-  chassis.turn_to_angle(125);
+  chassis.turn_to_angle(225);
   chassis.drive_distance(-20);
   //Grab 4th mogo
   hook_out();
