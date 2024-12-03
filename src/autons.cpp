@@ -4,8 +4,6 @@ bool isHookOut = false;
 bool isSweeperDown = false;
 bool isBouncingIntakeDown = false;
 
-
-
 void arm_to_pickup(){
   ArmMotor.setStopping(coast);
   ArmMotor.spin(reverse);
@@ -62,8 +60,6 @@ void arm_to_score(){
   }
 }
 
-
-
 void intake_ring_in() {
 IntakeMotor.setVelocity(90, percent);
 IntakeMotor.spin(reverse);
@@ -95,6 +91,11 @@ void chain_ring_down() {
 }
 
 void hook_toggle() {
+   Brain.Screen.clearScreen();
+    Brain.Screen.printAt(5, 20, "hook toggle");
+    Brain.Screen.printAt(5, 40, "%d", isHookOut);
+    Brain.Screen.printAt(5, 60, "%d", isSweeperDown);
+    Brain.Screen.printAt(5, 80, "%d", isBouncingIntakeDown);
   if (isHookOut) {
     HookPiston.set(false);
   } else {
@@ -105,6 +106,10 @@ void hook_toggle() {
 }
 
 void sweeper_toggle() {
+    Brain.Screen.printAt(5, 20,  "sweeper_toggle");
+    Brain.Screen.printAt(5, 40, "%d", isHookOut);
+    Brain.Screen.printAt(5, 60, "%d", isSweeperDown);
+    Brain.Screen.printAt(5, 80, "%d", isBouncingIntakeDown);
   if (isSweeperDown) {
     SweeperPiston.set(false);
   } else {
@@ -112,9 +117,15 @@ void sweeper_toggle() {
   }
   // Toggle variable value
   isSweeperDown = !isSweeperDown; 
+    Brain.Screen.printAt(5, 100,  "sweeper_toggle after toggle");
+    Brain.Screen.printAt(5, 120, "%d", isSweeperDown);
 }
 
 void bouncing_intake_toggle() {
+    Brain.Screen.printAt(5, 20, "bouncing_intake_toggle");
+    Brain.Screen.printAt(5, 40, "%d", isHookOut);
+    Brain.Screen.printAt(5, 60, "%d", isSweeperDown);
+    Brain.Screen.printAt(5, 80, "%d", isBouncingIntakeDown);
   if (isBouncingIntakeDown) {
     BouncingIntakePiston.set(true);
   } else {
@@ -172,6 +183,16 @@ void default_constants(){
   chassis.set_drive_exit_conditions(1.5, 300, 5000);
   chassis.set_turn_exit_conditions(1, 300, 3000);
   chassis.set_swing_exit_conditions(1, 300, 3000);
+  
+ isHookOut = false;
+ isSweeperDown = false;
+ isBouncingIntakeDown = true;
+
+ 
+    Brain.Screen.printAt(5, 20, "Set Default Values");
+    Brain.Screen.printAt(5, 40, "%d", isHookOut);
+    Brain.Screen.printAt(5, 60, "%d", isSweeperDown);
+    Brain.Screen.printAt(5, 80, "%d", isBouncingIntakeDown);
 }
 
 /**
