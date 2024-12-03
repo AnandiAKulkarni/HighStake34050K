@@ -1,8 +1,5 @@
 #include "vex.h"
 
-bool isHookOut = false;
-bool isSweeperDown = false;
-bool isBouncingIntakeDown = false;
 
 void arm_to_pickup(){
   ArmMotor.setStopping(coast);
@@ -91,10 +88,10 @@ void chain_ring_down() {
 }
 
 void hook_toggle() {
-   Brain.Screen.clearScreen();
+  //  Brain.Screen.clearScreen();
     Brain.Screen.printAt(5, 20, "hook toggle");
     Brain.Screen.printAt(5, 40, "%d", isHookOut);
-    Brain.Screen.printAt(5, 60, "%d", isSweeperDown);
+    Brain.Screen.printAt(5, 60, "%d", isSweeperOut);
     Brain.Screen.printAt(5, 80, "%d", isBouncingIntakeDown);
   if (isHookOut) {
     HookPiston.set(false);
@@ -106,25 +103,27 @@ void hook_toggle() {
 }
 
 void sweeper_toggle() {
+    //  Brain.Screen.clearScreen();
     Brain.Screen.printAt(5, 20,  "sweeper_toggle");
     Brain.Screen.printAt(5, 40, "%d", isHookOut);
-    Brain.Screen.printAt(5, 60, "%d", isSweeperDown);
+    Brain.Screen.printAt(5, 60, "%d", isSweeperOut);
     Brain.Screen.printAt(5, 80, "%d", isBouncingIntakeDown);
-  if (isSweeperDown) {
+  if (isSweeperOut) {
     SweeperPiston.set(false);
   } else {
     SweeperPiston.set(true);
   }
   // Toggle variable value
-  isSweeperDown = !isSweeperDown; 
-    Brain.Screen.printAt(5, 100,  "sweeper_toggle after toggle");
-    Brain.Screen.printAt(5, 120, "%d", isSweeperDown);
+  isSweeperOut = !isSweeperOut; 
+  Brain.Screen.printAt(5, 100,  "sweeper_toggle after toggle");
+  Brain.Screen.printAt(5, 120, "%d", isSweeperOut);
 }
 
 void bouncing_intake_toggle() {
+    //  Brain.Screen.clearScreen();
     Brain.Screen.printAt(5, 20, "bouncing_intake_toggle");
     Brain.Screen.printAt(5, 40, "%d", isHookOut);
-    Brain.Screen.printAt(5, 60, "%d", isSweeperDown);
+    Brain.Screen.printAt(5, 60, "%d", isSweeperOut);
     Brain.Screen.printAt(5, 80, "%d", isBouncingIntakeDown);
   if (isBouncingIntakeDown) {
     BouncingIntakePiston.set(true);
@@ -150,19 +149,15 @@ void bouncing_intake_up() {
 
 void bouncing_intake_down() {
   BouncingIntakePiston.set(false);
-
 }
 
-void sweeper_down(){
- SweeperPiston.set(true);
-}
-void sweeper_up(){
- SweeperPiston.set(false);
+void sweeper_down() {
+  SweeperPiston.set(true);
 }
 
-
- 
-
+void sweeper_up() {
+  SweeperPiston.set(false);
+}
 
 /**
  * Resets the constants for auton movement.
@@ -185,14 +180,14 @@ void default_constants(){
   chassis.set_swing_exit_conditions(1, 300, 3000);
   
  isHookOut = false;
- isSweeperDown = false;
+ isSweeperOut = false;
  isBouncingIntakeDown = true;
 
  
-    Brain.Screen.printAt(5, 20, "Set Default Values");
-    Brain.Screen.printAt(5, 40, "%d", isHookOut);
-    Brain.Screen.printAt(5, 60, "%d", isSweeperDown);
-    Brain.Screen.printAt(5, 80, "%d", isBouncingIntakeDown);
+  Brain.Screen.printAt(5, 160, "Set Default Values");
+  Brain.Screen.printAt(5, 180, "%d", isHookOut);
+  Brain.Screen.printAt(5, 200, "%d", isSweeperOut);
+  Brain.Screen.printAt(5, 220, "%d", isBouncingIntakeDown);
 }
 
 /**
@@ -567,7 +562,7 @@ void skills(){ //Slot 2
   // wait(2,seconds);
   //Picked up 5th ring, waiting to score it
   chassis.turn_to_angle(315);
-  chassis.drive_distance(-14.5);//used to be -10
+  chassis.drive_distance(-14);//used to be -10
   chain_stop();
   intake_stop();
   chain_ring_down();
@@ -578,9 +573,9 @@ void skills(){ //Slot 2
   wait(0.2,seconds);
 
   //Go to pick up mogo with blue ring 
-  chassis.drive_distance(19);//used to be 20
+  chassis.drive_distance(16);//used to be 20
   chassis.turn_to_angle(0);
-  chassis.drive_distance(63);
+  chassis.drive_distance(64);
   intake_ring_in();
   chassis.drive_distance(6);//used to be 10
   wait(0.2,seconds);
@@ -589,13 +584,10 @@ void skills(){ //Slot 2
   chassis.turn_to_angle(150);
   chassis.drive_distance(-22);
   chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
-  intake_ring_out();
   wait(0.2,seconds);
   hook_in();
   wait(0.2,seconds);
-  intake_stop();
-  intake_ring_in();
-  chain_ring_up();
+  
   chassis.drive_distance(-3);
 
   //Push 3rd mogo into corner
@@ -606,10 +598,10 @@ void skills(){ //Slot 2
   chassis.drive_distance(-20);
   //Grab 4th mogo
   hook_out();
-  wait(0.3,seconds);
-  chassis.drive_distance(25);
+  wait(0.2,seconds);
+  chassis.drive_distance(17);
   chassis.turn_to_angle(90);
-  chassis.drive_distance(-35);
+  chassis.drive_distance(-30);
   chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
   wait(0.4,seconds);
   hook_in();

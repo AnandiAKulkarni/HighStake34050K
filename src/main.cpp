@@ -108,6 +108,9 @@ PORT20,
 
 int current_auton_selection = 0;
 bool auto_started = false;
+bool isHookOut = false;
+bool isSweeperOut = false;
+bool isBouncingIntakeDown = true;
 
 /**
  * Function before autonomous. It prints the current auton number on the screen
@@ -213,8 +216,9 @@ void usercontrol(void) {
     Controller.ButtonR1.released(chain_stop);
     Controller.ButtonR2.released(chain_stop);
     Controller.ButtonX.pressed(hook_toggle);
-    Controller.ButtonA.pressed(bouncing_intake_toggle);
-    Controller.ButtonY.pressed(sweeper_toggle);
+    Controller.ButtonA.pressed(sweeper_toggle);
+    // Controller.ButtonY.pressed(sweeper_down);
+    // Controller.ButtonB.pressed(sweeper_up);
     Controller.ButtonDown.pressed(arm_to_rest);
     Controller.ButtonLeft.pressed(arm_to_pickup);
     Controller.ButtonUp.pressed(arm_to_score);

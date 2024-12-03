@@ -5,7 +5,7 @@ class Drive;
 
 extern Drive chassis;
 extern bool isHookOut;
-extern bool isSweeperDown;
+extern bool isSweeperOut;
 extern bool isBouncingIntakeDown;
 
 void default_constants();
