@@ -494,7 +494,7 @@ void skills(){ //Slot 2
   //skipped picked up 5th ring, not waiting to score it
   chassis.turn_to_angle(270);
   chassis.turn_to_angle(45);//used to be 42
-  chassis.drive_distance(-13);//used to be -10
+  chassis.drive_distance(-14.5);//used to be -10
   chain_stop();
   intake_stop();
   chain_ring_down();
@@ -506,13 +506,13 @@ void skills(){ //Slot 2
   //realeased  1st stake into corner with 5 rings
   
   
-  chassis.drive_distance(10);//made 10 to pick up 
+  chassis.drive_distance(7.5);//made 10 to pick up 
   chassis.turn_to_angle(-90);
   hook_out();
   intake_ring_in();
   chain_ring_up();
-  chassis.drive_distance(-54, chassis.get_absolute_heading(), 10, 12);//used to be 60, this morning made it 53
-  chassis.drive_distance(-17, chassis.get_absolute_heading(), 3, 12);//3rd parameter used to be 4
+  chassis.drive_distance(-60.5, chassis.get_absolute_heading(), 9, 12);//used to be 60, this morning made it 53
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);//3rd parameter used to be 4
   wait(0.4,seconds);
   hook_in();
   wait(0.4,seconds);
@@ -546,7 +546,7 @@ void skills(){ //Slot 2
   // wait(2,seconds);
   //Picked up 5th ring, waiting to score it
   chassis.turn_to_angle(315);
-  chassis.drive_distance(-13);//used to be -10
+  chassis.drive_distance(-14);//used to be -10
   chain_stop();
   intake_stop();
   chain_ring_down();
@@ -557,7 +557,7 @@ void skills(){ //Slot 2
   wait(0.2,seconds);
 
   //Go to pick up mogo with blue ring 
-  chassis.drive_distance(30);//used to be 20
+  chassis.drive_distance(22);//used to be 20
   chassis.turn_to_angle(0);
   chassis.drive_distance(60);
   intake_ring_in();
@@ -566,27 +566,20 @@ void skills(){ //Slot 2
   chassis.drive_distance(-10);
   hook_out();
   chassis.turn_to_angle(150);
-  chassis.drive_distance(-20);
+  chassis.drive_distance(-22);
   chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
   intake_ring_out();
-  wait(0.4,seconds);
+  wait(0.2,seconds);
   hook_in();
-  wait(0.4,seconds);
+  wait(0.2,seconds);
   intake_stop();
   intake_ring_in();
   chain_ring_up();
+  chassis.drive_distance(2);
 
   //Push 3rd mogo into corner
   chassis.drive_distance(-5);
-  chassis.turn_to_angle(115);
-  sweeper_down();
-  chassis.drive_distance(20);
-  wait(0.3,seconds);
-  chassis.turn_to_angle(225);
-  chassis.drive_distance(6);
-  sweeper_up();
-  wait(0.2,seconds);
-  chassis.turn_to_angle(135);
+  chassis.turn_to_angle(125);
   chassis.drive_distance(-20);
   //Grab 4th mogo
   hook_out();

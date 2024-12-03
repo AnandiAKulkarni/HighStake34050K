@@ -214,7 +214,8 @@ void usercontrol(void) {
     Controller.ButtonR2.released(chain_stop);
     Controller.ButtonX.pressed(hook_toggle);
     Controller.ButtonA.pressed(bouncing_intake_toggle);
-    Controller.ButtonY.pressed(sweeper_toggle);
+    Controller.ButtonY.pressed(sweeper_up);
+    Controller.ButtonB.pressed(sweeper_down);
     Controller.ButtonDown.pressed(arm_to_rest);
     Controller.ButtonLeft.pressed(arm_to_pickup);
     Controller.ButtonUp.pressed(arm_to_score);
