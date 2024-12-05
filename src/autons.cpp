@@ -235,10 +235,10 @@ void preload_mogo_right_side () {
 }
 
 
-void four_point_auton_left(){ //Slot 7
+void four_point_auton_left(){ //Slot 8
   preload_mogo_left_side();
 //Pick up ring 2
-  chassis.drive_distance(-3);
+  chassis.drive_distance(-2);
   chassis.turn_to_angle(90);
   bouncing_intake_up();
   intake_ring_out();
@@ -258,7 +258,7 @@ void four_point_auton_left(){ //Slot 7
   //take stake out
   //Touch central structure
   chassis.turn_to_angle(45);
-  chassis.drive_distance(-15);
+  chassis.drive_distance(-14);
   hook_out(); //hook out
   wait(0.5,seconds);
   //hook_out()
@@ -283,7 +283,7 @@ void pickup_bottom_ring_stack() {
 void four_point_auton_right(){ //Slot 7
    preload_mogo_right_side();
  //Go towards  ring 2
-  chassis.drive_distance(-3);
+  chassis.drive_distance(-2);
   chassis.turn_to_angle(270);
   pickup_bottom_ring_stack();
   chain_ring_up();
@@ -296,7 +296,7 @@ void four_point_auton_right(){ //Slot 7
   //take stake out
   //Touch central structure
   chassis.turn_to_angle(315);
-  chassis.drive_distance(-15);
+  chassis.drive_distance(-14);
   hook_out(); //hook out
   wait(0.5,seconds);
   //hook_out()
@@ -316,10 +316,10 @@ void score_ring_mogo(){
   chain_stop();
 }
 
-void six_point_two_mogo_right() { // slot 6
+void six_point_two_mogo_right() { // slot 3
   Controller.Screen.print("sixpoint");
   preload_mogo_right_side(); //first ring done
-  chassis.drive_distance(-3);
+  chassis.drive_distance(-2);
   chassis.turn_to_angle(270);
   //hook_out();
   pickup_bottom_ring_stack(); //get 2nd ring
@@ -328,7 +328,7 @@ void six_point_two_mogo_right() { // slot 6
   chassis.drive_distance(4);
   chassis.turn_to_angle(30);
   wait(0.1, seconds);
-  chassis.drive_distance(-11.5);  
+  chassis.drive_distance(-10.7);  
   chassis.drive_distance(-7, chassis.get_absolute_heading(), 3, 12);
   score_ring_mogo(); //score 2nd ring on 2nd mogo
   hook_out(); 
@@ -337,17 +337,18 @@ void six_point_two_mogo_right() { // slot 6
 void six_point_two_mogo_left() { // slot 6
   Controller.Screen.print("sixpoint");
   preload_mogo_left_side(); //first ring done
-  chassis.drive_distance(-1);
+  chassis.drive_distance(-2);
   chassis.turn_to_angle(90);
+  chassis.drive_distance(1);
   //hook_out();
   pickup_bottom_ring_stack(); //get 2nd ring
-  chassis.drive_distance(-23);
+  chassis.drive_distance(-21);
   hook_out();
   chassis.drive_distance(4);
   chassis.turn_to_angle(330);
   wait(0.1, seconds);
-  chassis.drive_distance(-7.5);  
-  chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
+  chassis.drive_distance(-11.5);  
+  chassis.drive_distance(-7, chassis.get_absolute_heading(), 3, 12);
   score_ring_mogo(); //score 2nd ring on 2nd mogo
   hook_out(); 
 }

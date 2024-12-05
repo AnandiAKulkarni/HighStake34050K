@@ -178,7 +178,7 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  skills();
+  six_point_two_mogo_left();
 }
 
 
