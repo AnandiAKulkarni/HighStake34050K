@@ -527,7 +527,7 @@ void skills(){ //Slot 2
   //realeased  1st stake into corner with 5 rings
   
   
-  chassis.drive_distance(7.5);//made 10 to pick up 
+  chassis.drive_distance(9.2);//made 10 to pick up 
   chassis.turn_to_angle(-90);
   hook_out();
   intake_ring_in();
@@ -582,12 +582,19 @@ void skills(){ //Slot 2
   //Go to pick up mogo with blue ring 
   chassis.drive_distance(12);//used to be 20
   chassis.turn_to_angle(0);
-  chassis.drive_distance(63);
+  chassis.drive_distance(60);
   chassis.drive_distance(10, chassis.get_absolute_heading(), 3, 12);
   intake_ring_in();
   chassis.drive_distance(6);//used to be 10
+  sweeper_down();
   wait(0.2,seconds);
-  chassis.drive_distance(-10);
+  //new code starts here
+  intake_stop();
+  chassis.turn_to_angle(100);
+  wait(0.1,seconds);
+  sweeper_up();
+  chassis.turn_to_angle(0);
+  chassis.drive_distance(-5);
   hook_out();
   chassis.turn_to_angle(140);
   chassis.drive_distance(-28);
@@ -599,11 +606,9 @@ void skills(){ //Slot 2
   //chassis.drive_distance(-3);
 
   //Push 3rd mogo into corner
-  chassis.turn_to_angle(110);
-  chassis.drive_distance(24);
-  chassis.drive_distance(-8);
+  chassis.drive_distance(22);
   chassis.turn_to_angle(225);
-  chassis.drive_distance(-20);
+  chassis.drive_distance(-24);
   //Grab 4th mogo
   hook_out();
   wait(0.2,seconds);

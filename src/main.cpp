@@ -178,7 +178,7 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  six_point_auton_left();
+  skills();
 }
 
 
