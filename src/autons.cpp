@@ -383,12 +383,13 @@ void three_point_auton_left(){
  * The expected behavior is to return to the start angle, after making a complete turn.
  * This will be used for blue only.
  */
-void six_point_auton_right(){  //slot 3
+void six_point_auton_right(){  //slot 5
 //Facing the field, this code runs on the right side. It scores 2 rings on 2 stakes. 
 //Preload is in the chain
   //Facing the field, this code runs on the left side. It scores 2 rings on 2 stakes. 
 //Preload is in the chain
 bouncing_intake_up(); 
+wait(0.2,seconds);
 intake_ring_in();
 chassis.drive_distance(11, chassis.get_absolute_heading(), 3, 12);
 wait(0.4,seconds);
@@ -430,6 +431,7 @@ void six_point_auton_left(){ //slot 4
   //Facing the field, this code runs on the left side. It scores 2 rings on 2 stakes. 
 //Preload is in the chain
 bouncing_intake_up(); 
+wait(0.2,seconds);
 intake_ring_in();
 chassis.drive_distance(11, chassis.get_absolute_heading(), 3, 12);
 wait(0.4,seconds);
