@@ -8,6 +8,9 @@ extern bool isHookOut;
 extern bool isSweeperOut;
 extern bool isBouncingIntakeDown;
 
+extern const float skills_turn_settle_time;
+extern const float skills_turn_timeout;
+
 void default_constants();
 
 void three_point_auton_left();
