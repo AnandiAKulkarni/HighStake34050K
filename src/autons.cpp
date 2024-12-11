@@ -616,7 +616,7 @@ void skills(){ //Slot 2
   wait(0.2,seconds);
   //grabbed onto mago, now going to push into corner
   chassis.turn_to_angle(105,12,1,skills_turn_settle_time, skills_turn_timeout);
-  chassis.drive_distance(10);
+  drive_short_distance(10);
   chassis.drive_distance(20, chassis.get_absolute_heading(), 3, 12);
   chassis.turn_to_angle(165,12,1,skills_turn_settle_time, skills_turn_timeout);
   drive_short_distance(-15);
@@ -624,7 +624,7 @@ void skills(){ //Slot 2
   wait(0.2,seconds);
 
   //Grab 4th mogo
-  chassis.drive_distance(16);
+  drive_short_distance(16);
   chassis.turn_to_angle(90,12,1,skills_turn_settle_time, skills_turn_timeout);
   drive_long_distance(-40);
   chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
@@ -634,10 +634,37 @@ void skills(){ //Slot 2
   intake_ring_in();
   chain_ring_up();
   wait(0.2,seconds);
+  //score ring on mogo
   chassis.turn_to_angle(130,12,1,skills_turn_settle_time, skills_turn_timeout);
-  chassis.drive_distance(30);
-  
+  drive_short_distance(30);
+  chain_stop();
+  //pick up 1 ring
+  wait(0.3,seconds);
+  chassis.turn_to_angle(270,12,1,skills_turn_settle_time, skills_turn_timeout);
+  intake_stop();
   hook_out();
+  wait(0.2,seconds);
+  // let go of mogo, score picked up ring on wall stake
+  drive_short_distance(5);
+  chassis.turn_to_angle(220,12,1,skills_turn_settle_time, skills_turn_timeout);
+  drive_short_distance(-20);
+  chassis.turn_to_angle(180,12,1,skills_turn_settle_time, skills_turn_timeout);
+  drive_short_distance(-10);
+  intake_ring_in();
+  chain_ring_up();
+  wait(0.8,seconds);
+  drive_short_distance(2);
+  chassis.turn_to_angle(90,12,1,skills_turn_settle_time, skills_turn_timeout);
+  hook_out();
+  drive_short_distance(-10);
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
+  chassis.turn_to_angle(100,12,1,skills_turn_settle_time, skills_turn_timeout);
+  drive_short_distance(-35);
+
+  
+
+
+
 }
 
 /**
