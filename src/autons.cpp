@@ -605,47 +605,38 @@ void skills(){ //Slot 2
   drive_long_distance(60);
   chassis.drive_distance(10, chassis.get_absolute_heading(), 3, 12);
   intake_ring_in();
-  chassis.turn_to_angle(357,12,1,skills_turn_settle_time, skills_turn_timeout);
-  chassis.drive_distance(7);//used to be 10
-  sweeper_down();
-  wait(0.3,seconds);
-  chassis.drive_distance(8);
-  //new code starts here
-  intake_stop();
-  chassis.turn_to_angle(100,12,1,skills_turn_settle_time, skills_turn_timeout);
-  chassis.drive_distance(-2);
-  wait(0.1,seconds);
-  sweeper_up();
-  chassis.turn_to_angle(0,12,1,skills_turn_settle_time, skills_turn_timeout);
-  chassis.drive_distance(-10);
-  hook_out();
+  wait(0.2,seconds);
+  //1 ring in intake for wall stake
   chassis.turn_to_angle(140,12,1,skills_turn_settle_time, skills_turn_timeout);
-  chassis.drive_distance(-28);
+  drive_short_distance(-20);
+  intake_stop();
   chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
   wait(0.2,seconds);
   hook_in();
   wait(0.2,seconds);
-  
-  //chassis.drive_distance(-3);
-
-  //Push 3rd mogo into corner
-  chassis.drive_distance(24);
-  chassis.turn_to_angle(225,12,1,skills_turn_settle_time, skills_turn_timeout);
-  chassis.drive_distance(-22);
-  //Grab 4th mogo
+  //grabbed onto mago, now going to push into corner
+  chassis.turn_to_angle(105,12,1,skills_turn_settle_time, skills_turn_timeout);
+  chassis.drive_distance(10);
+  chassis.drive_distance(20, chassis.get_absolute_heading(), 3, 12);
+  chassis.turn_to_angle(165,12,1,skills_turn_settle_time, skills_turn_timeout);
+  drive_short_distance(-15);
   hook_out();
   wait(0.2,seconds);
-  chassis.drive_distance(11);
+
+  //Grab 4th mogo
+  chassis.drive_distance(16);
   chassis.turn_to_angle(90,12,1,skills_turn_settle_time, skills_turn_timeout);
-  chassis.drive_distance(-30);
+  drive_long_distance(-40);
   chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
   wait(0.4,seconds);
   hook_in();
-  wait(0.4,seconds);
+  wait(0.2,seconds);
   intake_ring_in();
   chain_ring_up();
-  chassis.turn_to_angle(110,12,1,skills_turn_settle_time, skills_turn_timeout);
-  chassis.drive_distance(-65);
+  wait(0.2,seconds);
+  chassis.turn_to_angle(130,12,1,skills_turn_settle_time, skills_turn_timeout);
+  chassis.drive_distance(30);
+  
   hook_out();
 }
 
