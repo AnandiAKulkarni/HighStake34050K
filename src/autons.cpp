@@ -196,11 +196,17 @@ void default_constants(){
  isSweeperOut = false;
  isBouncingIntakeDown = true;
 
- 
-  Brain.Screen.printAt(5, 160, "Set Default Values");
-  Brain.Screen.printAt(5, 180, "%d", isHookOut);
-  Brain.Screen.printAt(5, 200, "%d", isSweeperOut);
-  Brain.Screen.printAt(5, 220, "%d", isBouncingIntakeDown);
+  Brain.Screen.printAt(5, 40, "Intake temp, chain temp:");
+  Brain.Screen.printAt(5, 60, "%d", IntakeMotor.temperature());
+  Brain.Screen.printAt(5, 80, "%d", ChainMotor.temperature());
+  Brain.Screen.printAt(5, 100, "Drive temp: LB, LM, LF, RB, RM, RF");
+  Brain.Screen.printAt(5, 120, "%d", LeftBack.temperature());
+  Brain.Screen.printAt(5, 140, "%d", LeftMiddle.temperature());
+  Brain.Screen.printAt(5, 160, "%d", LeftFront.temperature());
+  Brain.Screen.printAt(5, 180, "%d", RightBack.temperature());
+  Brain.Screen.printAt(5, 200, "%d", RightMiddle.temperature());
+  Brain.Screen.printAt(5, 220, "%d", RightFront.temperature());
+  
 }
 
 /**
@@ -481,20 +487,15 @@ chassis.turn_to_angle(155);
 chassis.drive_distance(-15);
 //Put ring on stake and let go of stake
 }
-
-void skills(){ //Slot 2
-  Controller.Screen.print("skills");
-  // ArmMotor.spin(forward);
-  // wait(0.2,seconds);
-  // chain_ring_up();
-  // arm_to_rest();
+//First part of skills, ends at the start of the long distance between mogos 1 and 2
+ void skills_corner_1() {
   bouncing_intake_down();
   chain_ring_up();
   wait(1,seconds);
   //When arm motor is working, uncomment 1st 4 lines and comment past 2 lines
   chain_stop();
   //Preload scored on alliance stake
-  drive_short_distance(11.5);
+  drive_short_distance(13);
   chassis.turn_to_angle(90,12,1,skills_turn_settle_time, skills_turn_timeout);
   hook_out();  
   drive_short_distance(-10);
@@ -504,7 +505,7 @@ void skills(){ //Slot 2
   hook_in();
   wait(0.4,seconds);
   //Grabbed onto 1st mogo
-  drive_short_distance(-4);
+  drive_short_distance(-3);
   chassis.turn_to_angle(0,12,1,skills_turn_settle_time, skills_turn_timeout);
   chain_ring_up();
   intake_ring_in();
@@ -513,7 +514,7 @@ void skills(){ //Slot 2
   drive_short_distance(2);
   wait(0.3,seconds);
   chassis.turn_to_angle(270,12,1,skills_turn_settle_time, skills_turn_timeout);
-  drive_short_distance(29);
+  drive_short_distance(29.5);
   wait(0.3,seconds);
   //wait(0.5, seconds);
   //Picked 2st red ring, now scoring onto mogo
@@ -525,7 +526,7 @@ void skills(){ //Slot 2
   drive_short_distance(7);
   wait(0.3, seconds);
   //Picked up 3rd and 4th ring, waiting to score them
-  drive_short_distance(-12);
+  drive_short_distance(-8);
   //skipped picked up 5th ring, not waiting to score it
   chassis.turn_to_angle(270,12,1,skills_turn_settle_time, skills_turn_timeout);
   drive_short_distance(8);
@@ -542,10 +543,14 @@ void skills(){ //Slot 2
   hook_out();
   wait(0.2,seconds);
   //realeased  1st stake into corner with 5 rings
+    drive_short_distance(11);//made 10 to pick up
+    chassis.turn_to_angle(-90,12,1,220, skills_turn_timeout);
   
-  
-  drive_short_distance(18);//made 10 to pick up 
-  chassis.turn_to_angle(-90,12,1,220, skills_turn_timeout);
+}
+
+//Second part of skills, starts at the begining of distance between mogos 1 and 2, ends at the start of long distance between mogos 2 and 3
+void skills_corner_2() {
+  chassis.set_heading(-90);
   hook_out();
   intake_ring_in();
   //chain_ring_up();
@@ -579,7 +584,7 @@ void skills(){ //Slot 2
   drive_short_distance(7);
   wait(0.3, seconds);
   //Picked up 3rd and 4th ring, waiting to score them
-  drive_short_distance(-12);
+  drive_short_distance(-8);
   chassis.turn_to_angle(90,12,5,50, skills_turn_timeout);
   drive_short_distance(8);
   wait(0.2,seconds);
@@ -600,32 +605,43 @@ void skills(){ //Slot 2
   wait(0.2,seconds);
 
   //Go to pick up mogo with blue ring 
-  drive_short_distance(12);//used to be 20
+  drive_short_distance(15);//used to be 20
   chassis.turn_to_angle(0,12,1,220, skills_turn_timeout);
+
+}
+
+void skills_corner_3() {
+  hook_out();
+  intake_ring_in();
   drive_long_distance(60);
   chassis.drive_distance(10, chassis.get_absolute_heading(), 3, 12);
-  intake_ring_in();
-  wait(0.2,seconds);
-  //1 ring in intake for wall stake
-  chassis.turn_to_angle(140,12,1,skills_turn_settle_time, skills_turn_timeout);
-  drive_short_distance(-20);
   intake_stop();
+  //1 ring in intake for wall stake
+  chassis.turn_to_angle(142,12,1,skills_turn_settle_time, skills_turn_timeout);
+  drive_short_distance(-23);
   chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
-  wait(0.2,seconds);
+  wait(0.4,seconds);
   hook_in();
-  wait(0.2,seconds);
+  wait(0.4,seconds);
   //grabbed onto mago, now going to push into corner
   chassis.turn_to_angle(105,12,1,skills_turn_settle_time, skills_turn_timeout);
   drive_short_distance(10);
-  chassis.drive_distance(20, chassis.get_absolute_heading(), 3, 12);
-  chassis.turn_to_angle(165,12,1,skills_turn_settle_time, skills_turn_timeout);
-  drive_short_distance(-15);
+  chassis.drive_distance(15, chassis.get_absolute_heading(), 3, 12);
+  chassis.turn_to_angle(230,12,1,skills_turn_settle_time, skills_turn_timeout);
   hook_out();
+  drive_short_distance(7);
+  hook_in();
+  drive_short_distance(-16);
   wait(0.2,seconds);
 
   //Grab 4th mogo
-  drive_short_distance(16);
+  drive_short_distance(10);
   chassis.turn_to_angle(90,12,1,skills_turn_settle_time, skills_turn_timeout);
+}
+
+void skills_corner_4(){
+hook_out();
+  
   drive_long_distance(-40);
   chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
   wait(0.4,seconds);
@@ -660,6 +676,17 @@ void skills(){ //Slot 2
   chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
   chassis.turn_to_angle(100,12,1,skills_turn_settle_time, skills_turn_timeout);
   drive_short_distance(-35);
+}
+
+void skills(){ //Slot 2
+  Controller.Screen.print("skills");
+  skills_corner_1();
+  skills_corner_2();
+  skills_corner_3();
+  
+  
+
+  
 
   
 
