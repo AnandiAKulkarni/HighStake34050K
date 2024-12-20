@@ -641,41 +641,50 @@ void skills_corner_3() {
 
 void skills_corner_4(){
 hook_out();
-  
-  drive_long_distance(-40);
-  chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
+  chassis.set_heading(90);
+  drive_long_distance(-38);
+  chassis.drive_distance(-12, chassis.get_absolute_heading(), 3, 12);
+  intake_ring_out();
   wait(0.4,seconds);
   hook_in();
-  wait(0.2,seconds);
+  intake_stop();
+  wait(0.3,seconds);
   intake_ring_in();
   chain_ring_up();
   wait(0.2,seconds);
   //score ring on mogo
-  chassis.turn_to_angle(130,12,1,skills_turn_settle_time, skills_turn_timeout);
-  drive_short_distance(30);
-  chain_stop();
-  //pick up 1 ring
-  wait(0.3,seconds);
-  chassis.turn_to_angle(270,12,1,skills_turn_settle_time, skills_turn_timeout);
-  intake_stop();
-  hook_out();
-  wait(0.2,seconds);
-  // let go of mogo, score picked up ring on wall stake
-  drive_short_distance(5);
-  chassis.turn_to_angle(220,12,1,skills_turn_settle_time, skills_turn_timeout);
-  drive_short_distance(-20);
-  chassis.turn_to_angle(180,12,1,skills_turn_settle_time, skills_turn_timeout);
-  drive_short_distance(-10);
-  intake_ring_in();
-  chain_ring_up();
-  wait(0.8,seconds);
-  drive_short_distance(2);
+  // chassis.turn_to_angle(130,12,1,skills_turn_settle_time, skills_turn_timeout);
+  // drive_short_distance(30);
+  // chain_stop();
+  // //pick up 1 ring
+  // wait(0.3,seconds);
+  // chassis.turn_to_angle(270,12,1,skills_turn_settle_time, skills_turn_timeout);
+  // intake_stop();
+  // hook_out();
+  // wait(0.2,seconds);
+  // // let go of mogo, score picked up ring on wall stake
+  // drive_short_distance(5);
+  // chassis.turn_to_angle(220,12,1,skills_turn_settle_time, skills_turn_timeout);
+  // drive_short_distance(-20);
+  // chassis.turn_to_angle(180,12,1,skills_turn_settle_time, skills_turn_timeout);
+  // drive_short_distance(-10);
+  // intake_ring_in();
+  // chain_ring_up();
+  // wait(0.8,seconds);
+  // drive_short_distance(2);
   chassis.turn_to_angle(90,12,1,skills_turn_settle_time, skills_turn_timeout);
+  //hook_out();
+  //drive_short_distance(-10);
+  chassis.drive_distance(10, chassis.get_absolute_heading(), 3, 12);
+  chassis.turn_to_angle(105,12,1,skills_turn_settle_time, skills_turn_timeout);
+  drive_short_distance(-45);
+  chassis.turn_to_angle(95,12,3,50, skills_turn_timeout);
+  drive_short_distance(-18);
+  chassis.drive_distance(10, chassis.get_absolute_heading(), 3, 12);
+  chain_ring_down();
   hook_out();
-  drive_short_distance(-10);
-  chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
-  chassis.turn_to_angle(100,12,1,skills_turn_settle_time, skills_turn_timeout);
-  drive_short_distance(-35);
+  wait(0.3,seconds);
+  chassis.drive_distance(5);
 }
 
 void skills(){ //Slot 2
@@ -683,7 +692,7 @@ void skills(){ //Slot 2
   skills_corner_1();
   skills_corner_2();
   skills_corner_3();
-  
+  skills_corner_4();
   
 
   
