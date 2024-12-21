@@ -4,24 +4,12 @@ extern const float skills_turn_settle_time = 150;
 extern const float skills_turn_timeout = 2500;
 extern const float skills_drive_settle_time = 150;
 
-void arm_to_pickup(){
+void arm_to_rest(){
   ArmMotor.setStopping(coast);
   ArmMotor.spin(reverse);
 
   while (true){
-    if (RotationSensor.value() > 27500) //should be 27500
-    {
-      ArmMotor.stop();
-      break;
-   }   
-  }
-}
-
-void arm_to_rest(){
-  ArmMotor.setStopping(coast);
-  ArmMotor.spin(forward);
-  while (true){
-    if (RotationSensor.value() < 4000)
+    if (RotationSensor.value() > 11000) 
     {
       ArmMotor.stop();
       break;
@@ -30,14 +18,26 @@ void arm_to_rest(){
 }
 
 void arm_to_score(){
+  ArmMotor.setStopping(coast);
+  ArmMotor.spin(forward);
+  while (true){
+    if (RotationSensor.value() < 500)
+    {
+      ArmMotor.stop();
+      break;
+   }   
+  }
+}
+
+void arm_to_pickup(){
   // Set stopping to hold to keep arm stable in scoring position
   ArmMotor.setStopping(hold);
   // Going from rest postion to scoring position
-  if (RotationSensor.value() < 19100)
+  if (RotationSensor.value() < 8800)
   {
     ArmMotor.spin(reverse);
     while (true){
-    if ( RotationSensor.value() > 19100)
+    if ( RotationSensor.value() > 8800)
     {
       ArmMotor.stop();
       break;
@@ -46,11 +46,11 @@ void arm_to_score(){
   }
   
   // Going from pickup postion to scoring position
-  if (RotationSensor.value() > 19300)
+  if (RotationSensor.value() > 9000)
   {
     ArmMotor.spin(forward);
     while (true){
-    if ( RotationSensor.value() < 19300)
+    if ( RotationSensor.value() < 9000)
     {
       ArmMotor.stop();
       break;
@@ -195,7 +195,7 @@ void default_constants(){
  isHookOut = false;
  isSweeperOut = false;
  isBouncingIntakeDown = true;
-
+  Brain.Screen.printAt(5, 20, "%d", RotationSensor.value());
   Brain.Screen.printAt(5, 40, "Intake temp, chain temp:");
   Brain.Screen.printAt(5, 60, "%d", IntakeMotor.temperature());
   Brain.Screen.printAt(5, 80, "%d", ChainMotor.temperature());
