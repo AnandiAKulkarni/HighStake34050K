@@ -18,10 +18,10 @@ void arm_to_rest(){
 }
 
 void arm_to_score(){
-  ArmMotor.setStopping(coast);
+  ArmMotor.setStopping(hold);
   ArmMotor.spin(forward);
   while (true){
-    if (RotationSensor.value() < 500)
+    if (RotationSensor.value() < 700)
     {
       ArmMotor.stop();
       break;
@@ -32,7 +32,7 @@ void arm_to_score(){
 void arm_to_pickup(){
   // Set stopping to hold to keep arm stable in scoring position
   ArmMotor.setStopping(hold);
-  // Going from rest postion to scoring position
+  // Going from scoring postion to pickup position
   if (RotationSensor.value() < 8800)
   {
     ArmMotor.spin(reverse);
@@ -45,7 +45,7 @@ void arm_to_pickup(){
   }
   }
   
-  // Going from pickup postion to scoring position
+  // Going from resting postion to pickup position
   if (RotationSensor.value() > 9000)
   {
     ArmMotor.spin(forward);
@@ -526,14 +526,14 @@ chassis.drive_distance(-15);
   drive_short_distance(7);
   wait(0.3, seconds);
   //Picked up 3rd and 4th ring, waiting to score them
-  drive_short_distance(-8);
+  drive_short_distance(-9);
   //skipped picked up 5th ring, not waiting to score it
   chassis.turn_to_angle(270,12,1,skills_turn_settle_time, skills_turn_timeout);
   drive_short_distance(8);
   wait(0.2,seconds);
   drive_short_distance(-8);
   chassis.turn_to_angle(45,12,1,skills_turn_settle_time, skills_turn_timeout);//used to be 42
-  drive_short_distance(-14.5);//used to be -10
+  drive_short_distance(-13.5);//used to be -10
   chain_stop();
   intake_stop();
   chain_ring_down();
@@ -543,7 +543,7 @@ chassis.drive_distance(-15);
   hook_out();
   wait(0.2,seconds);
   //realeased  1st stake into corner with 5 rings
-    drive_short_distance(11);//made 10 to pick up
+    drive_short_distance(12);//made 10 to pick up
     chassis.turn_to_angle(-90,12,1,220, skills_turn_timeout);
   
 }
