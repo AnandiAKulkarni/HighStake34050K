@@ -28,7 +28,7 @@ void arm_to_score(){
    }   
   }
 }
-
+// hi this is a test comment. please work
 void arm_to_pickup(){
   // Set stopping to hold to keep arm stable in scoring position
   ArmMotor.setStopping(hold);
