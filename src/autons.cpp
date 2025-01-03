@@ -196,15 +196,24 @@ void sweeper_down() {
 void sweeper_up() {
   SweeperPiston.set(false);
 }
+void fast_turn(int angle) {
+  //  chassis.turn_to_angle(angle);
+  //  chassis.drive_stop(hold);
+   chassis.turn_to_angle(angle,12,1,skills_turn_settle_time, skills_turn_timeout);
+   chassis.drive_stop(hold);
 
+}
 //For small, imprecise distances
 void drive_short_distance(double short_distance){
-chassis.drive_distance(short_distance,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 5000);
+// chassis.drive_distance(short_distance);
+chassis.drive_distance(short_distance,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1000);
+chassis.drive_stop(hold);
 }
 
 //For long, more precise distances
 void drive_long_distance(double long_distance){
 chassis.drive_distance(long_distance,chassis.get_absolute_heading(),9,12,1.5, skills_drive_settle_time, 5000);
+chassis.drive_stop(hold);
 }
 
 /**
@@ -217,8 +226,8 @@ chassis.drive_distance(long_distance,chassis.get_absolute_heading(),9,12,1.5, sk
 
 void default_constants(){
   // Each constant set is in the form of (maxVoltage, kP, kI, kD, startI).
-  chassis.set_drive_constants(10, 1.5, 0, 10, 0);
-  chassis.set_heading_constants(6, .4, 0, 1, 0);
+  chassis.set_drive_constants(10, 1.5, 0.1, 10, 0); // KI was 0.055
+  chassis.set_heading_constants(6, .4, 0.1, 1, 0); //chassis.set_heading_constants(6, .4, 0, 1, 0);
   chassis.set_turn_constants(12, .4, .03, 3, 15);
   chassis.set_swing_constants(12, .3, .001, 2, 15);
 
@@ -226,6 +235,9 @@ void default_constants(){
   chassis.set_drive_exit_conditions(1.5, 300, 5000);
   chassis.set_turn_exit_conditions(1, 300, 3000);
   chassis.set_swing_exit_conditions(1, 300, 3000);
+  
+  // odom_constants();
+  // chassis.set_coordinates(0, 0, 0);
   
  isHookOut = false;
  isSweeperOut = false;
@@ -244,7 +256,6 @@ void default_constants(){
   Brain.Screen.printAt(5, 180, "%d", RightBack.temperature());
   Brain.Screen.printAt(5, 200, "%d", RightMiddle.temperature());
   Brain.Screen.printAt(5, 220, "%d", RightFront.temperature());
-  
 }
 
 /**
@@ -254,7 +265,6 @@ void default_constants(){
  */
 
 void odom_constants(){
-  default_constants();
   chassis.heading_max_voltage = 10;
   chassis.drive_max_voltage = 8;
   chassis.drive_settle_error = 3;
@@ -536,8 +546,8 @@ chassis.drive_distance(-15);
   chain_stop();
   intake_stop();
   //Preload scored on alliance stake
-  drive_short_distance(13);
-  chassis.turn_to_angle(90,12,1,skills_turn_settle_time, skills_turn_timeout);
+  drive_short_distance(12.4);
+  fast_turn(90);
   hook_out();  
   drive_short_distance(-10);
   chain_ring_down(); //To keep the mogo in correct position
@@ -547,47 +557,53 @@ chassis.drive_distance(-15);
   wait(0.4,seconds);
   //Grabbed onto 1st mogo
   drive_short_distance(-3);
-  chassis.turn_to_angle(0,12,1,skills_turn_settle_time, skills_turn_timeout);
+  fast_turn(0);
   chain_ring_up();
   intake_ring_in();
   drive_short_distance(22);
   //Picked up 1st ring 
-  drive_short_distance(2);
+  drive_short_distance(2.5);
   wait(0.3,seconds);
-  chassis.turn_to_angle(270,12,1,skills_turn_settle_time, skills_turn_timeout);
+  fast_turn(270);
   drive_short_distance(29.5);
   wait(0.3,seconds);
   //wait(0.5, seconds);
   //Picked 2st red ring, now scoring onto mogo
   drive_short_distance(-6);
-  chassis.turn_to_angle(180,12,1,skills_turn_settle_time, skills_turn_timeout);
+  fast_turn(180);
   drive_short_distance(28);
-  //wait(0.5, seconds);
+  
   wait(0.3,seconds);
-  drive_short_distance(7);
+  drive_short_distance(6); // used to be 7
   wait(0.3, seconds);
   //Picked up 3rd and 4th ring, waiting to score them
-  drive_short_distance(-9.5);
+  drive_short_distance(-13); // used to be _9.5,
   //skipped picked up 5th ring, not waiting to score it
   chassis.turn_to_angle(270,12,1,skills_turn_settle_time, skills_turn_timeout);
-  drive_short_distance(9);
+  drive_short_distance(12);
   wait(0.4,seconds);
-  drive_short_distance(-6);
-  chassis.turn_to_angle(49,12,1,skills_turn_settle_time, skills_turn_timeout);//used to be 42
-  drive_short_distance(-12.5);//used to be -10
+  drive_short_distance(-10);
+  fast_turn(45);//used to be 42
+  chassis.drive_distance(-20,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1600);
   chain_stop();
   intake_stop();
   chain_ring_down();
-  // wait(0.3,seconds);
+  wait(0.3,seconds);
   chain_stop();
   ChainMotor.stop();
   hook_out();
   wait(0.2,seconds);
   //realeased  1st stake into corner with 5 rings
-    drive_short_distance(8);//made 10 to pick up
-    chassis.turn_to_angle(-90,12,1,220, skills_turn_timeout);
+  drive_short_distance(2);
+  fast_turn(45);
+  drive_short_distance(14);
+  fast_turn(-90);
+  chassis.turn_to_angle(-90,12,1,220, skills_turn_timeout);
   
 }
+
+
+  
 
 //Second part of skills, starts at the begining of distance between mogos 1 and 2, ends at the start of long distance between mogos 2 and 3
 void skills_corner_2() {
@@ -595,7 +611,68 @@ void skills_corner_2() {
   hook_out();
   intake_ring_in();
   //chain_ring_up();
-  chassis.drive_distance(-57.5, chassis.get_absolute_heading(), 9, 12);//used to be 60, this morning made it 53
+  chassis.drive_distance(-55.5, chassis.get_absolute_heading(), 7, 12);//used to be 60, this morning made it 53
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);//3rd parameter used to be 4
+  wait(0.4,seconds);
+  hook_in();
+  wait(0.4,seconds);
+  //Grabbed onto 2nd mogo
+  
+  
+  //Reverse code of the 1st corner:
+  drive_short_distance(-4); //Previously was -4
+  chassis.turn_to_angle(0,12,1,skills_turn_settle_time, skills_turn_timeout);
+  chain_ring_up();
+  intake_ring_in();
+  drive_short_distance(22);
+  //Picked up 1st ring 
+  drive_short_distance(2);
+  wait(0.3,seconds);
+  chassis.turn_to_angle(90,12,1,skills_turn_settle_time, skills_turn_timeout);
+  drive_short_distance(29);
+  wait(0.3,seconds);
+  //wait(0.5, seconds);
+  //Picked 2st red ring, now scoring onto mogo
+  drive_short_distance(-3);
+  chassis.turn_to_angle(180,12,1,skills_turn_settle_time, skills_turn_timeout);
+  drive_short_distance(28);
+  wait(0.3,seconds);
+  //wait(0.5, seconds);
+  drive_short_distance(6);
+  wait(0.3, seconds);
+  //Picked up 3rd and 4th ring, waiting to score them
+  drive_short_distance(-12);
+  chassis.turn_to_angle(90,12,5,50, skills_turn_timeout);
+  drive_short_distance(12);
+  wait(0.2,seconds);
+  drive_short_distance(-10);
+  // wait(1,seconds);
+  // chassis.drive_distance(-6);
+  // wait(2,seconds);
+  //Picked up 5th ring, waiting to score it
+  chassis.turn_to_angle(315,12,1,skills_turn_settle_time, skills_turn_timeout);
+  chassis.drive_distance(-20,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1700);
+  chain_stop();
+  intake_stop();
+  chain_ring_down();
+  //wait(0.3,seconds);
+  chain_stop();
+  ChainMotor.stop();
+  hook_out();
+  wait(0.2,seconds);
+
+  //Go to pick up mogo with blue ring 
+  drive_short_distance(14);//used to be 20
+  chassis.turn_to_angle(0,12,1,220, skills_turn_timeout);
+
+}
+
+void skills_corner_2_red() {
+  chassis.set_heading(-90);
+  hook_out();
+  intake_ring_in();
+  //chain_ring_up();
+  chassis.drive_distance(-58.5, chassis.get_absolute_heading(), 9, 12);//used to be 60, this morning made it 53
   chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);//3rd parameter used to be 4
   wait(0.4,seconds);
   hook_in();
@@ -782,7 +859,7 @@ void three_point_auton_right(){
  */
 
 void tank_odom_test(){
-  odom_constants();
+  default_constants();
   chassis.set_coordinates(0, 0, 0);
   chassis.turn_to_point(24, 24);
   chassis.drive_to_point(24,24);
@@ -796,7 +873,7 @@ void tank_odom_test(){
  */
 
 void holonomic_odom_test(){
-  odom_constants();
+  default_constants();
   chassis.set_coordinates(0, 0, 0);
   chassis.holonomic_drive_to_pose(0, 18, 90);
   chassis.holonomic_drive_to_pose(18, 0, 180);

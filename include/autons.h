@@ -14,6 +14,7 @@ extern const float skills_turn_settle_time;
 extern const float skills_turn_timeout;
 
 void default_constants();
+void odom_constants();
 
 void three_point_auton_left();
 void six_point_auton_right();
@@ -23,6 +24,14 @@ void skills_corner_1();
 void skills_corner_2();
 void skills_corner_3();
 void skills_corner_4();
+void skills_corner_1_red();
+void skills_corner_2_red();
+void skills_corner_3_red();
+void skills_corner_4_red();
+void skills_corner_1_blue();
+void skills_corner_2_blue();
+void skills_corner_3_blue();
+void skills_corner_4_blue();
 void three_point_auton_right();
 void tank_odom_test();
 void holonomic_odom_test();
