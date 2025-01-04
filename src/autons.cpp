@@ -674,7 +674,7 @@ void skills_corner_2() {
 void skills_corner_3() {
   hook_out();
   intake_ring_in();
-  chassis.drive_distance(61, chassis.get_absolute_heading(), 7, 12);//Change 8 back to 7 for more precision
+  chassis.drive_distance(62, chassis.get_absolute_heading(), 7, 12);//Change 8 back to 7 for more precision
   chassis.drive_distance(10, chassis.get_absolute_heading(), 3, 12);
   intake_stop();
   //1 ring in intake for wall stake
