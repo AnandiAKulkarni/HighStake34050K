@@ -68,3 +68,4 @@ void arm_to_pickup();
 void arm_to_score();
 void drive_short_distance(double short_distance);
 void drive_long_distance(double long_distance);
+void fast_turn(int angle);

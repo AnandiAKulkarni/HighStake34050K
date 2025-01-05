@@ -181,8 +181,6 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  // drive_short_distance(24);
-  // wait(15, seconds);
   skills_corner_1();
   // skills_corner_2();
   // skills_corner_3();
