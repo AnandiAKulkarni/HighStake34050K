@@ -276,7 +276,7 @@ void odom_constants(){
   chassis.drive_min_voltage = 0;
 }
 
-void goal_rush_blue(){
+void goal_rush_red(){
 //Grab middle mogo
 hook_out();
 chassis.drive_distance(-38, chassis.get_absolute_heading(), 7, 12);
@@ -322,7 +322,7 @@ chassis.drive_distance(-15);
 hook_out();
 }
 
-void goal_rush_red(){
+void goal_rush_blue(){
 //Grab middle mogo
 hook_out();
 chassis.drive_distance(-38, chassis.get_absolute_heading(), 7, 12);
