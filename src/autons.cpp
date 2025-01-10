@@ -381,37 +381,65 @@ intake_ring_in();
 chain_ring_up();
 drive_short_distance(3);
 wait(0.5,seconds);
-chain_stop();
 intake_stop();
-fast_turn(180);
+drive_short_distance(6);
+fast_turn(190);
+intake_ring_in();
+drive_short_distance(5);
 bouncing_intake_up();
 intake_ring_out();
-drive_short_distance(12);
-drive_short_distance(-5);
-fast_turn(90);
-drive_short_distance(13);
+chassis.drive_distance(8, chassis.get_absolute_heading(), 3, 12);
 bouncing_intake_down();
-//intake_ring_in();
-chain_ring_up();
-fast_turn(195);
-drive_short_distance(10);
-wait(0.3,seconds);
-//picked up 1st ring in the 2 stacks of 2
-drive_short_distance(-5);
-fast_turn(120);
-drive_short_distance(-10);
-fast_turn(195);
 intake_ring_in();
 chain_ring_up();
-drive_short_distance(11);
 wait(0.3,seconds);
-drive_short_distance(-10);
-drive_short_distance(-3);
-fast_turn(315);
-drive_short_distance(20);
-chain_stop();
-intake_stop();
+drive_short_distance(-8);
+fast_turn(212);
+drive_short_distance(5.5);
+bouncing_intake_up();
+intake_ring_out();
+chassis.drive_distance(8, chassis.get_absolute_heading(), 3, 12);
+bouncing_intake_down();
+intake_ring_in();
+chain_ring_up();
+wait(0.4,seconds);
+drive_short_distance(-12);
+fast_turn(80);
 hook_out();
+drive_short_distance(-32);
+
+//chain_stop();
+//intake_stop();
+// fast_turn(180);
+// drive_short_distance(7);
+// bouncing_intake_up();
+// intake_ring_out();
+// drive_short_distance(5);
+// drive_short_distance(-5);
+// fast_turn(90);
+// drive_short_distance(13);
+// bouncing_intake_down();
+// //intake_ring_in();
+// chain_ring_up();
+// fast_turn(195);
+// drive_short_distance(10);
+// wait(0.3,seconds);
+// //picked up 1st ring in the 2 stacks of 2
+// drive_short_distance(-5);
+// fast_turn(120);
+// drive_short_distance(-10);
+// fast_turn(195);
+// intake_ring_in();
+// chain_ring_up();
+// drive_short_distance(11);
+// wait(0.3,seconds);
+// drive_short_distance(-10);
+// drive_short_distance(-3);
+// fast_turn(315);
+// drive_short_distance(20);
+// chain_stop();
+// intake_stop();
+// hook_out();
 //
 
 }
@@ -429,51 +457,46 @@ intake_ring_in();
 chain_ring_up();
 drive_short_distance(3);
 wait(0.5,seconds);
-chain_stop();
 intake_stop();
-fast_turn(180);
+drive_short_distance(6);
+fast_turn(170);
+intake_ring_in();
+drive_short_distance(5);
 bouncing_intake_up();
 intake_ring_out();
-drive_short_distance(12);
-drive_short_distance(-5);
-fast_turn(270);
-drive_short_distance(13);
+chassis.drive_distance(8, chassis.get_absolute_heading(), 3, 12);
 bouncing_intake_down();
-//intake_ring_in();
-chain_ring_up();
-fast_turn(165);
-drive_short_distance(10);
-wait(0.3,seconds);
-//picked up 1st ring in the 2 stacks of 2
-drive_short_distance(-5);
-fast_turn(240);
-drive_short_distance(-10);
-fast_turn(165);
 intake_ring_in();
 chain_ring_up();
-drive_short_distance(11);
 wait(0.3,seconds);
-drive_short_distance(-10);
-drive_short_distance(-3);
-fast_turn(45);
-drive_short_distance(20);
-chain_stop();
-intake_stop();
+drive_short_distance(-8);
+fast_turn(148);
+drive_short_distance(5.5);
+bouncing_intake_up();
+intake_ring_out();
+chassis.drive_distance(8, chassis.get_absolute_heading(), 3, 12);
+bouncing_intake_down();
+intake_ring_in();
+chain_ring_up();
+wait(0.4,seconds);
+drive_short_distance(-12);
+fast_turn(280);
 hook_out();
-//
-
+drive_short_distance(-32);
 }
 
 void preload_mogo_left_side () {
   hook_out();
   drive_short_distance(-8);
   fast_turn(330);
-  drive_short_distance(-14);
-  chassis.drive_distance(-7, chassis.get_absolute_heading(), 3, 12);
+  drive_short_distance(-12);
+  chassis.drive_distance(-9, chassis.get_absolute_heading(), 3, 12);
   hook_in(); //hook in
-  wait(0.3,seconds);
-// Shove ring on the stake
   chain_ring_up();
+  intake_ring_in();
+  wait(0.2,seconds);
+// Shove ring on the stake
+  
   // wait(2,seconds);
   // chain_stop();
 }
@@ -481,12 +504,13 @@ void preload_mogo_right_side () {
   hook_out();
   drive_short_distance(-8);
   fast_turn(30);
-  drive_short_distance(-14);
-  chassis.drive_distance(-7, chassis.get_absolute_heading(), 3, 12);
+  drive_short_distance(-12);
+  chassis.drive_distance(-9, chassis.get_absolute_heading(), 3, 12);
   hook_in(); //hook in
-  wait(0.3,seconds);
-// Shove ring on the stake
   chain_ring_up();
+  intake_ring_in();
+  wait(0.2,seconds);
+  
   //wait(2,seconds);
   //chain_stop();
 }

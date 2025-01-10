@@ -181,10 +181,7 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  skills_corner_1();
-  skills_corner_2();
-  skills_corner_3();
-  skills_corner_4();
+  one_stake_blue();
 
 }
 
