@@ -518,28 +518,23 @@ void preload_mogo_right_side () {
 
 void four_point_auton_left(){ //Slot 8
   preload_mogo_left_side();
-//Pick up ring 2
-  chassis.drive_distance(-2);
-  chassis.turn_to_angle(90);
+  drive_short_distance(-2);
+  fast_turn(90);
   bouncing_intake_up();
   intake_ring_out();
-  chassis.drive_distance(24);
-  chassis.drive_distance(-10);
+  drive_short_distance(23);
   bouncing_intake_down();
   intake_ring_in();
-  chassis.drive_distance(15);
-  wait(1,seconds);
   chain_ring_up();
+  drive_short_distance(3);
   wait(1.5,seconds);
-  chassis.drive_distance(-27);
-  chain_stop();
   intake_stop();
-  hook_out();
+  drive_long_distance(-20);
 
   //take stake out
   //Touch central structure
   chassis.turn_to_angle(45);
-  chassis.drive_distance(-14);
+  chassis.drive_distance(-11);
   hook_out(); //hook out
   wait(0.5,seconds);
   //hook_out()
@@ -562,22 +557,25 @@ void pickup_bottom_ring_stack() {
 
 // shove 2 rings on mogo
 void four_point_auton_right(){ //Slot 7
-   preload_mogo_right_side();
- //Go towards  ring 2
-  chassis.drive_distance(-2);
-  chassis.turn_to_angle(270);
-  pickup_bottom_ring_stack();
+
+  preload_mogo_right_side();
+  drive_short_distance(-2);
+  fast_turn(270);
+  bouncing_intake_up();
+  intake_ring_out();
+  drive_short_distance(23);
+  bouncing_intake_down();
+  intake_ring_in();
   chain_ring_up();
+  drive_short_distance(3);
   wait(1.5,seconds);
-  chassis.drive_distance(-27);
-  chain_stop();
   intake_stop();
-  hook_out();
+  drive_long_distance(-20);
 
   //take stake out
   //Touch central structure
   chassis.turn_to_angle(315);
-  chassis.drive_distance(-14);
+  chassis.drive_distance(-11);
   hook_out(); //hook out
   wait(0.5,seconds);
   //hook_out()
