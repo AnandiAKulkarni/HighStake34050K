@@ -309,11 +309,12 @@ wait(0.2,seconds);
 drive_short_distance(9.5);
 //pick up mogo 2
 fast_turn(270);
-drive_short_distance(-18);
+drive_short_distance(-18.5);
 chassis.drive_distance(-8, chassis.get_absolute_heading(), 3, 12);
 hook_in();
 intake_ring_out();
 wait(0.3,seconds);
+drive_short_distance(0.5);
 intake_ring_in();
 chain_ring_up();
 wait(1.7,seconds);
@@ -325,16 +326,16 @@ hook_out();
 void goal_rush_blue(){
 //Grab middle mogo
 hook_out();
-chassis.drive_distance(-38, chassis.get_absolute_heading(), 7, 12);
+chassis.drive_distance(-35, chassis.get_absolute_heading(), 5, 12);
 fast_turn(330);
-chassis.drive_distance(-9.5, chassis.get_absolute_heading(), 3, 12);
+chassis.drive_distance(-14.5, chassis.get_absolute_heading(), 3, 12);
 hook_in();
 wait(0.3,seconds);
 // Shove preload on the stake
 chain_ring_up();
 intake_ring_in();
 //pull mogo away from middle
-drive_short_distance(7);
+drive_short_distance(10);
 //pick up bottom ring from stack
 fast_turn(55);
 bouncing_intake_up();
@@ -352,14 +353,15 @@ drive_short_distance(-10);
 intake_stop();
 hook_out();
 wait(0.2,seconds);
-drive_short_distance(9.5);
+drive_short_distance(5.5);
 //pick up mogo 2
 fast_turn(90);
-drive_short_distance(-18);
+drive_short_distance(-19);
 chassis.drive_distance(-8, chassis.get_absolute_heading(), 3, 12);
 hook_in();
 intake_ring_out();
 wait(0.3,seconds);
+drive_short_distance(1);
 intake_ring_in();
 chain_ring_up();
 wait(1.7,seconds);
@@ -893,7 +895,7 @@ void skills_corner_3() {
   chassis.drive_distance(10, chassis.get_absolute_heading(), 5, 12);
   intake_stop();
   //1 ring in intake for wall stake
-  chassis.turn_to_angle(142,12,1,skills_turn_settle_time, skills_turn_timeout);
+  chassis.turn_to_angle(144,12,1,skills_turn_settle_time, skills_turn_timeout); //changed from 142 day of comp
   drive_short_distance(-25);
   chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
   wait(0.2,seconds); //Can this be reduced?
@@ -903,7 +905,8 @@ void skills_corner_3() {
   //grabbed onto mago, now going to push into corner
   chassis.turn_to_angle(105,12,1,skills_turn_settle_time, skills_turn_timeout);
   drive_short_distance(10);
-  chassis.drive_distance(15, chassis.get_absolute_heading(), 4, 12);
+  chassis.drive_distance(15, chassis.get_absolute_heading(), 4, 12, 1.5, skills_drive_settle_time, 1000);
+  drive_short_distance(-3);
   chassis.turn_to_angle(230,12,1,skills_turn_settle_time, skills_turn_timeout);
   hook_out();
   drive_short_distance(7);
@@ -919,42 +922,33 @@ void skills_corner_3() {
 void skills_corner_4(){
 hook_out();
   chassis.set_heading(90);
-  drive_long_distance(-40);
-  chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12);
+  //score picked up ring on alliance stake
+  drive_long_distance(-33);
+  fast_turn(150);
+  chassis.drive_distance(-20,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 200);
   intake_ring_out();
-  wait(0.4,seconds); //Can this be reduced?
-  hook_in();
-  //intake_stop();
-  wait(0.2,seconds);
+  wait(0.2,seconds); //Can this be reduced?
   intake_ring_in();
   chain_ring_up();
-  wait(0.2,seconds);
-  //score ring on mogo
-  // chassis.turn_to_angle(130,12,1,skills_turn_settle_time, skills_turn_timeout);
-  // drive_short_distance(30);
-  // chain_stop();
-  // //pick up 1 ring
-  // wait(0.3,seconds);
-  // chassis.turn_to_angle(270,12,1,skills_turn_settle_time, skills_turn_timeout);
-  // intake_stop();
-  // hook_out();
-  // wait(0.2,seconds);
-  // // let go of mogo, score picked up ring on wall stake
-  // drive_short_distance(5);
-  // chassis.turn_to_angle(220,12,1,skills_turn_settle_time, skills_turn_timeout);
-  // drive_short_distance(-20);
-  // chassis.turn_to_angle(180,12,1,skills_turn_settle_time, skills_turn_timeout);
-  // drive_short_distance(-10);
-  // intake_ring_in();
-  // chain_ring_up();
-  // wait(0.8,seconds);
-  // drive_short_distance(2);
-  chassis.turn_to_angle(90,12,1,skills_turn_settle_time, skills_turn_timeout);
-  //hook_out();
-  //drive_short_distance(-10);
-  chassis.drive_distance(10, chassis.get_absolute_heading(), 3, 12);
+  wait(2.2,seconds);
+  //score ring on alliance stake
+  drive_short_distance(18);
+  hook_out();
+  fast_turn(90);
+  drive_short_distance(-13);
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12);
+  hook_in();
+  wait(0.3,seconds);
+  fast_turn(225);
+  intake_ring_in();
+  chain_ring_up();
+  drive_short_distance(30);
+  wait(0.3,seconds);
+  //picked up ring, now scoring on mogo
+  fast_turn(190);
+  drive_short_distance(-35);
   chassis.turn_to_angle(105,12,1,skills_turn_settle_time, skills_turn_timeout);
-  chassis.drive_distance(-45, chassis.get_absolute_heading(), 12, 12);
+  chassis.drive_distance(-20, chassis.get_absolute_heading(), 12, 12);
   chassis.turn_to_angle(95,12,3,50, skills_turn_timeout);
   drive_short_distance(-18);
   chassis.drive_distance(10, chassis.get_absolute_heading(), 3, 12);
