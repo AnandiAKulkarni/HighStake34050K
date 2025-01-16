@@ -17,4 +17,5 @@ extern digital_out HookPiston;
 extern digital_out BouncingIntakePiston;
 extern digital_out SweeperPiston;
 extern rotation RotationSensor;
+extern optical ColorSensor;
 void  vexcodeInit( void );

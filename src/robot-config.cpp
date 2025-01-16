@@ -18,6 +18,7 @@ motor RightMiddle = motor(PORT14, ratio6_1, true);
 motor RightBack = motor(PORT15, ratio6_1, true);
 motor ChainMotor = motor(PORT16, ratio6_1, true);
 rotation RotationSensor = rotation(PORT8);
+optical ColorSensor = optical(PORT19);
 motor IntakeMotor = motor(PORT17, ratio6_1, true);
 motor ArmMotor = motor(PORT18, ratio6_1, false);
 digital_out HookPiston = digital_out(Brain.ThreeWirePort.B);

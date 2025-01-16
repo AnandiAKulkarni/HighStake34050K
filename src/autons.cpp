@@ -17,6 +17,20 @@ void arm_to_rest(){
   }
 }
 
+int hook_out_on_blue_ring() {
+  while (true)
+  {
+    color DetectedColor = ColorSensor.color();
+    if (DetectedColor == color::blue) {
+      hook_out();
+      break;
+    }
+    vex::task::sleep(200);
+  }
+    return(0);
+
+}
+
 void arm_to_score(){
   ArmMotor.setStopping(hold);
   ArmMotor.spin(forward);

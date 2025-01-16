@@ -181,6 +181,7 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
+  //vex::task hookOutOnWrongRingTask = task(hook_out_on_blue_ring);
   skills();
 
 }
