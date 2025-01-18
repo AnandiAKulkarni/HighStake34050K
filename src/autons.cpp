@@ -1064,7 +1064,7 @@ void skills_corner_1_safe() {
   hook_out();  
   drive_short_distance(-10);
   chain_ring_down(); //To keep the mogo in correct position
-  chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12); 
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12); 
   wait(0.2,seconds); //Can this be reduced?
   hook_in();
   wait(0.3,seconds); //Can this be reduced?
@@ -1120,8 +1120,8 @@ void skills_corner_2_safe() {
   hook_out();
   intake_ring_in();
   //chain_ring_up();
-  chassis.drive_distance(-55.5, chassis.get_absolute_heading(), 7, 12);//Change 8 back to 7 for more precision
-  chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);//3rd parameter used to be 4
+  chassis.drive_distance(-55.5, chassis.get_absolute_heading(), 6, 12);//Change 8 back to 7 for more precision
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12);//3rd parameter used to be 4
   wait(0.2,seconds); //Can his be reduced?
   hook_in();
   wait(0.3,seconds); //Can this be reduced?
@@ -1157,6 +1157,7 @@ void skills_corner_2_safe() {
   // drive_short_distance(-10);
   //Picked up 5th ring, waiting to score it
   chassis.turn_to_angle(315,12,1,skills_turn_settle_time, skills_turn_timeout);
+  wait(0.2,seconds);
   hook_out();
   wait(0.2,seconds);
   chassis.drive_distance(3);
@@ -1185,16 +1186,16 @@ void skills_corner_3_safe() {
   intake_ring_in();
   chassis.drive_distance(62, chassis.get_absolute_heading(), 7, 12);//Change 8 back to 7 for more precision
   //make velocity here higher to cut 0.2 ish sec
-  chassis.drive_distance(10, chassis.get_absolute_heading(), 5, 12);
+  chassis.drive_distance(10, chassis.get_absolute_heading(), 6, 12);
   intake_stop();
   //1 ring in intake for wall stake
-  chassis.turn_to_angle(145,12,1,skills_turn_settle_time, skills_turn_timeout);
-  drive_short_distance(-25);
-  chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
+  chassis.turn_to_angle(146,12,1,skills_turn_settle_time, skills_turn_timeout);
+  drive_short_distance(-26);
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 5, 12);
   wait(0.2,seconds); //Can this be reduced?
   hook_in();
   wait(0.3,seconds); //Can this be reduced?
-  drive_short_distance(2);
+  drive_short_distance(3);
   //grabbed onto mago, now going to push into corner
   chassis.turn_to_angle(105,12,1,skills_turn_settle_time, skills_turn_timeout);
   drive_short_distance(10);
@@ -1214,8 +1215,9 @@ void skills_corner_3_safe() {
 void skills_corner_4_safe(){
 hook_out();
   chassis.set_heading(90);
-  drive_long_distance(-40);
+  drive_long_distance(-32);
   chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12);
+  drive_long_distance(-8);
   intake_ring_out();
   wait(0.4,seconds); //Can this be reduced?
   hook_in();
@@ -1231,8 +1233,8 @@ hook_out();
   chassis.turn_to_angle(105,12,1,skills_turn_settle_time, skills_turn_timeout);
   chassis.drive_distance(-45, chassis.get_absolute_heading(), 12, 12);
   chassis.turn_to_angle(95,12,3,50, skills_turn_timeout);
-  drive_short_distance(-18);
-  chassis.drive_distance(10, chassis.get_absolute_heading(), 3, 12);
+  drive_short_distance(-19);
+  chassis.drive_distance(10, chassis.get_absolute_heading(), 4, 12);
   chain_ring_down();
   hook_out();
   wait(0.2,seconds);
