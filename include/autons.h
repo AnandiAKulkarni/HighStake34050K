@@ -72,3 +72,4 @@ void drive_short_distance(double short_distance);
 void drive_long_distance(double long_distance);
 void fast_turn(int angle);
 int hook_out_on_blue_ring();
+int arm_to_pickup_task();

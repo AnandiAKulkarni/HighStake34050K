@@ -23,12 +23,20 @@ int hook_out_on_blue_ring() {
     color DetectedColor = ColorSensor.color();
     if (DetectedColor == color::blue) {
       hook_out();
+      isHookOut = !isHookOut;
       break;
     }
-    vex::task::sleep(200);
+    vex::task::sleep(20);
   }
     return(0);
 
+}
+int arm_to_pickup_task() {
+  while (true)
+  {
+    Controller.ButtonLeft.pressed(arm_to_pickup);
+  }
+    return(0);
 }
 
 void arm_to_score(){
