@@ -26,7 +26,22 @@ int hook_out_on_blue_ring() {
       isHookOut = !isHookOut;
       break;
     }
-    vex::task::sleep(20);
+    vex::task::sleep(10);
+  }
+    return(0);
+
+}
+
+int hook_out_on_red_ring() {
+  while (true)
+  {
+    color DetectedColor = ColorSensor.color();
+    if (DetectedColor == color::red) {
+      hook_out();
+      isHookOut = !isHookOut;
+      break;
+    }
+    vex::task::sleep(10);
   }
     return(0);
 
