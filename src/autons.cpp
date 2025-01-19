@@ -9,9 +9,9 @@ void arm_to_rest(){
   ArmMotor.spin(reverse);
 
   while (true){
-    if (RotationSensor.value() > 25800) 
+    if (RotationSensor.value() > 24900) 
     {
-      ArmMotor.stop();
+      ArmMotor.stop(coast);
       break;
    }   
   }
@@ -31,10 +31,11 @@ int hook_out_on_blue_ring() {
     return(0);
 
 }
-int arm_to_pickup_task() {
+int arm_task() {
   while (true)
   {
     Controller.ButtonLeft.pressed(arm_to_pickup);
+    Controller.ButtonDown.pressed(arm_to_rest);
   }
     return(0);
 }
