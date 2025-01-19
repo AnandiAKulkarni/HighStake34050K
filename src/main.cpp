@@ -215,7 +215,7 @@ void usercontrol(void) {
     // update your motors, etc.
     // ........................................................................
     
-    vex::task hookOutOnWrongRingTask = task(hook_out_on_blue_ring);
+    //vex::task hookOutOnWrongRingTask = task(hook_out_on_blue_ring);
     vex::task armTask = task(arm_task);
     Controller.ButtonL1.pressed(intake_ring_in);
     Controller.ButtonL2.pressed(intake_ring_out);
