@@ -70,6 +70,7 @@ void arm_to_score(){
 void arm_to_pickup(){
   // Set stopping to hold to keep arm stable in scoring position
   ArmMotor.setStopping(hold);
+  chassis.drive_stop(coast);
   // Going from scoring postion to pickup position
   if (RotationSensor.value() < 24200)
   {
@@ -443,10 +444,10 @@ bouncing_intake_down();
 intake_ring_in();
 chain_ring_up();
 wait(0.4,seconds);
-drive_short_distance(-12);
+drive_short_distance(-15);
 fast_turn(80);
 hook_out();
-drive_short_distance(-32);
+drive_short_distance(-34);
 
 //chain_stop();
 //intake_stop();
@@ -519,10 +520,10 @@ bouncing_intake_down();
 intake_ring_in();
 chain_ring_up();
 wait(0.4,seconds);
-drive_short_distance(-12);
+drive_short_distance(-15);
 fast_turn(280);
 hook_out();
-drive_short_distance(-32);
+drive_short_distance(-34);
 }
 
 void preload_mogo_left_side () {

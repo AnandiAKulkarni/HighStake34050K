@@ -181,11 +181,8 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  vex::task hookOutOnWrongRingTask = task(hook_out_on_blue_ring);
-  hook_in();
-  chain_ring_up();
-  intake_ring_in();
-  chassis.turn_to_angle(180);
+  //vex::task hookOutOnWrongRingTask = task(hook_out_on_red_ring);
+  four_point_auton_left();
 
 }
 
@@ -216,7 +213,7 @@ void usercontrol(void) {
     // ........................................................................
     
     //vex::task hookOutOnWrongRingTask = task(hook_out_on_blue_ring);
-    vex::task armTask = task(arm_task);
+    //vex::task armTask = task(arm_task);
     Controller.ButtonL1.pressed(intake_ring_in);
     Controller.ButtonL2.pressed(intake_ring_out);
     Controller.ButtonL1.released(intake_stop);
@@ -229,8 +226,8 @@ void usercontrol(void) {
     Controller.ButtonA.pressed(sweeper_toggle);
     // Controller.ButtonY.pressed(sweeper_down);
     // Controller.ButtonB.pressed(sweeper_up);
-    //Controller.ButtonDown.pressed(arm_down);
-    //Controller.ButtonLeft.pressed(arm_to_pickup);
+    Controller.ButtonDown.pressed(arm_down);
+    Controller.ButtonLeft.pressed(arm_to_pickup);
     Controller.ButtonRight.pressed(arm_stop);
     Controller.ButtonUp.pressed(arm_up);
     
