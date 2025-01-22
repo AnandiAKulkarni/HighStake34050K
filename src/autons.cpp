@@ -20,13 +20,14 @@ void arm_to_rest(){
 int hook_out_on_blue_ring() {
   while (true)
   {
+    ColorSensor.setLightPower(100, percent);
     color DetectedColor = ColorSensor.color();
     if (DetectedColor == color::blue) {
       hook_out();
       isHookOut = !isHookOut;
       break;
     }
-    vex::task::sleep(10);
+    vex::task::sleep(5);
   }
     return(0);
 
@@ -35,13 +36,15 @@ int hook_out_on_blue_ring() {
 int hook_out_on_red_ring() {
   while (true)
   {
+    ColorSensor.setLightPower(100, percent);
     color DetectedColor = ColorSensor.color();
+    
     if (DetectedColor == color::red) {
       hook_out();
       isHookOut = !isHookOut;
       break;
     }
-    vex::task::sleep(10);
+    vex::task::sleep(5);
   }
     return(0);
 
@@ -545,8 +548,8 @@ void preload_mogo_right_side () {
   hook_out();
   drive_short_distance(-8);
   fast_turn(30);
-  drive_short_distance(-12);
-  chassis.drive_distance(-9, chassis.get_absolute_heading(), 3, 12);
+  drive_short_distance(-11);
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
   hook_in(); //hook in
   chain_ring_up();
   intake_ring_in();
