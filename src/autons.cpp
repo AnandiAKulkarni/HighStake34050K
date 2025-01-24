@@ -413,6 +413,7 @@ hook_out();
 }
 
 void one_stake_red(){
+vex::task hookOutOnWrongRingTask = task(hook_out_on_blue_ring);
 //four_point_auton_left without the touch
 preload_mogo_left_side();
 drive_short_distance(-2);
@@ -449,6 +450,7 @@ chain_ring_up();
 wait(0.4,seconds);
 drive_short_distance(-15);
 fast_turn(80);
+hookOutOnWrongRingTask.stop();
 hook_out();
 drive_short_distance(-34);
 
@@ -489,6 +491,7 @@ drive_short_distance(-34);
 }
 
 void one_stake_blue(){
+vex::task hookOutOnWrongRingTask = task(hook_out_on_red_ring);
 //four_point_auton_left without the touch
 preload_mogo_right_side();
 drive_short_distance(-2);
@@ -525,6 +528,7 @@ chain_ring_up();
 wait(0.4,seconds);
 drive_short_distance(-15);
 fast_turn(280);
+hookOutOnWrongRingTask.stop();
 hook_out();
 drive_short_distance(-34);
 }
