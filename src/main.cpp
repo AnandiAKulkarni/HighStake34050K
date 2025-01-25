@@ -181,7 +181,7 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  one_stake_blue();
+  goal_rush_blue();
 
 }
 
