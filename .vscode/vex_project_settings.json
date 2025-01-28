@@ -1,7 +1,7 @@
 {
 	"project": {
-		"name": "goal_rush_blue",
-		"slot": 3,
+		"name": "fixed_safe_skills",
+		"slot": 6,
 		"description": "Empty V5 C++ Project",
 		"platform": "V5",
 		"creationDate": "Sun, 22 Sep 2024 23:54:34 GMT",

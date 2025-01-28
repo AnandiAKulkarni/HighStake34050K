@@ -113,6 +113,7 @@ bool isSweeperOut = false;
 bool isBouncingIntakeDown = true;
 bool isArmMovingDown =false;
 bool isArmMovingUp =false;
+bool isArmGoingToPickup = false;
 
 /**
  * Function before autonomous. It prints the current auton number on the screen
@@ -181,7 +182,7 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  goal_rush_blue();
+  safe_skills();
 
 }
 
@@ -229,6 +230,8 @@ void usercontrol(void) {
     Controller.ButtonLeft.pressed(arm_to_pickup);
     Controller.ButtonRight.pressed(arm_stop);
     Controller.ButtonUp.pressed(arm_up);
+    RotationSensor.changed(rotation_sensor_callback);
+    
     
 
     //Replace this line with chassis.control_tank(); for tank drive 

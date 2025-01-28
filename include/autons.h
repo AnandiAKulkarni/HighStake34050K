@@ -9,13 +9,14 @@ extern bool isSweeperOut;
 extern bool isBouncingIntakeDown;
 extern bool isArmMovingDown;
 extern bool isArmMovingUp;
+extern bool isArmGoingToPickup;
 
 extern const float skills_turn_settle_time;
 extern const float skills_turn_timeout;
 
 void default_constants();
 void odom_constants();
-
+void rotation_sensor_callback();
 void three_point_auton_left();
 void six_point_auton_right();
 void six_point_auton_left();

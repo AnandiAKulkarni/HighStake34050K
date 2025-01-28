@@ -69,37 +69,42 @@ void arm_to_score(){
    }   
   }
 }
-// hi this is a test comment. please work
+
+
 void arm_to_pickup(){
   // Set stopping to hold to keep arm stable in scoring position
   ArmMotor.setStopping(hold);
-  chassis.drive_stop(coast);
-  // Going from scoring postion to pickup position
-  if (RotationSensor.value() < 24200)
+  isArmGoingToPickup = true;
+  if (isArmGoingToPickup && RotationSensor.value() < 24200)
   {
     ArmMotor.spin(reverse);
-    while (true){
-    if ( RotationSensor.value() > 24200)
-    {
-      ArmMotor.stop(hold);
-      break;
-   }   
-  }
   }
   
   // Going from resting postion to pickup position
-  if (RotationSensor.value() > 24400)
+  if (isArmGoingToPickup && RotationSensor.value() > 24400)
   {
     ArmMotor.spin(forward);
-    while (true){
-    if ( RotationSensor.value() < 24400)
+  }
+}
+
+void rotation_sensor_callback() {
+  int rotationValue = RotationSensor.value();
+  // Going from scoring postion to pickup position
+  if (isArmGoingToPickup && rotationValue < 24200)
+  {
+    ArmMotor.spin(reverse);
+  }
+  
+  // Going from resting postion to pickup position
+  if (isArmGoingToPickup && rotationValue > 24400)
+  {
+    ArmMotor.spin(forward);
+  }
+  if ( isArmGoingToPickup && 24200 < rotationValue && rotationValue < 24400)
     {
       ArmMotor.stop(hold);
-      break;
+      isArmGoingToPickup = false;
     }   
-    
-  }
-  }
 }
 
 void intake_ring_in() {
@@ -1086,7 +1091,7 @@ void skills_corner_1_safe() {
   bouncing_intake_down();
   chain_ring_up();
   intake_ring_in();
-  wait(1,seconds);
+  wait(0.8,seconds);
   //When arm motor is working, uncomment 1st 4 lines and comment past 2 lines
   chain_stop();
   intake_stop();
@@ -1108,7 +1113,7 @@ void skills_corner_1_safe() {
   drive_short_distance(22);
   //Picked up 1st ring 
   drive_short_distance(2.5);
-  wait(0.2,seconds);
+  wait(0.1,seconds);
   fast_turn(270);
   drive_short_distance(29.5);
   //wait(0.2,seconds);
@@ -1128,6 +1133,7 @@ void skills_corner_1_safe() {
   // drive_short_distance(12);
   // wait(0.3,seconds);
   // drive_short_distance(-10);
+  chassis.turn_to_angle(270,12,5,100, 1000);
   fast_turn(45);//used to be 42
   chassis.drive_distance(-20,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1400);
   chain_stop();
@@ -1152,7 +1158,7 @@ void skills_corner_2_safe() {
   hook_out();
   intake_ring_in();
   //chain_ring_up();
-  chassis.drive_distance(-55.5, chassis.get_absolute_heading(), 6, 12);//Change 8 back to 7 for more precision
+  chassis.drive_distance(-56.5, chassis.get_absolute_heading(), 6, 12);//Changed today from 55.5 to 56.5
   chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12);//3rd parameter used to be 4
   wait(0.2,seconds); //Can his be reduced?
   hook_in();
@@ -1219,7 +1225,7 @@ void skills_corner_3_safe() {
   intake_ring_in();
   chassis.drive_distance(62, chassis.get_absolute_heading(), 7, 12);//Change 8 back to 7 for more precision
   //make velocity here higher to cut 0.2 ish sec
-  chassis.drive_distance(10, chassis.get_absolute_heading(), 6, 12);
+  chassis.drive_distance(10, chassis.get_absolute_heading(), 7, 12);
   intake_stop();
   //1 ring in intake for wall stake
   chassis.turn_to_angle(146,12,1,skills_turn_settle_time, skills_turn_timeout);
@@ -1258,16 +1264,16 @@ hook_out();
   wait(0.2,seconds);
   intake_ring_in();
   chain_ring_up();
-  wait(0.2,seconds);
+  wait(0.1,seconds);
   chassis.turn_to_angle(90,12,1,skills_turn_settle_time, skills_turn_timeout);
   //hook_out();
   //drive_short_distance(-10);
-  chassis.drive_distance(10, chassis.get_absolute_heading(), 3, 12);
+  chassis.drive_distance(10, chassis.get_absolute_heading(), 5, 12);
   chassis.turn_to_angle(105,12,1,skills_turn_settle_time, skills_turn_timeout);
   chassis.drive_distance(-45, chassis.get_absolute_heading(), 12, 12);
   chassis.turn_to_angle(95,12,3,50, skills_turn_timeout);
   drive_short_distance(-20);
-  chassis.drive_distance(10, chassis.get_absolute_heading(), 4, 12);
+  chassis.drive_distance(10, chassis.get_absolute_heading(), 5, 12);
   chain_ring_down();
   hook_out();
   wait(0.2,seconds);
