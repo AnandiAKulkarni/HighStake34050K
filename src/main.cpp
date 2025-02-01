@@ -109,6 +109,7 @@ PORT20,
 int current_auton_selection = 0;
 bool auto_started = false;
 bool isHookOut = false;
+bool isHangdown = true;
 bool isSweeperOut = false;
 bool isBouncingIntakeDown = true;
 bool isArmMovingDown =false;
@@ -183,7 +184,6 @@ void pre_auton() {
 void autonomous(void) {
   auto_started = true;
   safe_skills();
-
 }
 
 
@@ -223,6 +223,7 @@ void usercontrol(void) {
     Controller.ButtonR1.released(chain_stop);
     Controller.ButtonR2.released(chain_stop);
     Controller.ButtonX.pressed(hook_toggle);
+    //Controller.ButtonY.pressed(hang_toggle);
     Controller.ButtonA.pressed(sweeper_toggle);
     // Controller.ButtonY.pressed(sweeper_down);
     // Controller.ButtonB.pressed(sweeper_up);

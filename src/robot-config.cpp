@@ -22,6 +22,8 @@ optical ColorSensor = optical(PORT19);
 motor IntakeMotor = motor(PORT17, ratio6_1, true);
 motor ArmMotor = motor(PORT18, ratio6_1, false);
 digital_out HookPiston = digital_out(Brain.ThreeWirePort.B);
+digital_out HangPiston1 = digital_out(Brain.ThreeWirePort.G);
+digital_out HangPiston2 = digital_out(Brain.ThreeWirePort.H);
 digital_out BouncingIntakePiston = digital_out(Brain.ThreeWirePort.A);
 digital_out SweeperPiston = digital_out(Brain.ThreeWirePort.C);
 

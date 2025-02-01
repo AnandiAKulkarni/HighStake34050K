@@ -14,6 +14,8 @@ extern motor ChainMotor;
 extern motor IntakeMotor;
 extern motor ArmMotor;
 extern digital_out HookPiston;
+extern digital_out HangPiston1;
+extern digital_out HangPiston2;
 extern digital_out BouncingIntakePiston;
 extern digital_out SweeperPiston;
 extern rotation RotationSensor;
