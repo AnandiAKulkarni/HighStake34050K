@@ -3,6 +3,7 @@
 extern const float skills_turn_settle_time = 150;
 extern const float skills_turn_timeout = 2500;
 extern const float skills_drive_settle_time = 150;
+bool isHookOut = false;
 
 void arm_to_rest(){
   ArmMotor.setStopping(coast);
@@ -18,56 +19,32 @@ void arm_to_rest(){
 }
 
 int hook_out_on_blue_ring() {
-  while (true)
+  while (!isHookOut)
   {
     ColorSensor.setLightPower(100, percent);
     color DetectedColor = ColorSensor.color();
     if (DetectedColor == color::blue) {
       hook_out();
-      isHookOut = !isHookOut;
       break;
     }
-    vex::task::sleep(5);
+    task::sleep(20);
   }
     return(0);
-
 }
 
 int hook_out_on_red_ring() {
-  while (true)
+  while (!isHookOut)
   {
     ColorSensor.setLightPower(100, percent);
     color DetectedColor = ColorSensor.color();
     
     if (DetectedColor == color::red) {
       hook_out();
-      isHookOut = !isHookOut;
       break;
     }
-    vex::task::sleep(5);
+    task::sleep(20);
   }
     return(0);
-
-}
-int arm_task() {
-  while (true)
-  {
-    Controller.ButtonLeft.pressed(arm_to_pickup);
-    Controller.ButtonDown.pressed(arm_to_rest);
-  }
-    return(0);
-}
-
-void arm_to_score(){
-  ArmMotor.setStopping(hold);
-  ArmMotor.spin(forward);
-  while (true){
-    if (RotationSensor.value() < 11000)
-    {
-      ArmMotor.stop();
-      break;
-   }   
-  }
 }
 
 
@@ -104,7 +81,8 @@ void rotation_sensor_callback() {
     {
       ArmMotor.stop(hold);
       isArmGoingToPickup = false;
-    }   
+    }
+    wait(10, msec);
 }
 
 void intake_ring_in() {
@@ -173,9 +151,7 @@ void arm_down_toggle() {
   } else {
     ArmMotor.spin(reverse);
     isArmMovingDown = !isArmMovingDown;
-  }
-  // Toggle variable value
-   
+  }   
 }
 
 void arm_up_toggle() {
@@ -189,56 +165,50 @@ void arm_up_toggle() {
 }
 
 void hook_toggle() {
-  //  Brain.Screen.clearScreen();
-    Brain.Screen.printAt(5, 20, "hook toggle");
-    Brain.Screen.printAt(5, 40, "%d", isHookOut);
-    Brain.Screen.printAt(5, 60, "%d", isSweeperOut);
-    Brain.Screen.printAt(5, 80, "%d", isBouncingIntakeDown);
-  if (isHookOut) {
-    HookPiston.set(false);
-  } else {
-    HookPiston.set(true);
+  Brain.Screen.clearScreen();
+    Brain.Screen.printAt(5, 20, "hook_toggle %d", isHookOut);
+
+  // This callback has to be called with ButtonX
+  if(Controller.ButtonX.pressing()) {
+    if (isHookOut) {
+      hook_in();
+    } else {
+      hook_out();
+    }
+    Brain.Screen.printAt(10, 40, "PRESSED %d", isHookOut);
+
   }
-  // Toggle variable value
-  isHookOut = !isHookOut; 
 }
 
+// hang_toggle has to be called with ButtonY
 void hang_toggle() {
-  //  Brain.Screen.clearScreen();
+if(Controller.ButtonY.pressing())  {
   if (isHangDown) {
-    HangPiston1.set(false);
-    HangPiston2.set(false);
-  } else {
-    HangPiston1.set(true);
-    HangPiston2.set(true);
+      HangPiston1.set(false);
+      HangPiston2.set(false);
+    } else {
+      HangPiston1.set(true);
+      HangPiston2.set(true);
   }
   // Toggle variable value
   isHangDown = !isHangDown; 
+  }
 }
 
+// sweeper_toggle has to be called with ButtonA
 void sweeper_toggle() {
-    //  Brain.Screen.clearScreen();
-    Brain.Screen.printAt(5, 20,  "sweeper_toggle");
-    Brain.Screen.printAt(5, 40, "%d", isHookOut);
-    Brain.Screen.printAt(5, 60, "%d", isSweeperOut);
-    Brain.Screen.printAt(5, 80, "%d", isBouncingIntakeDown);
-  if (isSweeperOut) {
-    SweeperPiston.set(false);
-  } else {
-    SweeperPiston.set(true);
+if(Controller.ButtonA.pressing())  {
+    if (isSweeperOut) {
+      SweeperPiston.set(false);
+    } else {
+      SweeperPiston.set(true);
+    }
+    // Toggle variable value
+    isSweeperOut = !isSweeperOut; 
   }
-  // Toggle variable value
-  isSweeperOut = !isSweeperOut; 
-  Brain.Screen.printAt(5, 100,  "sweeper_toggle after toggle");
-  Brain.Screen.printAt(5, 120, "%d", isSweeperOut);
 }
 
 void bouncing_intake_toggle() {
-    //  Brain.Screen.clearScreen();
-    Brain.Screen.printAt(5, 20, "bouncing_intake_toggle");
-    Brain.Screen.printAt(5, 40, "%d", isHookOut);
-    Brain.Screen.printAt(5, 60, "%d", isSweeperOut);
-    Brain.Screen.printAt(5, 80, "%d", isBouncingIntakeDown);
   if (isBouncingIntakeDown) {
     BouncingIntakePiston.set(true);
   } else {
@@ -248,12 +218,13 @@ void bouncing_intake_toggle() {
   isBouncingIntakeDown = !isBouncingIntakeDown; 
 }
 
-
 void hook_in() {
-HookPiston.set(false);
+  isHookOut = false;
+  HookPiston.set(false);
 }
 
 void hook_out() {
+  isHookOut = true;
   HookPiston.set(true);
 }
 
@@ -326,7 +297,7 @@ void default_constants(){
  isArmMovingDown = false;
  isArmMovingUp = false;
 
-  Brain.Screen.printAt(5, 20, "%d", RotationSensor.value());
+  // Brain.Screen.printAt(5, 20, "%d", RotationSensor.value());
   Brain.Screen.printAt(5, 40, "Intake temp, chain temp:");
   Brain.Screen.printAt(5, 60, "%d", IntakeMotor.temperature());
   Brain.Screen.printAt(5, 80, "%d", ChainMotor.temperature());

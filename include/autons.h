@@ -4,7 +4,7 @@
 class Drive;
 
 extern Drive chassis;
-extern bool isHookOut;
+// extern bool isHookOut;
 extern bool isHangDown;
 extern bool isSweeperOut;
 extern bool isBouncingIntakeDown;

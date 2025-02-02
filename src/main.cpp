@@ -108,7 +108,7 @@ PORT20,
 
 int current_auton_selection = 0;
 bool auto_started = false;
-bool isHookOut = false;
+// bool isHookOut = false;
 bool isHangdown = true;
 bool isSweeperOut = false;
 bool isBouncingIntakeDown = true;
@@ -222,8 +222,14 @@ void usercontrol(void) {
     Controller.ButtonR1.pressed(chain_ring_up);
     Controller.ButtonR1.released(chain_stop);
     Controller.ButtonR2.released(chain_stop);
+
+    // This callback has to be called with ButtonX
     Controller.ButtonX.pressed(hook_toggle);
+
+    // hang_toggle has to be called with ButtonY
     //Controller.ButtonY.pressed(hang_toggle);
+
+    // hang_toggle has to be called with ButtonA
     Controller.ButtonA.pressed(sweeper_toggle);
     // Controller.ButtonY.pressed(sweeper_down);
     // Controller.ButtonB.pressed(sweeper_up);
@@ -231,10 +237,7 @@ void usercontrol(void) {
     Controller.ButtonLeft.pressed(arm_to_pickup);
     Controller.ButtonRight.pressed(arm_stop);
     Controller.ButtonUp.pressed(arm_up);
-    RotationSensor.changed(rotation_sensor_callback);
     
-    
-
     //Replace this line with chassis.control_tank(); for tank drive 
     //or chassis.control_holonomic(); for holo drive.
     chassis.control_tank();
@@ -251,6 +254,8 @@ int main() {
   // Set up callbacks for autonomous and driver control periods.
   Competition.autonomous(autonomous);
   Competition.drivercontrol(usercontrol);
+  RotationSensor.changed(rotation_sensor_callback);
+
 
   // Run the pre-autonomous function.
   pre_auton();
