@@ -4,6 +4,7 @@ extern const float skills_turn_settle_time = 150;
 extern const float skills_turn_timeout = 2500;
 extern const float skills_drive_settle_time = 150;
 bool isHookOut = false;
+bool isSweeperDown = false;
 
 void arm_to_rest(){
   ArmMotor.setStopping(coast);
@@ -71,7 +72,6 @@ void rotation_sensor_callback() {
   {
     ArmMotor.spin(reverse);
   }
-  
   // Going from resting postion to pickup position
   if (isArmGoingToPickup && rotationValue > 24400)
   {
@@ -82,7 +82,7 @@ void rotation_sensor_callback() {
       ArmMotor.stop(hold);
       isArmGoingToPickup = false;
     }
-    wait(10, msec);
+    wait(15, msec);
 }
 
 void intake_ring_in() {
@@ -144,30 +144,27 @@ void arm_stop(){
 }
 
 
-void arm_down_toggle() {
-  if (ArmMotor.isSpinning()) {
-    ArmMotor.stop(coast);
-    isArmMovingDown = !isArmMovingDown;
-  } else {
-    ArmMotor.spin(reverse);
-    isArmMovingDown = !isArmMovingDown;
-  }   
-}
+// void arm_down_toggle() {
+//   if (ArmMotor.isSpinning()) {
+//     ArmMotor.stop(coast);
+//     isArmMovingDown = !isArmMovingDown;
+//   } else {
+//     ArmMotor.spin(reverse);
+//     isArmMovingDown = !isArmMovingDown;
+//   }   
+// }
 
-void arm_up_toggle() {
-  if (ArmMotor.isSpinning()) {
-    ArmMotor.stop(coast);
-  } else {
-    ArmMotor.spin(forward);
-  }
-  // Toggle variable value
-  isArmMovingUp = !isArmMovingUp; 
-}
+// void arm_up_toggle() {
+//   if (ArmMotor.isSpinning()) {
+//     ArmMotor.stop(coast);
+//   } else {
+//     ArmMotor.spin(forward);
+//   }
+//   // Toggle variable value
+//   isArmMovingUp = !isArmMovingUp; 
+// }
 
 void hook_toggle() {
-  Brain.Screen.clearScreen();
-    Brain.Screen.printAt(5, 20, "hook_toggle %d", isHookOut);
-
   // This callback has to be called with ButtonX
   if(Controller.ButtonX.pressing()) {
     if (isHookOut) {
@@ -175,8 +172,16 @@ void hook_toggle() {
     } else {
       hook_out();
     }
-    Brain.Screen.printAt(10, 40, "PRESSED %d", isHookOut);
+  }
+}
 
+// sweeper_toggle has to be called with ButtonA
+void sweeper_toggle() {
+if(Controller.ButtonA.pressing())  {
+  if (isSweeperDown) {
+      sweeper_up();
+   } else {
+      sweeper_down();    }
   }
 }
 
@@ -193,29 +198,6 @@ if(Controller.ButtonY.pressing())  {
   // Toggle variable value
   isHangDown = !isHangDown; 
   }
-}
-
-// sweeper_toggle has to be called with ButtonA
-void sweeper_toggle() {
-if(Controller.ButtonA.pressing())  {
-    if (isSweeperOut) {
-      SweeperPiston.set(false);
-    } else {
-      SweeperPiston.set(true);
-    }
-    // Toggle variable value
-    isSweeperOut = !isSweeperOut; 
-  }
-}
-
-void bouncing_intake_toggle() {
-  if (isBouncingIntakeDown) {
-    BouncingIntakePiston.set(true);
-  } else {
-    BouncingIntakePiston.set(false);
-  }
-  // Toggle variable value
-  isBouncingIntakeDown = !isBouncingIntakeDown; 
 }
 
 void hook_in() {
@@ -238,11 +220,14 @@ void bouncing_intake_down() {
 
 void sweeper_down() {
   SweeperPiston.set(true);
+  isSweeperDown = true;
 }
 
 void sweeper_up() {
   SweeperPiston.set(false);
+  isSweeperDown = false;
 }
+
 void fast_turn(int angle) {
   //  chassis.turn_to_angle(angle);
   //  chassis.drive_stop(hold);
@@ -292,10 +277,7 @@ void default_constants(){
   // chassis.set_coordinates(0, 0, 0);
   
  isHookOut = false;
- isSweeperOut = false;
- isBouncingIntakeDown = true;
- isArmMovingDown = false;
- isArmMovingUp = false;
+ isSweeperDown = false;
 
   // Brain.Screen.printAt(5, 20, "%d", RotationSensor.value());
   Brain.Screen.printAt(5, 40, "Intake temp, chain temp:");
