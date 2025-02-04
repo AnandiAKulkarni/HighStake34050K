@@ -206,13 +206,10 @@ void usercontrol(void) {
     Controller.ButtonR2.released(chain_stop);
     // hang_toggle has to be called with ButtonA
     Controller.ButtonA.pressed(sweeper_toggle);
-
     // This callback has to be called with ButtonX
     Controller.ButtonX.pressed(hook_toggle);
-
     // hang_toggle has to be called with ButtonY
     Controller.ButtonY.pressed(hang_toggle);
-
     Controller.ButtonDown.pressed(arm_down);
     Controller.ButtonLeft.pressed(arm_to_pickup);
     Controller.ButtonRight.pressed(arm_stop);
