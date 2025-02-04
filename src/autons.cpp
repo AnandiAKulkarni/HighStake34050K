@@ -5,6 +5,7 @@ extern const float skills_turn_timeout = 2500;
 extern const float skills_drive_settle_time = 150;
 bool isHookOut = false;
 bool isSweeperDown = false;
+bool isHangUp = false;
 
 void arm_to_rest(){
   ArmMotor.setStopping(coast);
@@ -82,7 +83,7 @@ void rotation_sensor_callback() {
       ArmMotor.stop(hold);
       isArmGoingToPickup = false;
     }
-    wait(15, msec);
+    // wait(15, msec);
 }
 
 void intake_ring_in() {
@@ -143,27 +144,6 @@ void arm_stop(){
   ArmMotor.stop(coast);
 }
 
-
-// void arm_down_toggle() {
-//   if (ArmMotor.isSpinning()) {
-//     ArmMotor.stop(coast);
-//     isArmMovingDown = !isArmMovingDown;
-//   } else {
-//     ArmMotor.spin(reverse);
-//     isArmMovingDown = !isArmMovingDown;
-//   }   
-// }
-
-// void arm_up_toggle() {
-//   if (ArmMotor.isSpinning()) {
-//     ArmMotor.stop(coast);
-//   } else {
-//     ArmMotor.spin(forward);
-//   }
-//   // Toggle variable value
-//   isArmMovingUp = !isArmMovingUp; 
-// }
-
 void hook_toggle() {
   // This callback has to be called with ButtonX
   if(Controller.ButtonX.pressing()) {
@@ -188,7 +168,7 @@ if(Controller.ButtonA.pressing())  {
 // hang_toggle has to be called with ButtonY
 void hang_toggle() {
 if(Controller.ButtonY.pressing())  {
-  if (isHangDown) {
+  if (isHangUp) {
       HangPiston1.set(false);
       HangPiston2.set(false);
     } else {
@@ -196,7 +176,7 @@ if(Controller.ButtonY.pressing())  {
       HangPiston2.set(true);
   }
   // Toggle variable value
-  isHangDown = !isHangDown; 
+  isHangUp = !isHangUp; 
   }
 }
 
@@ -279,7 +259,7 @@ void default_constants(){
  isHookOut = false;
  isSweeperDown = false;
 
-  // Brain.Screen.printAt(5, 20, "%d", RotationSensor.value());
+  Brain.Screen.printAt(5, 20, "%d", RotationSensor.value());
   Brain.Screen.printAt(5, 40, "Intake temp, chain temp:");
   Brain.Screen.printAt(5, 60, "%d", IntakeMotor.temperature());
   Brain.Screen.printAt(5, 80, "%d", ChainMotor.temperature());

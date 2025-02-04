@@ -122,6 +122,7 @@ void pre_auton() {
   // Initializing Robot Configuration. DO NOT REMOVE!
   vexcodeInit();
   default_constants();
+  
   // chassis.set_coordinates(0, 0, 0);
   RotationSensor.setPosition(0.0, degrees);
 
@@ -181,7 +182,6 @@ void autonomous(void) {
   safe_skills();
 }
 
-
 /** Outake methods */
 
 
@@ -196,6 +196,28 @@ void autonomous(void) {
 /*---------------------------------------------------------------------------*/
 
 void usercontrol(void) {
+  Controller.ButtonL1.pressed(intake_ring_in);
+    Controller.ButtonL2.pressed(intake_ring_out);
+    Controller.ButtonL1.released(intake_stop);
+    Controller.ButtonL2.released(intake_stop);
+    Controller.ButtonR2.pressed(chain_ring_down);
+    Controller.ButtonR1.pressed(chain_ring_up);
+    Controller.ButtonR1.released(chain_stop);
+    Controller.ButtonR2.released(chain_stop);
+    // hang_toggle has to be called with ButtonA
+    Controller.ButtonA.pressed(sweeper_toggle);
+
+    // This callback has to be called with ButtonX
+    Controller.ButtonX.pressed(hook_toggle);
+
+    // hang_toggle has to be called with ButtonY
+    Controller.ButtonY.pressed(hang_toggle);
+
+    Controller.ButtonDown.pressed(arm_down);
+    Controller.ButtonLeft.pressed(arm_to_pickup);
+    Controller.ButtonRight.pressed(arm_stop);
+    Controller.ButtonUp.pressed(arm_up);
+
   // User control code here, inside the loop
   while (1) {
     // This is the main execution loop for the user control program.
@@ -207,32 +229,6 @@ void usercontrol(void) {
     // update your motors, etc.
     // ........................................................................
     
-    //vex::task hookOutOnWrongRingTask = task(hook_out_on_blue_ring);
-    //vex::task armTask = task(arm_task);
-    Controller.ButtonL1.pressed(intake_ring_in);
-    Controller.ButtonL2.pressed(intake_ring_out);
-    Controller.ButtonL1.released(intake_stop);
-    Controller.ButtonL2.released(intake_stop);
-    Controller.ButtonR2.pressed(chain_ring_down);
-    Controller.ButtonR1.pressed(chain_ring_up);
-    Controller.ButtonR1.released(chain_stop);
-    Controller.ButtonR2.released(chain_stop);
-
-    // This callback has to be called with ButtonX
-    Controller.ButtonX.pressed(hook_toggle);
-
-    // hang_toggle has to be called with ButtonY
-    //Controller.ButtonY.pressed(hang_toggle);
-
-    // hang_toggle has to be called with ButtonA
-    // Controller.ButtonA.pressed(sweeper_toggle);
-    // Controller.ButtonY.pressed(sweeper_down);
-    // Controller.ButtonB.pressed(sweeper_up);
-
-    Controller.ButtonDown.pressed(arm_down);
-    Controller.ButtonLeft.pressed(arm_to_pickup);
-    Controller.ButtonRight.pressed(arm_stop);
-    Controller.ButtonUp.pressed(arm_up);
     
     //Replace this line with chassis.control_tank(); for tank drive 
     //or chassis.control_holonomic(); for holo drive.
@@ -250,7 +246,6 @@ int main() {
   // Set up callbacks for autonomous and driver control periods.
   Competition.autonomous(autonomous);
   Competition.drivercontrol(usercontrol);
-  RotationSensor.changed(rotation_sensor_callback);
 
 
   // Run the pre-autonomous function.
