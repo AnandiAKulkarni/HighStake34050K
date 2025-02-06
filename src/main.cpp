@@ -122,7 +122,8 @@ void pre_auton() {
   // Initializing Robot Configuration. DO NOT REMOVE!
   vexcodeInit();
   default_constants();
-  
+  HangPiston1.set(true);
+  HangPiston2.set(true);
   // chassis.set_coordinates(0, 0, 0);
   RotationSensor.setPosition(0.0, degrees);
 
@@ -196,7 +197,7 @@ void autonomous(void) {
 /*---------------------------------------------------------------------------*/
 
 void usercontrol(void) {
-  Controller.ButtonL1.pressed(intake_ring_in);
+    Controller.ButtonL1.pressed(intake_ring_in);
     Controller.ButtonL2.pressed(intake_ring_out);
     Controller.ButtonL1.released(intake_stop);
     Controller.ButtonL2.released(intake_stop);
@@ -204,12 +205,11 @@ void usercontrol(void) {
     Controller.ButtonR1.pressed(chain_ring_up);
     Controller.ButtonR1.released(chain_stop);
     Controller.ButtonR2.released(chain_stop);
-    // hang_toggle has to be called with ButtonA
+    // sweeper_toggle has to be called with ButtonA
     Controller.ButtonA.pressed(sweeper_toggle);
     // This callback has to be called with ButtonX
     Controller.ButtonX.pressed(hook_toggle);
-    // hang_toggle has to be called with ButtonY
-    Controller.ButtonY.pressed(hang_toggle);
+    //Controller.ButtonY.pressed(skills_corner_1_safe);
     Controller.ButtonDown.pressed(arm_down);
     Controller.ButtonLeft.pressed(arm_to_pickup);
     Controller.ButtonRight.pressed(arm_stop);

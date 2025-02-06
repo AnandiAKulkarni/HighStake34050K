@@ -12,6 +12,7 @@ extern const float skills_turn_settle_time;
 extern const float skills_turn_timeout;
 
 void default_constants();
+void manual_skills_corner_1();
 void odom_constants();
 void rotation_sensor_callback();
 void three_point_auton_left();
@@ -69,3 +70,4 @@ void drive_long_distance(double long_distance);
 void fast_turn(int angle);
 int hook_out_on_blue_ring();
 int hook_out_on_red_ring();
+int manual_skills_corner_1_task();

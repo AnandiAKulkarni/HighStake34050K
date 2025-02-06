@@ -6,6 +6,7 @@ extern const float skills_drive_settle_time = 150;
 bool isHookOut = false;
 bool isSweeperDown = false;
 bool isHangUp = false;
+bool isManualSkillCorner1Running = false;
 
 void arm_to_rest(){
   ArmMotor.setStopping(coast);
@@ -21,7 +22,7 @@ void arm_to_rest(){
 }
 
 int hook_out_on_blue_ring() {
-  while (!isHookOut)
+  while (true)
   {
     ColorSensor.setLightPower(100, percent);
     color DetectedColor = ColorSensor.color();
@@ -35,7 +36,7 @@ int hook_out_on_blue_ring() {
 }
 
 int hook_out_on_red_ring() {
-  while (!isHookOut)
+  while (true)
   {
     ColorSensor.setLightPower(100, percent);
     color DetectedColor = ColorSensor.color();
@@ -142,6 +143,14 @@ void arm_down(){
 void arm_stop(){
   ArmMotor.stop(coast);
 }
+
+void robot_stop(){
+  chassis.drive_stop(coast);
+  chain_stop();
+  intake_stop();
+
+}
+
 
 void hook_toggle() {
   // This callback has to be called with ButtonX
@@ -257,6 +266,7 @@ void default_constants(){
   
  isHookOut = false;
  isSweeperDown = false;
+ isManualSkillCorner1Running = false;
 
   Brain.Screen.printAt(5, 20, "%d", RotationSensor.value());
   Brain.Screen.printAt(5, 40, "Intake temp, chain temp:");
@@ -380,8 +390,9 @@ hook_out();
 }
 
 void one_stake_red(){
-vex::task hookOutOnWrongRingTask = task(hook_out_on_blue_ring);
 //four_point_auton_left without the touch
+isHookOut = false;
+vex::task hookOutOnWrongRingTask = task(hook_out_on_blue_ring);
 preload_mogo_left_side();
 drive_short_distance(-2);
 fast_turn(90);
@@ -406,7 +417,7 @@ intake_ring_in();
 chain_ring_up();
 wait(0.3,seconds);
 drive_short_distance(-8);
-fast_turn(212);
+fast_turn(215);
 drive_short_distance(5.5);
 bouncing_intake_up();
 intake_ring_out();
@@ -761,6 +772,22 @@ chassis.drive_distance(4);
 chassis.turn_to_angle(155);
 chassis.drive_distance(-15);
 //Put ring on stake and let go of stake
+}
+
+void manual_skills_corner_1() {
+  vex::task manual_skill_corner_task;
+  if (!isManualSkillCorner1Running) {
+    manual_skill_corner_task = task(manual_skills_corner_1_task);
+    isManualSkillCorner1Running = true;
+  } else {
+    manual_skill_corner_task.stop();
+    isManualSkillCorner1Running = false;
+  }
+}
+
+int manual_skills_corner_1_task(){
+  skills_corner_1_safe();
+  return 1;
 }
 
 //First part of skills, ends at the start of the long distance between mogos 1 and 2
