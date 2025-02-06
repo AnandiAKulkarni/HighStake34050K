@@ -78,12 +78,11 @@ void rotation_sensor_callback() {
   {
     ArmMotor.spin(forward);
   }
-  if ( isArmGoingToPickup && 24200 < rotationValue && rotationValue < 24400)
-    {
-      ArmMotor.stop(hold);
-      isArmGoingToPickup = false;
-    }
-    // wait(15, msec);
+  if (isArmGoingToPickup && 24200 < rotationValue && rotationValue < 24400)
+  {
+    ArmMotor.stop(hold);
+    isArmGoingToPickup = false;
+  }
 }
 
 void intake_ring_in() {
