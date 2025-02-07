@@ -347,7 +347,8 @@ void goal_rush_blue(){
 hook_out();
 chassis.drive_distance(-35, chassis.get_absolute_heading(), 5, 12);
 fast_turn(330);
-chassis.drive_distance(-14.5, chassis.get_absolute_heading(), 3, 12);
+drive_short_distance(-4.5);
+chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
 hook_in();
 wait(0.3,seconds);
 // Shove preload on the stake
@@ -375,8 +376,8 @@ wait(0.2,seconds);
 drive_short_distance(10.5);
 //pick up mogo 2
 fast_turn(90);
-drive_short_distance(-19);
-chassis.drive_distance(-8, chassis.get_absolute_heading(), 3, 12);
+drive_short_distance(-17);
+chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
 hook_in();
 intake_ring_out();
 wait(0.3,seconds);
@@ -483,7 +484,7 @@ chain_ring_up();
 drive_short_distance(3);
 wait(0.5,seconds);
 intake_stop();
-drive_short_distance(6);
+drive_short_distance(4);
 fast_turn(170);
 intake_ring_in();
 drive_short_distance(5);
