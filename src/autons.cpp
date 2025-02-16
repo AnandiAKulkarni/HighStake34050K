@@ -345,10 +345,10 @@ hook_out();
 void goal_rush_blue(){
 //Grab middle mogo
 hook_out();
-chassis.drive_distance(-35, chassis.get_absolute_heading(), 5, 12);
+chassis.drive_distance(-35, chassis.get_absolute_heading(), 6, 12);
 fast_turn(330);
 drive_short_distance(-4.5);
-chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
+chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12);
 hook_in();
 wait(0.3,seconds);
 // Shove preload on the stake
@@ -360,8 +360,8 @@ drive_short_distance(10);
 fast_turn(55);
 bouncing_intake_up();
 intake_ring_out();
-drive_short_distance(9);
-chassis.drive_distance(8, chassis.get_absolute_heading(), 3, 12);
+drive_short_distance(9.5);
+chassis.drive_distance(8, chassis.get_absolute_heading(), 4, 12);
 chain_stop();
 wait(0.2,seconds);
 bouncing_intake_down();
@@ -369,24 +369,24 @@ intake_ring_in();
 wait(0.4,seconds);
 drive_short_distance(3);
 //Drive back to let go of mogo
-drive_short_distance(-15);
+drive_short_distance(-16);
 intake_stop();
 hook_out();
 wait(0.2,seconds);
-drive_short_distance(10.5);
+drive_short_distance(9);
 //pick up mogo 2
 fast_turn(90);
-drive_short_distance(-17);
-chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
+drive_short_distance(-18);
+chassis.drive_distance(-12, chassis.get_absolute_heading(), 3, 12);
 hook_in();
 intake_ring_out();
 wait(0.3,seconds);
 drive_short_distance(1);
 intake_ring_in();
 chain_ring_up();
-wait(1.7,seconds);
+wait(2,seconds);
 fast_turn(45);
-chassis.drive_distance(-15);
+chassis.drive_distance(-15, chassis.get_absolute_heading(), 12, 12);
 hook_out();
 }
 
@@ -429,9 +429,10 @@ chain_ring_up();
 wait(0.4,seconds);
 drive_short_distance(-15);
 fast_turn(80);
+wait(0.2,sec); //so 4th ring scores for sure
 hookOutOnWrongRingTask.stop();
-hook_out();
-drive_short_distance(-34);
+//hook_out();
+chassis.drive_distance(-34, chassis.get_absolute_heading(), 12, 12);
 
 //chain_stop();
 //intake_stop();
@@ -508,8 +509,8 @@ wait(0.4,seconds);
 drive_short_distance(-15);
 fast_turn(280);
 hookOutOnWrongRingTask.stop();
-hook_out();
-drive_short_distance(-34);
+//hook_out();
+chassis.drive_distance(-34, chassis.get_absolute_heading(), 12, 12);
 }
 
 void preload_mogo_left_side () {
@@ -1175,10 +1176,10 @@ void skills_corner_2_safe() {
   wait(0.2, seconds); //this can be reduced 0.1 sec
   //Picked up 3rd and 4th ring, waiting to score them
   drive_short_distance(-12);
-  chassis.turn_to_angle(90,12,5,50, skills_turn_timeout);
-  drive_short_distance(12);
-  chain_stop();
-  wait(0.2,seconds);
+  // chassis.turn_to_angle(90,12,5,50, skills_turn_timeout);
+  // drive_short_distance(12);
+  // chain_stop();
+  // wait(0.2,seconds);
   //Picked up 5th ring, waiting to score it
   chassis.turn_to_angle(90,12,5,100, 1000);
   chassis.turn_to_angle(315,12,1,skills_turn_settle_time, skills_turn_timeout);
