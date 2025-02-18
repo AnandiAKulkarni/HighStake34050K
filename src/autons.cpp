@@ -789,7 +789,22 @@ void manual_skills_corner_1() {
 }
 
 int manual_skills_corner_1_task(){
-  skills_corner_1_safe();
+  bouncing_intake_down();
+  chain_ring_up_skills();
+  intake_ring_in_skills();
+  wait(0.8,seconds);
+  chain_stop();
+  intake_stop();
+  //Preload scored on alliance stake
+  drive_short_distance(12.2);
+  fast_turn(90);
+  hook_out();  
+  drive_short_distance(-10);
+  chain_ring_down_skills(); //To keep the mogo in correct position
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12); 
+  wait(0.2,seconds); //this can be reduced 0.1 sec
+  hook_in();
+  wait(0.3,seconds); //this can be reduced 0.1 sec;
   return 1;
 }
 
