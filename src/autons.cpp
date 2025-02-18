@@ -7,6 +7,7 @@ bool isHookOut = false;
 bool isSweeperDown = false;
 bool isHangUp = false;
 bool isManualSkillCorner1Running = false;
+task manual_skill_corner_task = NULL;
 
 void arm_to_rest(){
   ArmMotor.setStopping(coast);
@@ -777,12 +778,12 @@ chassis.drive_distance(-15);
 }
 
 void manual_skills_corner_1() {
-  vex::task manual_skill_corner_task;
   if (!isManualSkillCorner1Running) {
+    task::stop(manual_skill_corner_task);
     manual_skill_corner_task = task(manual_skills_corner_1_task);
     isManualSkillCorner1Running = true;
   } else {
-    manual_skill_corner_task.stop();
+    task::stop(manual_skill_corner_task);
     isManualSkillCorner1Running = false;
   }
 }

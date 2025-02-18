@@ -180,7 +180,7 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  goal_rush_blue();
+  safe_skills();
 }
 
 /** Outake methods */
@@ -214,6 +214,7 @@ void usercontrol(void) {
     Controller.ButtonLeft.pressed(arm_to_pickup);
     Controller.ButtonRight.pressed(arm_stop);
     Controller.ButtonUp.pressed(arm_up);
+    Controller.ButtonB.pressed(manual_skills_corner_1);
 
   // User control code here, inside the loop
   while (1) {
@@ -230,7 +231,6 @@ void usercontrol(void) {
     //Replace this line with chassis.control_tank(); for tank drive 
     //or chassis.control_holonomic(); for holo drive.
     chassis.control_tank();
-
     wait(20, msec); // Sleep the task for a short amount of time to
                     // prevent wasted resources.
   }
