@@ -926,7 +926,7 @@ void skills_corner_2() {
   wait(0.2,seconds);
   chassis.drive_distance(10);
   hook_in();
-  wait(0.2,seconds);
+  wait(0.1,seconds);
   chassis.drive_distance(-29,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1200);
   chain_stop();
   intake_stop();
@@ -950,11 +950,11 @@ void skills_corner_3() {
   chassis.drive_distance(62, chassis.get_absolute_heading(), 7, 12);//Change 8 back to 7 for more precision
   //make velocity here higher to cut 0.2 ish sec
   chassis.drive_distance(10, chassis.get_absolute_heading(), 7, 12);
-  intake_stop();
   //1 ring in intake for wall stake
   chassis.turn_to_angle(146,12,1,skills_turn_settle_time, skills_turn_timeout);
   drive_short_distance(-26);
-  chassis.drive_distance(-11, chassis.get_absolute_heading(), 4, 12);
+  intake_stop();
+  chassis.drive_distance(-11, chassis.get_absolute_heading(), 5, 12);
   wait(0.1,seconds); //Can this be reduced?
   hook_in();
   wait(0.3,seconds); //Can this be reduced?
@@ -986,12 +986,13 @@ void skills_corner_4(){
   hook_out();
   chassis.set_heading(90);
   drive_long_distance(-32);
-  chassis.drive_distance(-23, chassis.get_absolute_heading(), 4, 12);
+  chassis.drive_distance(-13, chassis.get_absolute_heading(), 4, 12);
   intake_ring_out();
-  wait(0.2,seconds); //Can this be reduced?
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 11, 12);
+  //wait(0.2,seconds); 
   hook_in();
   //intake_stop();
-  wait(0.4,seconds);
+  wait(0.2,seconds);
   intake_ring_in();
   chain_ring_up();
   wait(0.5,seconds);
@@ -1003,11 +1004,10 @@ void skills_corner_4(){
   chassis.turn_to_angle(130,12,1,skills_turn_settle_time, skills_turn_timeout);
   chain_ring_down();
   hook_out();
-  wait(0.2,seconds);
+  wait(0.1,seconds);
   chain_stop();
-  drive_short_distance(6);
+  chassis.drive_distance(6, chassis.get_absolute_heading(), 12, 12);
   hook_in();
-  wait(0.2,seconds);
   chain_stop();
   chassis.drive_distance(-25,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1200);
   chassis.drive_distance(5, chassis.get_absolute_heading(), 4, 12);
