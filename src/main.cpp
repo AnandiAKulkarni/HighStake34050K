@@ -180,7 +180,7 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  one_stake_blue();
+  safe_skills();
 }
 
 /** Outake methods */
@@ -214,7 +214,7 @@ void usercontrol(void) {
     Controller.ButtonLeft.pressed(arm_to_pickup);
     Controller.ButtonRight.pressed(arm_stop);
     Controller.ButtonUp.pressed(arm_up);
-    Controller.ButtonB.pressed(manual_skills_corner_1);
+    Controller.ButtonB.pressed(manual_skills_corner_1_task);
 
   // User control code here, inside the loop
   while (1) {

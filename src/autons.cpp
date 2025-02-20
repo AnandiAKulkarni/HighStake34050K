@@ -743,18 +743,18 @@ chassis.drive_distance(-15);
 //Put ring on stake and let go of stake
 }
 
-void manual_skills_corner_1() {
-  if (!isManualSkillCorner1Running) {
-    task::stop(manual_skill_corner_task);
-    manual_skill_corner_task = task(manual_skills_corner_1_task);
-    isManualSkillCorner1Running = true;
-  } else {
-    task::stop(manual_skill_corner_task);
-    isManualSkillCorner1Running = false;
-  }
-}
+// void manual_skills_corner_1() {
+//   if (!isManualSkillCorner1Running) {
+//     task::stop(manual_skill_corner_task);
+//     manual_skill_corner_task = task(manual_skills_corner_1_task);
+//     isManualSkillCorner1Running = true;
+//   } else {
+//     task::stop(manual_skill_corner_task);
+//     isManualSkillCorner1Running = false;
+//   }
+// }
 
-int manual_skills_corner_1_task(){
+void manual_skills_corner_1_task(){
   bouncing_intake_down();
   chain_ring_up_skills();
   intake_ring_in_skills();
@@ -762,7 +762,7 @@ int manual_skills_corner_1_task(){
   chain_stop();
   intake_stop();
   //Preload scored on alliance stake
-  drive_short_distance(12.2);
+  drive_short_distance(12.4);
   fast_turn(90);
   hook_out();  
   drive_short_distance(-10);
@@ -771,7 +771,6 @@ int manual_skills_corner_1_task(){
   wait(0.2,seconds); //this can be reduced 0.1 sec
   hook_in();
   wait(0.3,seconds); //this can be reduced 0.1 sec;
-  return 1;
 }
 
 //First part of skills, ends at the start of the long distance between mogos 1 and 2
@@ -783,17 +782,17 @@ int manual_skills_corner_1_task(){
   chain_stop();
   intake_stop();
   //Preload scored on alliance stake
-  drive_short_distance(12.2);
+  drive_short_distance(12.4);
   fast_turn(90);
   hook_out();  
   drive_short_distance(-10);
   chain_ring_down_skills(); //To keep the mogo in correct position
   chassis.drive_distance(-10, chassis.get_absolute_heading(), 5, 12); 
+  drive_short_distance(-3);
   wait(0.1,seconds); //this can be reduced 0.1 sec
   hook_in();
   wait(0.2,seconds); //this can be reduced 0.1 sec
   //Grabbed onto 1st mogo
-  drive_short_distance(-3);
   fast_turn(0);
   chain_ring_up_skills();
   intake_ring_in_skills();
@@ -890,10 +889,10 @@ void skills_corner_2() {
   //wait(0.1,seconds);
   hook_out();
   wait(0.15,seconds);
-  chassis.drive_distance(10);
+  chassis.drive_distance(6);
   hook_in();
   wait(0.1,seconds);
-  chassis.drive_distance(-29,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1200);
+  chassis.drive_distance(-25,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1200);
   chain_stop();
   intake_stop();
   chain_ring_down();
@@ -949,7 +948,7 @@ void skills_corner_4(){
   chassis.drive_distance(-13, chassis.get_absolute_heading(), 4, 12);
   intake_ring_out();
   chassis.drive_distance(-5, chassis.get_absolute_heading(), 11, 12);
-  //wait(0.2,seconds); 
+  wait(0.1,seconds); 
   hook_in();
   //intake_stop();
   //wait(0.2,seconds);
@@ -1065,17 +1064,17 @@ void skills_corner_1_safe() {
   chain_stop();
   intake_stop();
   //Preload scored on alliance stake
-  drive_short_distance(12.2);
+  drive_short_distance(12.4);
   fast_turn(90);
   hook_out();  
   drive_short_distance(-10);
   chain_ring_down_skills(); //To keep the mogo in correct position
   chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12); 
+  drive_short_distance(-3);
   wait(0.2,seconds); //this can be reduced 0.1 sec
   hook_in();
   wait(0.3,seconds); //this can be reduced 0.1 sec
   //Grabbed onto 1st mogo
-  drive_short_distance(-3);
   fast_turn(0);
   chain_ring_up_skills();
   intake_ring_in_skills();
@@ -1239,7 +1238,7 @@ hook_out();
   //hook_out();
   //drive_short_distance(-10);
   chassis.drive_distance(15, chassis.get_absolute_heading(), 8, 12);
-  chassis.turn_to_angle(107,12,1,skills_turn_settle_time, skills_turn_timeout);
+  chassis.turn_to_angle(110,12,1,skills_turn_settle_time, skills_turn_timeout);
   chassis.drive_distance(-45, chassis.get_absolute_heading(), 12, 12);
   chassis.turn_to_angle(95,12,3,50, skills_turn_timeout);
   drive_short_distance(-23);

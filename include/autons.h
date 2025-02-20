@@ -70,4 +70,4 @@ void drive_long_distance(double long_distance);
 void fast_turn(int angle);
 int hook_out_on_blue_ring();
 int hook_out_on_red_ring();
-int manual_skills_corner_1_task();
+void manual_skills_corner_1_task();
