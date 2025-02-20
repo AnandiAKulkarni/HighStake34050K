@@ -815,9 +815,9 @@ void manual_skills_corner_1_task(){
   drive_short_distance(-13); // used to be _9.5,
   //skipped picked up 5th ring, not waiting to score it
   chassis.turn_to_angle(270,12,1,skills_turn_settle_time, skills_turn_timeout);
-  drive_short_distance(12);
+  drive_short_distance(13.5);
   wait(0.2,seconds);
-  drive_short_distance(-10);
+  drive_short_distance(-11.5);
   //chassis.turn_to_angle(270,12,5,100, 1000);
   fast_turn(45);//used to be 42
   chassis.drive_distance(-19,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1200);
@@ -911,7 +911,7 @@ void skills_corner_2() {
 
 void skills_corner_3() {
   hook_out();
-  intake_ring_in();
+  intake_ring_in_skills();
   chassis.drive_distance(60, chassis.get_absolute_heading(), 7, 12);//Change 8 back to 7 for more precision
   //make velocity here higher to cut 0.2 ish sec
   chassis.drive_distance(10, chassis.get_absolute_heading(), 7, 12);
@@ -952,9 +952,9 @@ void skills_corner_4(){
   hook_in();
   //intake_stop();
   //wait(0.2,seconds);
-  intake_ring_in();
-  chain_ring_up();
-  wait(0.45,seconds);
+  intake_ring_in_skills();
+  chain_ring_up_skills();
+  wait(0.5,seconds);
   chassis.drive_distance(-45, chassis.get_absolute_heading(), 9, 12);
   //chassis.turn_to_angle(90,12,1,skills_turn_settle_time, skills_turn_timeout);
   //hook_out();
