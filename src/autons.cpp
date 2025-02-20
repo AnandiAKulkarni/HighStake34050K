@@ -434,41 +434,6 @@ wait(0.3,sec); //so 4th ring scores for sure
 hookOutOnWrongRingTask.stop();
 //hook_out();
 chassis.drive_distance(-37, chassis.get_absolute_heading(), 12, 12);
-
-//chain_stop();
-//intake_stop();
-// fast_turn(180);
-// drive_short_distance(7);
-// bouncing_intake_up();
-// intake_ring_out();
-// drive_short_distance(5);
-// drive_short_distance(-5);
-// fast_turn(90);
-// drive_short_distance(13);
-// bouncing_intake_down();
-// //intake_ring_in();
-// chain_ring_up();
-// fast_turn(195);
-// drive_short_distance(10);
-// wait(0.3,seconds);
-// //picked up 1st ring in the 2 stacks of 2
-// drive_short_distance(-5);
-// fast_turn(120);
-// drive_short_distance(-10);
-// fast_turn(195);
-// intake_ring_in();
-// chain_ring_up();
-// drive_short_distance(11);
-// wait(0.3,seconds);
-// drive_short_distance(-10);
-// drive_short_distance(-3);
-// fast_turn(315);
-// drive_short_distance(20);
-// chain_stop();
-// intake_stop();
-// hook_out();
-//
-
 }
 
 void one_stake_blue(){
@@ -484,31 +449,32 @@ bouncing_intake_down();
 intake_ring_in();
 chain_ring_up();
 drive_short_distance(3);
-wait(0.5,seconds);
+wait(0.3,seconds);
 intake_stop();
-drive_short_distance(4);
+drive_short_distance(6);
 fast_turn(170);
 intake_ring_in();
-drive_short_distance(5);
+drive_short_distance(7);
 bouncing_intake_up();
 intake_ring_out();
-chassis.drive_distance(8, chassis.get_absolute_heading(), 3, 12);
+chassis.drive_distance(8, chassis.get_absolute_heading(), 5, 12);
 bouncing_intake_down();
 intake_ring_in();
 chain_ring_up();
 wait(0.3,seconds);
-drive_short_distance(-8);
-fast_turn(148);
-drive_short_distance(5.5);
+drive_short_distance(-10);
+fast_turn(145);
+drive_short_distance(7);
 bouncing_intake_up();
 intake_ring_out();
-chassis.drive_distance(8, chassis.get_absolute_heading(), 3, 12);
+chassis.drive_distance(8, chassis.get_absolute_heading(), 5, 12);
 bouncing_intake_down();
 intake_ring_in();
 chain_ring_up();
 wait(0.4,seconds);
-drive_short_distance(-15);
+chassis.drive_distance(-16, chassis.get_absolute_heading(), 12, 12);
 fast_turn(280);
+wait(0.3,sec);
 hookOutOnWrongRingTask.stop();
 //hook_out();
 chassis.drive_distance(-34, chassis.get_absolute_heading(), 12, 12);
@@ -534,7 +500,7 @@ void preload_mogo_right_side () {
   drive_short_distance(-8);
   fast_turn(30);
   drive_short_distance(-11);
-  chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12);
   hook_in(); //hook in
   chain_ring_up();
   intake_ring_in();
