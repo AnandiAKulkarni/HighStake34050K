@@ -301,9 +301,9 @@ void goal_rush_red(){
 hook_out();
 chassis.drive_distance(-38, chassis.get_absolute_heading(), 7, 12);
 fast_turn(30);
-chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
+chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12);
 hook_in();
-wait(0.3,seconds);
+wait(0.2,seconds);
 // Shove preload on the stake
 chain_ring_up();
 intake_ring_in();
@@ -314,9 +314,9 @@ fast_turn(305);
 bouncing_intake_up();
 intake_ring_out();
 drive_short_distance(9);
-chassis.drive_distance(8, chassis.get_absolute_heading(), 3, 12);
+chassis.drive_distance(8, chassis.get_absolute_heading(), 4, 12);
 chain_stop();
-wait(0.2,seconds);
+wait(0.1,seconds);
 bouncing_intake_down();
 intake_ring_in();
 wait(0.4,seconds);
@@ -329,18 +329,18 @@ wait(0.2,seconds);
 drive_short_distance(12.5);
 //pick up mogo 2
 fast_turn(270);
-drive_short_distance(-18.5);
+drive_short_distance(-18);
 chassis.drive_distance(-8, chassis.get_absolute_heading(), 3, 12);
+drive_short_distance(-2);
 hook_in();
 intake_ring_out();
 wait(0.3,seconds);
-drive_short_distance(0.5);
+drive_short_distance(2);
 intake_ring_in();
 chain_ring_up();
 wait(1.7,seconds);
 fast_turn(315);
-chassis.drive_distance(-15);
-hook_out();
+chassis.drive_distance(-15, chassis.get_absolute_heading(), 12, 12);
 }
 
 void goal_rush_blue(){
@@ -351,7 +351,7 @@ fast_turn(330);
 drive_short_distance(-4.5);
 chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12);
 hook_in();
-wait(0.3,seconds);
+wait(0.2,seconds);
 // Shove preload on the stake
 chain_ring_up();
 intake_ring_in();
@@ -364,7 +364,7 @@ intake_ring_out();
 drive_short_distance(9.5);
 chassis.drive_distance(8, chassis.get_absolute_heading(), 4, 12);
 chain_stop();
-wait(0.2,seconds);
+wait(0.1,seconds);
 bouncing_intake_down();
 intake_ring_in();
 wait(0.4,seconds);
@@ -388,7 +388,6 @@ chain_ring_up();
 wait(2,seconds);
 fast_turn(45);
 chassis.drive_distance(-15, chassis.get_absolute_heading(), 12, 12);
-hook_out();
 }
 
 void one_stake_red(){

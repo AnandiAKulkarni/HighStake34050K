@@ -180,7 +180,7 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  skills();
+  goal_rush_red();
 }
 
 /** Outake methods */
