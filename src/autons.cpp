@@ -820,7 +820,7 @@ void manual_skills_corner_1_task(){
   drive_short_distance(-11.5);
   //chassis.turn_to_angle(270,12,5,100, 1000);
   fast_turn(45);//used to be 42
-  chassis.drive_distance(-19,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1200);
+  chassis.drive_distance(-19,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1100);
   chain_stop();
   intake_stop();
   chain_ring_down();
@@ -832,7 +832,7 @@ void manual_skills_corner_1_task(){
   //realeased  1st stake into corner with 5 rings
   drive_short_distance(2);
   fast_turn(45);
-  drive_short_distance(12); //13.6 inch at dublin
+  drive_short_distance(13); //13.6 inch at dublin
   fast_turn(-90);
   chassis.turn_to_angle(-90,12,1,220, skills_turn_timeout);
 
@@ -844,7 +844,7 @@ void skills_corner_2() {
   hook_out();
   intake_ring_in_skills();
   //chain_ring_up();
-  chassis.drive_distance(-56.5, chassis.get_absolute_heading(), 6, 12);
+  chassis.drive_distance(-56, chassis.get_absolute_heading(), 6, 12);
   chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12);
   chassis.drive_distance(-8, chassis.get_absolute_heading(), 7, 12);
   wait(0.15,seconds); //Can his be reduced?
@@ -878,10 +878,10 @@ void skills_corner_2() {
   //Picked up 3rd and 4th ring, waiting to score them
   drive_short_distance(-12);
   chassis.turn_to_angle(90,12,5,50, skills_turn_timeout);
-  drive_short_distance(12);
+  drive_short_distance(12.5);
   //chain_stop();
-  wait(0.2,seconds);
-  drive_short_distance(-10);
+  wait(0.25,seconds);
+  drive_short_distance(-10.5);
   //Picked up 5th ring, waiting to score it
   //chassis.turn_to_angle(90,12,5,100, 1000);
   chassis.turn_to_angle(315,12,1,skills_turn_settle_time, skills_turn_timeout);
@@ -892,7 +892,7 @@ void skills_corner_2() {
   chassis.drive_distance(6);
   hook_in();
   wait(0.1,seconds);
-  chassis.drive_distance(-25,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1200);
+  chassis.drive_distance(-25,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1100);
   chain_stop();
   intake_stop();
   chain_ring_down();
@@ -917,9 +917,9 @@ void skills_corner_3() {
   chassis.drive_distance(10, chassis.get_absolute_heading(), 7, 12);
   //1 ring in intake for wall stake
   chassis.turn_to_angle(146,12,1,skills_turn_settle_time, skills_turn_timeout);
-  drive_short_distance(-26);
+  drive_short_distance(-27);
   intake_stop();
-  chassis.drive_distance(-11, chassis.get_absolute_heading(), 5, 12);
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 5, 12);
   wait(0.1,seconds); //Can this be reduced?
   hook_in();
   wait(0.25,seconds); //Can this be reduced?
@@ -944,24 +944,24 @@ void skills_corner_3() {
 void skills_corner_4(){
   hook_out();
   chassis.set_heading(90);
-  drive_long_distance(-32);
-  chassis.drive_distance(-13, chassis.get_absolute_heading(), 4, 12);
+  drive_long_distance(-34);
+  chassis.drive_distance(-11, chassis.get_absolute_heading(), 5, 12);
   intake_ring_out();
   chassis.drive_distance(-5, chassis.get_absolute_heading(), 11, 12);
-  wait(0.1,seconds); 
+  wait(0.05,seconds); 
   hook_in();
   //intake_stop();
   //wait(0.2,seconds);
   intake_ring_in_skills();
   chain_ring_up_skills();
-  wait(0.5,seconds);
+  wait(0.6,seconds);
   chassis.drive_distance(-45, chassis.get_absolute_heading(), 9, 12);
   //chassis.turn_to_angle(90,12,1,skills_turn_settle_time, skills_turn_timeout);
   //hook_out();
   //drive_short_distance(-10);
   //chassis.drive_distance(15, chassis.get_absolute_heading(), 8, 12);
-  chassis.turn_to_angle(130,12,1,skills_turn_settle_time, skills_turn_timeout);
   chain_ring_down();
+  chassis.turn_to_angle(130,12,1,skills_turn_settle_time, skills_turn_timeout);
   hook_out();
   wait(0.1,seconds);
   chain_stop();
