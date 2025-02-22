@@ -462,25 +462,27 @@ bouncing_intake_up();
 intake_ring_out();
 chassis.drive_distance(8, chassis.get_absolute_heading(), 5, 12);
 bouncing_intake_down();
-intake_ring_in();
-chain_ring_up();
-wait(0.3,seconds);
+intake_ring_out();
+wait(0.15,seconds);
+intake_ring_in_skills();
+chain_ring_up_skills();
+wait(0.15,seconds);
 drive_short_distance(-10);
-fast_turn(145);
+fast_turn(150);
 drive_short_distance(7);
 bouncing_intake_up();
 intake_ring_out();
 chassis.drive_distance(8, chassis.get_absolute_heading(), 5, 12);
 bouncing_intake_down();
-intake_ring_in();
-chain_ring_up();
-wait(0.4,seconds);
+intake_ring_in_skills();
+chain_ring_up_skills();
+wait(0.3,seconds);
 chassis.drive_distance(-16, chassis.get_absolute_heading(), 12, 12);
 fast_turn(280);
-wait(0.3,sec);
+wait(0.25,sec);
 hookOutOnWrongRingTask.stop();
 //hook_out();
-chassis.drive_distance(-34, chassis.get_absolute_heading(), 12, 12);
+chassis.drive_distance(-37, chassis.get_absolute_heading(), 12, 12);
 }
 
 void preload_mogo_left_side () {
