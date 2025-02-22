@@ -825,7 +825,7 @@ void manual_skills_corner_1_task(){
   drive_short_distance(-11.5);
   //chassis.turn_to_angle(270,12,5,100, 1000);
   fast_turn(45);//used to be 42
-  chassis.drive_distance(-19,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1100);
+  chassis.drive_distance(-19,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1000);
   chain_stop();
   intake_stop();
   chain_ring_down();
@@ -837,7 +837,7 @@ void manual_skills_corner_1_task(){
   //realeased  1st stake into corner with 5 rings
   drive_short_distance(2);
   fast_turn(45);
-  drive_short_distance(13); //13.6 inch at dublin
+  drive_short_distance(12.5); //13.6 inch at dublin
   fast_turn(-90);
   chassis.turn_to_angle(-90,12,1,220, skills_turn_timeout);
 
@@ -897,7 +897,7 @@ void skills_corner_2() {
   chassis.drive_distance(6);
   hook_in();
   wait(0.1,seconds);
-  chassis.drive_distance(-25,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1100);
+  chassis.drive_distance(-25,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1000);
   chain_stop();
   intake_stop();
   chain_ring_down();
@@ -938,7 +938,7 @@ void skills_corner_3() {
   hook_out();
   drive_short_distance(6);
   hook_in();
-  drive_short_distance(-15.5);
+  chassis.drive_distance(-15.5,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1000);
   //wait(0.2,seconds);
 
   //Grab 4th mogo
@@ -950,16 +950,16 @@ void skills_corner_4(){
   hook_out();
   chassis.set_heading(90);
   drive_long_distance(-34);
-  chassis.drive_distance(-11, chassis.get_absolute_heading(), 5, 12);
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 5, 12);
   intake_ring_out();
-  chassis.drive_distance(-5, chassis.get_absolute_heading(), 11, 12);
+  chassis.drive_distance(-6, chassis.get_absolute_heading(), 11, 12);
   wait(0.05,seconds); 
   hook_in();
   //intake_stop();
   //wait(0.2,seconds);
   intake_ring_in_skills();
   chain_ring_up_skills();
-  wait(0.6,seconds);
+  wait(0.7,seconds);
   chassis.drive_distance(-45, chassis.get_absolute_heading(), 9, 12);
   //chassis.turn_to_angle(90,12,1,skills_turn_settle_time, skills_turn_timeout);
   //hook_out();
