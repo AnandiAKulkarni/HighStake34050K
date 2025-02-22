@@ -319,25 +319,25 @@ chain_stop();
 wait(0.1,seconds);
 bouncing_intake_down();
 intake_ring_in();
-wait(0.4,seconds);
+wait(0.3,seconds);
 drive_short_distance(3);
 //Drive back to let go of mogo
 drive_short_distance(-13);
 intake_stop();
 hook_out();
-wait(0.2,seconds);
+wait(0.15,seconds);
 drive_short_distance(12.5);
 //pick up mogo 2
 fast_turn(270);
 drive_short_distance(-18);
 chassis.drive_distance(-8, chassis.get_absolute_heading(), 3, 12);
-drive_short_distance(-2);
+drive_short_distance(-4);
 hook_in();
 intake_ring_out();
 wait(0.3,seconds);
-drive_short_distance(2);
 intake_ring_in();
 chain_ring_up();
+drive_short_distance(2);
 wait(1.7,seconds);
 fast_turn(315);
 chassis.drive_distance(-15, chassis.get_absolute_heading(), 12, 12);
@@ -346,12 +346,13 @@ chassis.drive_distance(-15, chassis.get_absolute_heading(), 12, 12);
 void goal_rush_blue(){
 //Grab middle mogo
 hook_out();
-chassis.drive_distance(-35, chassis.get_absolute_heading(), 6.5, 12);
+chassis.drive_distance(-35.5, chassis.get_absolute_heading(), 6.5, 12);
 fast_turn(330);
 drive_short_distance(-4.5);
 chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12);
+wait(0.05,seconds);
 hook_in();
-wait(0.2,seconds);
+wait(0.25,seconds);
 // Shove preload on the stake
 chain_ring_up();
 intake_ring_in();
@@ -370,25 +371,25 @@ intake_ring_in();
 wait(0.25,seconds);
 drive_short_distance(3);
 //Drive back to let go of mogo
-drive_short_distance(-16);
+drive_short_distance(-17.5);
 intake_stop();
 hook_out();
 wait(0.15,seconds);
 drive_short_distance(9);
 //pick up mogo 2
 fast_turn(90);
-drive_short_distance(-15);
-chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
-drive_short_distance(-2);
+drive_short_distance(-13);
+chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12);
+//drive_short_distance(-4);
 hook_in();
 intake_ring_out();
-wait(0.3,seconds);
+wait(0.25,seconds);
 drive_short_distance(1);
 intake_ring_in();
 chain_ring_up();
 wait(1.7,seconds);
 fast_turn(45);
-chassis.drive_distance(-15, chassis.get_absolute_heading(), 12, 12);
+chassis.drive_distance(-9.5, chassis.get_absolute_heading(), 12, 12);
 }
 
 void one_stake_red(){
