@@ -417,7 +417,7 @@ chassis.drive_distance(8, chassis.get_absolute_heading(), 5, 12);
 bouncing_intake_down();
 intake_ring_in();
 chain_ring_up();
-wait(0.25,seconds);
+wait(0.3,seconds);
 drive_short_distance(-10);
 fast_turn(215);
 drive_short_distance(7);
