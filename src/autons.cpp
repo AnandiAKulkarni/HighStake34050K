@@ -878,10 +878,10 @@ void skills_corner_2() {
   drive_short_distance(29);
   wait(0.2,seconds);
   //wait(0.5, seconds);
-  drive_short_distance(6);
+  drive_short_distance(6.5);
   wait(0.15, seconds); //this can be reduced 0.1 sec
   //Picked up 3rd and 4th ring, waiting to score them
-  drive_short_distance(-12);
+  drive_short_distance(-12.5);
   chassis.turn_to_angle(90,12,5,50, skills_turn_timeout);
   drive_short_distance(12.5);
   //chain_stop();
@@ -910,14 +910,14 @@ void skills_corner_2() {
   //Go to pick up mogo with blue ring 
   drive_short_distance(2);
   fast_turn(315);
-  drive_short_distance(16); //might have to change to 15
+  drive_short_distance(18); //might have to change to 15
   chassis.turn_to_angle(0,12,1,220, skills_turn_timeout);
 }
 
 void skills_corner_3() {
   hook_out();
   intake_ring_in_skills();
-  chassis.drive_distance(60, chassis.get_absolute_heading(), 7, 12);//Change 8 back to 7 for more precision
+  chassis.drive_distance(57, chassis.get_absolute_heading(), 7, 12);//Change 8 back to 7 for more precision
   //make velocity here higher to cut 0.2 ish sec
   chassis.drive_distance(10, chassis.get_absolute_heading(), 7, 12);
   //1 ring in intake for wall stake
