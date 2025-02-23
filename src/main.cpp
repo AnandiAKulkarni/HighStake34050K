@@ -180,7 +180,7 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  one_stake_blue();
+  one_stake_red();
 }
 
 /** Outake methods */

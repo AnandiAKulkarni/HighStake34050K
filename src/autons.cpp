@@ -482,7 +482,7 @@ fast_turn(280);
 wait(0.25,sec);
 hookOutOnWrongRingTask.stop();
 //hook_out();
-chassis.drive_distance(-30, chassis.get_absolute_heading(), 12, 12);
+chassis.drive_distance(-33, chassis.get_absolute_heading(), 12, 12);
 }
 
 void preload_mogo_left_side () {
