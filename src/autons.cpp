@@ -1092,7 +1092,7 @@ void skills_corner_1_safe() {
   //wait(0.2,seconds);
   //wait(0.5, seconds);
   //Picked 2st red ring, now scoring onto mogo
-  drive_short_distance(-6);
+  drive_short_distance(-5);
   fast_turn(180);
   drive_short_distance(28);
   wait(0.2,seconds); //this can be reduced 0.1 sec
@@ -1154,7 +1154,7 @@ void skills_corner_2_safe() {
   //wait(0.1,seconds); //this can be reduced 0.1 sec
   //wait(0.5, seconds);
   //Picked 2st red ring, now scoring onto mogo
-  drive_short_distance(-5); //changed so robot doesn't bump into ring 5
+  drive_short_distance(-4.5); //changed so robot doesn't bump into ring 5
   chassis.turn_to_angle(180,12,1,skills_turn_settle_time, skills_turn_timeout);
   drive_short_distance(29);
   wait(0.2,seconds);
@@ -1213,7 +1213,7 @@ void skills_corner_3_safe() {
   chassis.turn_to_angle(107,12,1,skills_turn_settle_time, skills_turn_timeout);
   drive_short_distance(10);
   chassis.drive_distance(15, chassis.get_absolute_heading(), 8, 12);
-  chassis.turn_to_angle(230,12,1,skills_turn_settle_time, skills_turn_timeout);
+  chassis.turn_to_angle(225,12,1,skills_turn_settle_time, skills_turn_timeout);
   hook_out();
   drive_short_distance(7);
   hook_in();
@@ -1221,7 +1221,7 @@ void skills_corner_3_safe() {
   //wait(0.2,seconds);
 
   //Grab 4th mogo
-  drive_short_distance(10.2);
+  drive_short_distance(9.2);
   chassis.turn_to_angle(90,12,1,skills_turn_settle_time, skills_turn_timeout);
 }
 
@@ -1246,7 +1246,7 @@ hook_out();
   chassis.turn_to_angle(110,12,1,skills_turn_settle_time, skills_turn_timeout);
   chassis.drive_distance(-45, chassis.get_absolute_heading(), 12, 12);
   chassis.turn_to_angle(95,12,3,50, skills_turn_timeout);
-  drive_short_distance(-23);
+  drive_short_distance(-30);
   chassis.drive_distance(10, chassis.get_absolute_heading(), 6, 12);
   chain_ring_down();
   hook_out();

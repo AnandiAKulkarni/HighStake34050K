@@ -180,7 +180,7 @@ void pre_auton() {
 
 void autonomous(void) {
   auto_started = true;
-  one_stake_red();
+  safe_skills();
 }
 
 /** Outake methods */
