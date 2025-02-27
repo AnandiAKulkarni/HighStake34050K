@@ -1227,29 +1227,28 @@ void skills_corner_3_safe() {
 
 
 void skills_corner_4_safe(){
-hook_out();
-  chassis.set_heading(90);
-  drive_long_distance(-32);
-  chassis.drive_distance(-23, chassis.get_absolute_heading(), 4, 12);
-  intake_ring_out();
-  wait(0.2,seconds); //Can this be reduced?
-  hook_in();
-  //intake_stop();
-  wait(0.4,seconds);
-  intake_ring_in();
-  chain_ring_up();
-  wait(0.2,seconds);
-  chassis.turn_to_angle(90,12,1,skills_turn_settle_time, skills_turn_timeout);
-  //hook_out();
-  //drive_short_distance(-10);
-  chassis.drive_distance(15, chassis.get_absolute_heading(), 8, 12);
-  chassis.turn_to_angle(110,12,1,skills_turn_settle_time, skills_turn_timeout);
-  chassis.drive_distance(-45, chassis.get_absolute_heading(), 12, 12);
-  chassis.turn_to_angle(95,12,3,50, skills_turn_timeout);
-  drive_short_distance(-30);
-  chassis.drive_distance(10, chassis.get_absolute_heading(), 6, 12);
-  chain_ring_down();
   hook_out();
-  wait(0.2,seconds);
-  chassis.drive_distance(5);
+  chassis.set_heading(90);
+  drive_long_distance(-34);
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 5, 12);
+  intake_ring_out();
+  chassis.drive_distance(-6, chassis.get_absolute_heading(), 11, 12);
+  wait(0.1,seconds); 
+  hook_in();
+  intake_ring_in_skills();
+  chain_ring_up_skills();
+  wait(1,seconds);
+  chassis.drive_distance(-25, chassis.get_absolute_heading(), 9, 12);
+  chassis.drive_distance(-20,chassis.get_absolute_heading(),4,12,1.5, skills_drive_settle_time, 1200);
+  chain_ring_down();
+  chassis.turn_to_angle(130,12,1,skills_turn_settle_time, skills_turn_timeout);
+  hook_out();
+  wait(0.1,seconds);
+  chain_stop();
+  chassis.drive_distance(6, chassis.get_absolute_heading(), 12, 12);
+  hook_in();
+  chain_stop();
+  chassis.drive_distance(-30,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1200);
+  //chassis.drive_distance(5, chassis.get_absolute_heading(), 4, 12);
+  
 }
