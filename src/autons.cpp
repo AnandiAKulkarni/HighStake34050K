@@ -258,7 +258,7 @@ void default_constants(){
   chassis.set_swing_constants(12, .3, .001, 2, 15);
 
   // Each exit condition set is in the form of (settle_error, settle_time, timeout).
-  chassis.set_drive_exit_conditions(1.5, 300, 5000);
+  chassis.set_drive_exit_conditions(1.5, 300, 2000);
   chassis.set_turn_exit_conditions(1, 300, 3000);
   chassis.set_swing_exit_conditions(1, 300, 3000);
   
@@ -882,13 +882,13 @@ void skills_corner_2() {
   wait(0.15, seconds); //this can be reduced 0.1 sec
   //Picked up 3rd and 4th ring, waiting to score them
   drive_short_distance(-12.5);
-  chassis.turn_to_angle(90,12,5,50, skills_turn_timeout);
-  drive_short_distance(12.5);
-  //chain_stop();
-  wait(0.25,seconds);
-  drive_short_distance(-10.5);
+  // chassis.turn_to_angle(90,12,5,50, skills_turn_timeout);
+  // drive_short_distance(12.5);
+  // //chain_stop();
+  // wait(0.25,seconds);
+  // drive_short_distance(-10.5);
   //Picked up 5th ring, waiting to score it
-  //chassis.turn_to_angle(90,12,5,100, 1000);
+  chassis.turn_to_angle(90,12,5,100, 1000);
   chassis.turn_to_angle(315,12,1,skills_turn_settle_time, skills_turn_timeout);
   chain_stop();
   //wait(0.1,seconds);
@@ -931,9 +931,11 @@ void skills_corner_3() {
   drive_short_distance(4);
   //grabbed onto mago, now going to push into corner
   chassis.turn_to_angle(107,12,1,skills_turn_settle_time, skills_turn_timeout);
+  intake_ring_in();
   drive_short_distance(10);
-  chassis.drive_distance(15, chassis.get_absolute_heading(), 11, 12);
+  wait(0.2,seconds);
   intake_stop();
+  chassis.drive_distance(15, chassis.get_absolute_heading(), 11, 12);
   chassis.turn_to_angle(230,12,1,skills_turn_settle_time, skills_turn_timeout);
   hook_out();
   drive_short_distance(6);
@@ -959,8 +961,9 @@ void skills_corner_4(){
   //wait(0.2,seconds);
   intake_ring_in_skills();
   chain_ring_up_skills();
-  wait(0.7,seconds);
-  chassis.drive_distance(-45, chassis.get_absolute_heading(), 9, 12);
+  wait(0.8,seconds);
+  chassis.drive_distance(-25, chassis.get_absolute_heading(), 10, 12);
+  chassis.drive_distance(-20,chassis.get_absolute_heading(),4,12,1.5, skills_drive_settle_time, 1200);
   //chassis.turn_to_angle(90,12,1,skills_turn_settle_time, skills_turn_timeout);
   //hook_out();
   //drive_short_distance(-10);
@@ -973,8 +976,7 @@ void skills_corner_4(){
   chassis.drive_distance(6, chassis.get_absolute_heading(), 12, 12);
   hook_in();
   chain_stop();
-  chassis.drive_distance(-25,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1200);
-  chassis.drive_distance(5, chassis.get_absolute_heading(), 4, 12);
+  chassis.drive_distance(-30,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1200);
   
   // chassis.turn_to_angle(95,12,3,50, skills_turn_timeout);
   // drive_short_distance(-23);
