@@ -482,7 +482,8 @@ fast_turn(280);
 wait(0.25,sec);
 hookOutOnWrongRingTask.stop();
 //hook_out();
-chassis.drive_distance(-33, chassis.get_absolute_heading(), 12, 12);
+chassis.drive_distance(-32.2, chassis.get_absolute_heading(), 12, 12);
+chassis.drive_stop(coast);
 }
 
 void preload_mogo_left_side () {
@@ -1178,7 +1179,7 @@ void skills_corner_2_safe() {
   chassis.drive_distance(10);
   hook_in();
   wait(0.2,seconds);
-  chassis.drive_distance(-29,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1200);
+  chassis.drive_distance(-30,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1200);
   chain_stop();
   intake_stop();
   chain_ring_down();
@@ -1191,7 +1192,7 @@ void skills_corner_2_safe() {
   //Go to pick up mogo with blue ring 
   drive_short_distance(2);
   fast_turn(315);
-  drive_short_distance(14); //might have to change to 15
+  drive_short_distance(15); //might have to change to 15
   chassis.turn_to_angle(0,12,1,220, skills_turn_timeout);
 
 }
@@ -1199,7 +1200,7 @@ void skills_corner_2_safe() {
 void skills_corner_3_safe() {
   hook_out();
   intake_ring_in();
-  chassis.drive_distance(62, chassis.get_absolute_heading(), 7, 12);//Change 8 back to 7 for more precision
+  chassis.drive_distance(60, chassis.get_absolute_heading(), 7, 12);//Change 8 back to 7 for more precision
   //make velocity here higher to cut 0.2 ish sec
   chassis.drive_distance(10, chassis.get_absolute_heading(), 7, 12);
   intake_stop();
@@ -1231,10 +1232,10 @@ void skills_corner_3_safe() {
 void skills_corner_4_safe(){
   hook_out();
   chassis.set_heading(90);
-  drive_long_distance(-34);
-  chassis.drive_distance(-10, chassis.get_absolute_heading(), 5, 12);
+  chassis.drive_distance(-34, chassis.get_absolute_heading(), 8, 12);
+  chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12);
   intake_ring_out();
-  chassis.drive_distance(-6, chassis.get_absolute_heading(), 11, 12);
+  chassis.drive_distance(-6, chassis.get_absolute_heading(), 5, 12);
   wait(0.1,seconds); 
   hook_in();
   intake_ring_in_skills();
@@ -1250,7 +1251,7 @@ void skills_corner_4_safe(){
   chassis.drive_distance(6, chassis.get_absolute_heading(), 12, 12);
   hook_in();
   chain_stop();
-  chassis.drive_distance(-30,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1200);
+  chassis.drive_distance(-27,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1200);
   //chassis.drive_distance(5, chassis.get_absolute_heading(), 4, 12);
   
 }
