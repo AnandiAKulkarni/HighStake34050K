@@ -826,7 +826,7 @@ void manual_skills_corner_1_task(){
   drive_short_distance(-10);
   chassis.turn_to_angle(270,12,5,100, 1000);
   fast_turn(45);//used to be 42
-  chassis.drive_distance(-18,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1200);
+  chassis.drive_distance(-18,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1100);
   chain_stop();
   intake_stop();
   chain_ring_down();
@@ -897,7 +897,7 @@ void skills_corner_2() {
   chassis.drive_distance(7);
   hook_in();
   wait(0.05,seconds);
-  chassis.drive_distance(-27,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1200);
+  chassis.drive_distance(-27,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1100);
   chain_stop();
   intake_stop();
   chain_ring_down();
@@ -945,7 +945,7 @@ void skills_corner_3() {
   drive_short_distance(7);
   intake_stop();
   hook_in();
-  chassis.drive_distance(-16.5,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1200);
+  chassis.drive_distance(-16.5,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1100);
   //wait(0.2,seconds);
 
   //Grab 4th mogo
@@ -966,7 +966,7 @@ void skills_corner_4(){
   chain_ring_up_skills();
   wait(0.3,seconds);
   drive_short_distance(4);
-  wait(0.7,sec);
+  wait(0.6,sec);
   chassis.drive_distance(-26, chassis.get_absolute_heading(), 11, 12);
   //chain_stop();
   chassis.drive_distance(-20,chassis.get_absolute_heading(),6,12,1.5, skills_drive_settle_time, 1200);
