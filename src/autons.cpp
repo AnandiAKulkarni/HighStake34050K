@@ -722,7 +722,7 @@ void wall_stake_auton_left(){  //slot 5
  //This is for red only
 void wall_stake_auton_right(){ //slot 7
   arm_up();
-  wait(2.4,seconds);
+  wait(2.3,seconds);
   //wait to score preolad on wall stake
   arm_down();
   drive_short_distance(-10);
@@ -731,14 +731,16 @@ void wall_stake_auton_right(){ //slot 7
   bouncing_intake_up();
   wait(0.2,seconds);
   intake_ring_in();
-  drive_short_distance(13);
-  arm_stop();
-  chassis.drive_distance(8, chassis.get_absolute_heading(), 3, 12);
-  wait(0.2,seconds);
-  bouncing_intake_down();
-  wait(0.2,seconds);
-  drive_short_distance(-6);
+  drive_short_distance(15.5); //if you want to pick up mid stack, uncomment next few lines and drive 13, not 15
+
+  // arm_stop();
+  // chassis.drive_distance(8, chassis.get_absolute_heading(), 3, 12);
+  // wait(0.2,seconds);
+  // bouncing_intake_down();
+  // wait(0.2,seconds);
+  // drive_short_distance(-6);
   //ring is picked up
+  bouncing_intake_down();
   fast_turn(300);
   intake_stop();
   hook_out();
@@ -761,11 +763,11 @@ void wall_stake_auton_right(){ //slot 7
   chain_ring_up();
   //grab next ring and score
   drive_short_distance(3);
-  wait(0.3,seconds);
-  intake_stop();
+  wait(1.8,seconds);
+  //intake_stop();
   drive_short_distance(-20);
   fast_turn(-135);
-  drive_short_distance(-20);
+  drive_short_distance(-15);
 
 
 
