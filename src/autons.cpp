@@ -341,6 +341,7 @@ drive_short_distance(2);
 wait(1.7,seconds);
 fast_turn(315);
 chassis.drive_distance(-15, chassis.get_absolute_heading(), 12, 12);
+
 }
 
 void goal_rush_blue(){
@@ -663,90 +664,111 @@ void three_point_auton_left(){
  * The expected behavior is to return to the start angle, after making a complete turn.
  * This will be used for blue only.
  */
-void six_point_auton_right(){  //slot 5
-//Facing the field, this code runs on the right side. It scores 2 rings on 2 stakes. 
-//Preload is in the chain
-  //Facing the field, this code runs on the left side. It scores 2 rings on 2 stakes. 
-//Preload is in the chain
-bouncing_intake_up(); 
-wait(0.2,seconds);
-intake_ring_in();
-chassis.drive_distance(11, chassis.get_absolute_heading(), 3, 12);
-wait(0.4,seconds);
-bouncing_intake_down();
-chassis.drive_distance(-9);
-//Top 1st ring is in intake
-intake_stop();
-chassis.drive_distance(15.5);//used to be 15
-wait(0.2,seconds);
-chassis.turn_to_angle(47);//changed to angle 47 from 45
-chassis.drive_distance(-10.7);
-//Go in front of alliance stake
-chain_ring_up();
-wait(1.25,seconds);
-chain_stop();
-chassis.drive_distance(1);
-//Outtaked into the stake
-chassis.turn_to_angle(260);
-hook_out(); 
-chassis.drive_distance(-21);
-//chassis.turn_to_angle(120);
-chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
-wait(0.1,seconds);
-hook_in(); 
-//grab the mobile stake
-chain_ring_up();
-intake_ring_in();
-wait(2.5,seconds);
-hook_out(); 
-chain_stop();
-chassis.drive_distance(4);
-chassis.turn_to_angle(205);
-chassis.drive_distance(-15);
-//Put ring on stake and let go of stake
+void wall_stake_auton_left(){  //slot 5
+  arm_up();
+  wait(2.3,seconds);
+  //wait to score preolad on wall stake
+  arm_down();
+  drive_short_distance(-10);
+  fast_turn(325);
+  //turn to pick up top ring in front of wall stake
+  bouncing_intake_up();
+  wait(0.2,seconds);
+  drive_short_distance(15); //if you want to pick up mid stack, uncomment next few lines and drive 13, not 15
+  // arm_stop();
+  // intake_ring_in();
+  // chassis.drive_distance(8, chassis.get_absolute_heading(), 1, 12);
+  // wait(0.3,seconds);
+  // intake_ring_out();
+  // wait(0.2,seconds);
+  // intake_ring_in();
+  // wait(0.3,seconds);
+  // bouncing_intake_down();
+  // wait(0.2,seconds);
+  // drive_short_distance(-6);
+  //ring is picked up
+  bouncing_intake_down();
+  fast_turn(57);
+  intake_stop();
+  hook_out();
+  drive_short_distance(-16);
+  chassis.drive_distance(-8, chassis.get_absolute_heading(), 4, 12);
+  drive_short_distance(-8);
+  intake_ring_out();
+  wait(0.1,seconds);
+  hook_in();
+  wait(0.2,seconds);
+  //grab the mogo
+  intake_ring_in();
+  chain_ring_up();
+  fast_turn(172);
+  bouncing_intake_up();
+  intake_ring_out();
+  drive_short_distance(23);
+  bouncing_intake_down();
+  intake_ring_in_skills();
+  chain_ring_up_skills();
+  //grab next ring and score
+  drive_short_distance(6);
+  wait(0.5,seconds);
+  //intake_stop();
+  wait(1.5,seconds);
+  drive_short_distance(-22);
+  fast_turn(132);
+  drive_short_distance(-15);
+
 }
 
  //This is for red only
-void six_point_auton_left(){ //slot 4
-  //Facing the field, this code runs on the left side. It scores 2 rings on 2 stakes. 
-//Preload is in the chain
-bouncing_intake_up(); 
-wait(0.2,seconds);
-intake_ring_in();
-chassis.drive_distance(11, chassis.get_absolute_heading(), 3, 12);
-wait(0.4,seconds);
-wait(0.1,seconds);
-bouncing_intake_down();
-chassis.drive_distance(-9);
-//Top 1st ring is in intake
-intake_stop();
-chassis.drive_distance(15.5);//used to be 15
-wait(0.2,seconds);
-chassis.turn_to_angle(313);//May need to change to 315        
-chassis.drive_distance(-10.7);
-//Go in front of alliance stake
-chain_ring_up();
-wait(1.25,seconds);
-chain_stop();
-chassis.drive_distance(1);
-//Outtaked into the stake
-chassis.turn_to_angle(100);
-hook_out(); 
-chassis.drive_distance(-21);
-//chassis.turn_to_angle(120);
-chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
-wait(0.1,seconds);
-hook_in();  
-//grab the mobile stake
-chain_ring_up();
-intake_ring_in();
-wait(2.5,seconds);
-hook_out(); 
-chain_stop();
-chassis.drive_distance(4);
-chassis.turn_to_angle(155);
-chassis.drive_distance(-15);
-//Put ring on stake and let go of stake
+void wall_stake_auton_right(){ //slot 7
+  arm_up();
+  wait(2.4,seconds);
+  //wait to score preolad on wall stake
+  arm_down();
+  drive_short_distance(-10);
+  fast_turn(40);
+  //turn to pick up top ring in front of wall stake
+  bouncing_intake_up();
+  wait(0.2,seconds);
+  intake_ring_in();
+  drive_short_distance(13);
+  arm_stop();
+  chassis.drive_distance(8, chassis.get_absolute_heading(), 3, 12);
+  wait(0.2,seconds);
+  bouncing_intake_down();
+  wait(0.2,seconds);
+  drive_short_distance(-6);
+  //ring is picked up
+  fast_turn(300);
+  intake_stop();
+  hook_out();
+  drive_short_distance(-16);
+  chassis.drive_distance(-8, chassis.get_absolute_heading(), 4, 12);
+  drive_short_distance(-8);
+  intake_ring_out();
+  wait(0.1,seconds);
+  hook_in();
+  wait(0.2,seconds);
+  //grab the mogo
+  intake_ring_in();
+  chain_ring_up();
+  fast_turn(185);
+  bouncing_intake_up();
+  intake_ring_out();
+  drive_short_distance(23);
+  bouncing_intake_down();
+  intake_ring_in();
+  chain_ring_up();
+  //grab next ring and score
+  drive_short_distance(3);
+  wait(0.3,seconds);
+  intake_stop();
+  drive_short_distance(-20);
+  fast_turn(-135);
+  drive_short_distance(-20);
+
+
+
 }
 
 // void manual_skills_corner_1() {
