@@ -674,7 +674,7 @@ void wall_stake_auton_left(){  //slot 5
   //turn to pick up top ring in front of wall stake
   bouncing_intake_up();
   wait(0.2,seconds);
-  drive_short_distance(15); //if you want to pick up mid stack, uncomment next few lines and drive 13, not 15
+  drive_short_distance(16.5); //if you want to pick up mid stack, uncomment next few lines and drive 13, not 16.5
   // arm_stop();
   // intake_ring_in();
   // chassis.drive_distance(8, chassis.get_absolute_heading(), 1, 12);
@@ -709,13 +709,12 @@ void wall_stake_auton_left(){  //slot 5
   intake_ring_in_skills();
   chain_ring_up_skills();
   //grab next ring and score
-  drive_short_distance(6);
-  wait(0.5,seconds);
+  drive_short_distance(4);
   //intake_stop();
-  wait(1.5,seconds);
-  drive_short_distance(-22);
+  wait(1.8,seconds);
+  drive_short_distance(-18);
   fast_turn(132);
-  drive_short_distance(-15);
+  drive_short_distance(-15.5);
 
 }
 
