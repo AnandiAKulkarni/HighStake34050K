@@ -434,10 +434,12 @@ chain_ring_up_skills();
 wait(0.3,seconds);
 chassis.drive_distance(-16, chassis.get_absolute_heading(), 12, 12);
 fast_turn(80);
-wait(0.3,sec); //so 4th ring scores for sure
+wait(0.2,sec); //so 4th ring scores for sure
 hookOutOnWrongRingTask.stop();
 //hook_out();
-chassis.drive_distance(-30, chassis.get_absolute_heading(), 12, 12);
+chassis.drive_distance(-31, chassis.get_absolute_heading(), 12, 12);
+fast_turn(40);
+
 }
 
 void one_stake_blue(){
@@ -496,7 +498,7 @@ void preload_mogo_left_side () {
   hook_in(); //hook in
   chain_ring_up();
   intake_ring_in();
-  wait(0.2,seconds);
+  //wait(0.1,seconds);
 // Shove ring on the stake
   
   // wait(2,seconds);
@@ -511,7 +513,7 @@ void preload_mogo_right_side () {
   hook_in(); //hook in
   chain_ring_up();
   intake_ring_in();
-  wait(0.2,seconds);
+  //wait(0.2,seconds);
   
   //wait(2,seconds);
   //chain_stop();
@@ -664,10 +666,12 @@ void three_point_auton_left(){
  * The expected behavior is to return to the start angle, after making a complete turn.
  * This will be used for blue only.
  */
-void wall_stake_auton_left(){  //slot 5
+void wall_stake_auton_left(){  //slot 8
+  ArmMotor.setVelocity(100,percent);
   arm_up();
   wait(2.3,seconds);
-  //wait to score preolad on wall stake
+  //wait to score preolad on wall stakechassis.drive_distance(-26,chassis.get_absolute_heading(),12,12,1.5, skills_drive_settle_time, 1200);
+  ArmMotor.setVelocity(80,percent);
   arm_down();
   drive_short_distance(-10);
   fast_turn(325);
@@ -730,7 +734,7 @@ void wall_stake_auton_right(){ //slot 7
   bouncing_intake_up();
   wait(0.2,seconds);
   intake_ring_in();
-  drive_short_distance(15.5); //if you want to pick up mid stack, uncomment next few lines and drive 13, not 15
+  drive_short_distance(16); //if you want to pick up mid stack, uncomment next few lines and drive 13, not 16
 
   // arm_stop();
   // chassis.drive_distance(8, chassis.get_absolute_heading(), 3, 12);
@@ -758,13 +762,13 @@ void wall_stake_auton_right(){ //slot 7
   intake_ring_out();
   drive_short_distance(23);
   bouncing_intake_down();
-  intake_ring_in();
-  chain_ring_up();
+  intake_ring_in_skills();
+  chain_ring_up_skills();
   //grab next ring and score
-  drive_short_distance(3);
-  wait(1.8,seconds);
+  drive_short_distance(4);
   //intake_stop();
   drive_short_distance(-20);
+  wait(1.5,seconds);
   fast_turn(-135);
   drive_short_distance(-15);
 
