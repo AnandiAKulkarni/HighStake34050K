@@ -340,8 +340,20 @@ chain_ring_up();
 drive_short_distance(2);
 wait(1.7,seconds);
 fast_turn(315);
-chassis.drive_distance(-15, chassis.get_absolute_heading(), 12, 12);
+//insert auton end below this comment
+goal_rush_ladder_end_red();
+}
 
+void goal_rush_positive_corner_end(){
+  chassis.drive_distance(37, chassis.get_absolute_heading(), 12, 12);
+}
+
+void goal_rush_ladder_end_red(){
+  chassis.drive_distance(-15, chassis.get_absolute_heading(), 12, 12);
+}
+
+void goal_rush_ladder_end_blue(){
+  chassis.drive_distance(-9.5, chassis.get_absolute_heading(), 12, 12);
 }
 
 void goal_rush_blue(){
@@ -390,7 +402,8 @@ intake_ring_in();
 chain_ring_up();
 wait(1.7,seconds);
 fast_turn(45);
-chassis.drive_distance(-9.5, chassis.get_absolute_heading(), 12, 12);
+//insert auton end below this comment
+goal_rush_ladder_end_blue();
 }
 
 void one_stake_red(){
@@ -714,15 +727,64 @@ void wall_stake_auton_left(){  //slot 8
   chain_ring_up_skills();
   //grab next ring and score
   drive_short_distance(4);
-  //intake_stop();
+  //Insert deisred auton end after this comment
+  red_left_7pt_wall_stake_auton_end();
+
+}
+void red_left_7pt_wall_stake_auton_end(){
+  fast_turn(262);
+  drive_short_distance(7);
+  bouncing_intake_up();
+  intake_ring_out();
+  chassis.drive_distance(8, chassis.get_absolute_heading(), 5, 12);
+  bouncing_intake_down();
+  intake_ring_in_skills();
+  chain_ring_up_skills();
+  wait(0.3,seconds);
+  chassis.drive_distance(-16, chassis.get_absolute_heading(), 12, 12);
+}
+
+void left_pos_corner_wall_stake_auton_end(){
+  wait(1.8,seconds);
+  drive_short_distance(-18);
+  fast_turn(132);
+  drive_short_distance(32);
+}
+
+void left_default_ladder_wall_stake_auton_end(){
   wait(1.8,seconds);
   drive_short_distance(-18);
   fast_turn(132);
   drive_short_distance(-15.5);
-
 }
 
- //This is for red only
+void right_default_ladder_wall_stake_auton_end(){
+  drive_short_distance(-20);
+  wait(1.5,seconds);
+  fast_turn(-135);
+  drive_short_distance(-15);
+}
+
+void right_pos_corner_wall_stake_auton_end(){
+  drive_short_distance(-20);
+  wait(1.5,seconds);
+  fast_turn(-135);
+  drive_short_distance(32);
+}
+
+void blue_right_7pt_wall_stake_auton_end(){
+  fast_turn(95);
+  drive_short_distance(7);
+  bouncing_intake_up();
+  intake_ring_out();
+  chassis.drive_distance(8, chassis.get_absolute_heading(), 5, 12);
+  bouncing_intake_down();
+  intake_ring_in_skills();
+  chain_ring_up_skills();
+  wait(0.3,seconds);
+  chassis.drive_distance(-16, chassis.get_absolute_heading(), 12, 12);
+}
+
 void wall_stake_auton_right(){ //slot 7
   arm_up();
   wait(2.3,seconds);
@@ -766,11 +828,8 @@ void wall_stake_auton_right(){ //slot 7
   chain_ring_up_skills();
   //grab next ring and score
   drive_short_distance(4);
-  //intake_stop();
-  drive_short_distance(-20);
-  wait(1.5,seconds);
-  fast_turn(-135);
-  drive_short_distance(-15);
+  //Insert desired end below this comment
+  
 
 
 
