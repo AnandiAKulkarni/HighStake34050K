@@ -827,8 +827,6 @@ void wall_stake_auton_right(){ //slot 7
   //Insert desired end below this comment
   blue_right_7pt_wall_stake_auton_end();
 
-
-
 }
 
 // void manual_skills_corner_1() {
