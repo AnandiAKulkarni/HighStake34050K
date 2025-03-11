@@ -682,7 +682,7 @@ void three_point_auton_left(){
 void wall_stake_auton_left(){  //slot 8
   ArmMotor.setVelocity(100,percent);
   arm_up();
-  wait(2.3,seconds);
+  wait(1.4,seconds);
   //wait to score preolad on wall stakechassis.drive_distance(-26,chassis.get_absolute_heading(),12,12,1.5, skills_drive_settle_time, 1200);
   ArmMotor.setVelocity(80,percent);
   arm_down();
@@ -690,20 +690,8 @@ void wall_stake_auton_left(){  //slot 8
   fast_turn(325);
   //turn to pick up top ring in front of wall stake
   bouncing_intake_up();
-  wait(0.2,seconds);
-  drive_short_distance(16.5); //if you want to pick up mid stack, uncomment next few lines and drive 13, not 16.5
-  // arm_stop();
-  // intake_ring_in();
-  // chassis.drive_distance(8, chassis.get_absolute_heading(), 1, 12);
-  // wait(0.3,seconds);
-  // intake_ring_out();
-  // wait(0.2,seconds);
-  // intake_ring_in();
-  // wait(0.3,seconds);
-  // bouncing_intake_down();
-  // wait(0.2,seconds);
-  // drive_short_distance(-6);
-  //ring is picked up
+  //wait(0.2,seconds);
+  drive_short_distance(16.5); 
   bouncing_intake_down();
   fast_turn(57);
   intake_stop();
@@ -715,6 +703,7 @@ void wall_stake_auton_left(){  //slot 8
   wait(0.1,seconds);
   hook_in();
   wait(0.2,seconds);
+  arm_stop();
   //grab the mogo
   intake_ring_in();
   chain_ring_up();
@@ -728,20 +717,22 @@ void wall_stake_auton_left(){  //slot 8
   //grab next ring and score
   drive_short_distance(4);
   //Insert deisred auton end after this comment
-  red_left_7pt_wall_stake_auton_end();
+  left_default_ladder_wall_stake_auton_end();
 
 }
 void red_left_7pt_wall_stake_auton_end(){
   fast_turn(262);
-  drive_short_distance(7);
+  drive_short_distance(6.5);
   bouncing_intake_up();
   intake_ring_out();
   chassis.drive_distance(8, chassis.get_absolute_heading(), 5, 12);
   bouncing_intake_down();
   intake_ring_in_skills();
   chain_ring_up_skills();
-  wait(0.3,seconds);
-  chassis.drive_distance(-16, chassis.get_absolute_heading(), 12, 12);
+  wait(0.25,seconds);
+  chassis.drive_distance(-30, chassis.get_absolute_heading(), 12, 12);
+  fast_turn(136);
+  chassis.drive_distance(-39, chassis.get_absolute_heading(), 12, 12);
 }
 
 void left_pos_corner_wall_stake_auton_end(){
@@ -774,28 +765,32 @@ void right_pos_corner_wall_stake_auton_end(){
 
 void blue_right_7pt_wall_stake_auton_end(){
   fast_turn(95);
-  drive_short_distance(7);
+  drive_short_distance(6.5);
   bouncing_intake_up();
   intake_ring_out();
   chassis.drive_distance(8, chassis.get_absolute_heading(), 5, 12);
   bouncing_intake_down();
   intake_ring_in_skills();
   chain_ring_up_skills();
-  wait(0.3,seconds);
-  chassis.drive_distance(-16, chassis.get_absolute_heading(), 12, 12);
+  wait(0.25,seconds);
+  chassis.drive_distance(-30, chassis.get_absolute_heading(), 12, 12);
+  fast_turn(225);
+  chassis.drive_distance(-39, chassis.get_absolute_heading(), 12, 12);
 }
 
 void wall_stake_auton_right(){ //slot 7
+  ArmMotor.setVelocity(100,percent);
   arm_up();
-  wait(2.3,seconds);
+  wait(1.4,seconds);
+  ArmMotor.setVelocity(80,percent);
   //wait to score preolad on wall stake
   arm_down();
   drive_short_distance(-10);
   fast_turn(40);
   //turn to pick up top ring in front of wall stake
   bouncing_intake_up();
-  wait(0.2,seconds);
-  intake_ring_in();
+  //wait(0.2,seconds);
+  //intake_ring_in();
   drive_short_distance(16); //if you want to pick up mid stack, uncomment next few lines and drive 13, not 16
 
   // arm_stop();
@@ -816,6 +811,7 @@ void wall_stake_auton_right(){ //slot 7
   wait(0.1,seconds);
   hook_in();
   wait(0.2,seconds);
+  arm_stop();
   //grab the mogo
   intake_ring_in();
   chain_ring_up();
@@ -829,7 +825,7 @@ void wall_stake_auton_right(){ //slot 7
   //grab next ring and score
   drive_short_distance(4);
   //Insert desired end below this comment
-  
+  blue_right_7pt_wall_stake_auton_end();
 
 
 
