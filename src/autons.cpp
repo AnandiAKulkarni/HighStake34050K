@@ -774,7 +774,7 @@ void blue_right_7pt_wall_stake_auton_end(){
   chain_ring_up_skills();
   wait(0.25,seconds);
   chassis.drive_distance(-30, chassis.get_absolute_heading(), 12, 12);
-  fast_turn(225);
+  fast_turn(221);
   chassis.drive_distance(-39, chassis.get_absolute_heading(), 12, 12);
 }
 
@@ -789,16 +789,8 @@ void wall_stake_auton_right(){ //slot 7
   fast_turn(40);
   //turn to pick up top ring in front of wall stake
   bouncing_intake_up();
-  //wait(0.2,seconds);
   //intake_ring_in();
-  drive_short_distance(16); //if you want to pick up mid stack, uncomment next few lines and drive 13, not 16
-
-  // arm_stop();
-  // chassis.drive_distance(8, chassis.get_absolute_heading(), 3, 12);
-  // wait(0.2,seconds);
-  // bouncing_intake_down();
-  // wait(0.2,seconds);
-  // drive_short_distance(-6);
+  drive_short_distance(16); 
   //ring is picked up
   bouncing_intake_down();
   fast_turn(300);
@@ -825,20 +817,10 @@ void wall_stake_auton_right(){ //slot 7
   //grab next ring and score
   drive_short_distance(4);
   //Insert desired end below this comment
-  blue_right_7pt_wall_stake_auton_end();
+  right_default_ladder_wall_stake_auton_end();
 
 }
 
-// void manual_skills_corner_1() {
-//   if (!isManualSkillCorner1Running) {
-//     task::stop(manual_skill_corner_task);
-//     manual_skill_corner_task = task(manual_skills_corner_1_task);
-//     isManualSkillCorner1Running = true;
-//   } else {
-//     task::stop(manual_skill_corner_task);
-//     isManualSkillCorner1Running = false;
-//   }
-// }
 
 void manual_skills_corner_1_task(){
   bouncing_intake_down();
