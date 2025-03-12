@@ -717,7 +717,7 @@ void wall_stake_auton_left(){  //slot 8
   //grab next ring and score
   drive_short_distance(4);
   //Insert deisred auton end after this comment
-  left_default_ladder_wall_stake_auton_end();
+  red_left_7pt_wall_stake_auton_end();
 
 }
 void red_left_7pt_wall_stake_auton_end(){
@@ -888,7 +888,7 @@ void manual_skills_corner_1_task(){
   drive_short_distance(-10);
   chassis.turn_to_angle(270,12,5,100, 1000);
   fast_turn(45);//used to be 42
-  chassis.drive_distance(-18,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1100);
+  chassis.drive_distance(-18,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1000);
   chain_stop();
   intake_stop();
   chain_ring_down();
@@ -900,7 +900,7 @@ void manual_skills_corner_1_task(){
   //realeased  1st stake into corner with 5 rings
   drive_short_distance(2);
   fast_turn(45);
-  drive_short_distance(12.7); //13.6 inch at dublin
+  drive_short_distance(11); //13.6 inch at dublin
   fast_turn(-90);
   chassis.turn_to_angle(-90,12,1,220, skills_turn_timeout);
 }
@@ -959,7 +959,7 @@ void skills_corner_2() {
   chassis.drive_distance(7);
   hook_in();
   wait(0.05,seconds);
-  chassis.drive_distance(-27,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1100);
+  chassis.drive_distance(-27,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1000);
   chain_stop();
   intake_stop();
   chain_ring_down();
@@ -1028,7 +1028,7 @@ void skills_corner_4(){
   chain_ring_up_skills();
   wait(0.3,seconds);
   drive_short_distance(4);
-  wait(0.6,sec);
+  wait(0.5,sec);
   chassis.drive_distance(-26, chassis.get_absolute_heading(), 11, 12);
   //chain_stop();
   chassis.drive_distance(-20,chassis.get_absolute_heading(),6,12,1.5, skills_drive_settle_time, 1200);
