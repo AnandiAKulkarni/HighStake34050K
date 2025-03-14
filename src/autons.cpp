@@ -325,7 +325,7 @@ drive_short_distance(3);
 drive_short_distance(-13);
 intake_stop();
 hook_out();
-wait(0.15,seconds);
+wait(0.1,seconds);
 drive_short_distance(12.5);
 //pick up mogo 2
 fast_turn(270);
@@ -353,7 +353,7 @@ void goal_rush_ladder_end_red(){
 }
 
 void goal_rush_ladder_end_blue(){
-  chassis.drive_distance(-9.5, chassis.get_absolute_heading(), 12, 12);
+  chassis.drive_distance(-10.5, chassis.get_absolute_heading(), 12, 12);
 }
 
 void goal_rush_blue(){
@@ -362,10 +362,10 @@ hook_out();
 chassis.drive_distance(-35.5, chassis.get_absolute_heading(), 6.5, 12);
 fast_turn(330);
 drive_short_distance(-4.5);
-chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12);
-wait(0.05,seconds);
+chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
+//wait(0.05,seconds);
 hook_in();
-wait(0.25,seconds);
+wait(0.2,seconds);
 // Shove preload on the stake
 chain_ring_up();
 intake_ring_in();
@@ -387,11 +387,11 @@ drive_short_distance(3);
 drive_short_distance(-17.5);
 intake_stop();
 hook_out();
-wait(0.15,seconds);
-drive_short_distance(9);
+wait(0.1,seconds);
+drive_short_distance(14);
 //pick up mogo 2
 fast_turn(90);
-drive_short_distance(-13);
+drive_short_distance(-15.3);
 chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12);
 //drive_short_distance(-4);
 hook_in();
@@ -484,7 +484,7 @@ intake_ring_in_skills();
 chain_ring_up_skills();
 wait(0.15,seconds);
 drive_short_distance(-10);
-fast_turn(150);
+fast_turn(145);
 drive_short_distance(7);
 bouncing_intake_up();
 intake_ring_out();
@@ -1007,11 +1007,11 @@ void skills_corner_3() {
   drive_short_distance(7);
   intake_stop();
   hook_in();
-  chassis.drive_distance(-16.5,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1100);
+  chassis.drive_distance(-17.5,chassis.get_absolute_heading(),11,12,1.5, skills_drive_settle_time, 1100);
   //wait(0.2,seconds);
 
   //Grab 4th mogo
-  drive_short_distance(9.5);
+  drive_short_distance(10.5);
   chassis.turn_to_angle(90,12,1,skills_turn_settle_time, skills_turn_timeout);
 }
 
