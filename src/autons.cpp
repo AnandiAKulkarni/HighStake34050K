@@ -717,10 +717,12 @@ void wall_stake_auton_left(){  //slot 8
   //grab next ring and score
   drive_short_distance(4);
   //Insert deisred auton end after this comment
-  red_left_7pt_wall_stake_auton_end();
+  left_default_ladder_wall_stake_auton_end();
 
 }
 void red_left_7pt_wall_stake_auton_end(){
+  isHookOut = false;
+  vex::task hookOutOnWrongRingTask = task(hook_out_on_blue_ring);
   fast_turn(262);
   drive_short_distance(6.5);
   bouncing_intake_up();
@@ -732,6 +734,7 @@ void red_left_7pt_wall_stake_auton_end(){
   wait(0.25,seconds);
   chassis.drive_distance(-30, chassis.get_absolute_heading(), 12, 12);
   fast_turn(136);
+  hookOutOnWrongRingTask.stop();
   chassis.drive_distance(-39, chassis.get_absolute_heading(), 12, 12);
 }
 
@@ -759,11 +762,13 @@ void right_default_ladder_wall_stake_auton_end(){
 void right_pos_corner_wall_stake_auton_end(){
   drive_short_distance(-20);
   wait(1.5,seconds);
-  fast_turn(-135);
+  fast_turn(-130);
   drive_short_distance(32);
 }
 
 void blue_right_7pt_wall_stake_auton_end(){
+  isHookOut = false;
+  vex::task hookOutOnWrongRingTask = task(hook_out_on_red_ring);
   fast_turn(95);
   drive_short_distance(6.5);
   bouncing_intake_up();
@@ -775,6 +780,7 @@ void blue_right_7pt_wall_stake_auton_end(){
   wait(0.25,seconds);
   chassis.drive_distance(-30, chassis.get_absolute_heading(), 12, 12);
   fast_turn(221);
+  hookOutOnWrongRingTask.stop();
   chassis.drive_distance(-39, chassis.get_absolute_heading(), 12, 12);
 }
 
