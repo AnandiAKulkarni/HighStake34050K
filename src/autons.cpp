@@ -301,14 +301,14 @@ void goal_rush_red(){
 hook_out();
 chassis.drive_distance(-38, chassis.get_absolute_heading(), 7, 12);
 fast_turn(30);
-chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12);
+chassis.drive_distance(-10.3, chassis.get_absolute_heading(), 4, 12);
 hook_in();
 wait(0.2,seconds);
 // Shove preload on the stake
 chain_ring_up();
 intake_ring_in();
 //pull mogo away from middle
-drive_short_distance(7.5);
+drive_short_distance(7.8);
 //pick up bottom ring from stack
 fast_turn(305);
 bouncing_intake_up();
@@ -344,8 +344,12 @@ fast_turn(315);
 goal_rush_ladder_end_red();
 }
 
-void goal_rush_positive_corner_end(){
-  chassis.drive_distance(37, chassis.get_absolute_heading(), 12, 12);
+void goal_rush_positive_corner_end_red(){
+  chassis.drive_distance(30, chassis.get_absolute_heading(), 12, 12);
+}
+
+void goal_rush_positive_corner_end_blue(){
+  chassis.drive_distance(32.5, chassis.get_absolute_heading(), 12, 12);
 }
 
 void goal_rush_ladder_end_red(){
@@ -362,7 +366,7 @@ hook_out();
 chassis.drive_distance(-35.5, chassis.get_absolute_heading(), 6.5, 12);
 fast_turn(330);
 drive_short_distance(-4.5);
-chassis.drive_distance(-10, chassis.get_absolute_heading(), 3, 12);
+chassis.drive_distance(-10.3, chassis.get_absolute_heading(), 3, 12);
 //wait(0.05,seconds);
 hook_in();
 wait(0.2,seconds);
@@ -370,7 +374,7 @@ wait(0.2,seconds);
 chain_ring_up();
 intake_ring_in();
 //pull mogo away from middle
-drive_short_distance(10);
+drive_short_distance(10.3);
 //pick up bottom ring from stack
 fast_turn(55);
 bouncing_intake_up();
@@ -716,7 +720,7 @@ void wall_stake_auton_left(){  //slot 8
   chain_ring_up_skills();
   //grab next ring and score
   drive_short_distance(4);
-  //Insert deisred auton end after this comment
+  //Insert deisred auton end after this c
   left_default_ladder_wall_stake_auton_end();
 
 }
