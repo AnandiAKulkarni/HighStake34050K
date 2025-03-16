@@ -688,7 +688,7 @@ void three_point_auton_left(){
 void wall_stake_auton_left(){  //slot 8
   ArmMotor.setVelocity(100,percent);
   arm_up();
-  wait(1.35,seconds);
+  wait(1.3,seconds);
   //wait to score preolad on wall stakechassis.drive_distance(-26,chassis.get_absolute_heading(),12,12,1.5, skills_drive_settle_time, 1200);
   ArmMotor.setVelocity(50,percent);
   arm_down();
@@ -729,11 +729,11 @@ void wall_stake_auton_left(){  //slot 8
 void red_left_7pt_wall_stake_auton_end(){
   isHookOut = false;
   vex::task hookOutOnWrongRingTask = task(hook_out_on_blue_ring);
-  fast_turn(261);
-  drive_short_distance(6.5);
+  fast_turn(263);
+  drive_short_distance(7.2);
   bouncing_intake_up();
   intake_ring_out();
-  chassis.drive_distance(8, chassis.get_absolute_heading(), 6, 12);
+  chassis.drive_distance(8, chassis.get_absolute_heading(), 7, 12);
   bouncing_intake_down();
   intake_ring_in_skills();
   chain_ring_up_skills();
