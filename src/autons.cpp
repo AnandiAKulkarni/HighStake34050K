@@ -690,7 +690,7 @@ void wall_stake_auton_left(){  //slot 8
   arm_up();
   wait(1.35,seconds);
   //wait to score preolad on wall stakechassis.drive_distance(-26,chassis.get_absolute_heading(),12,12,1.5, skills_drive_settle_time, 1200);
-  ArmMotor.setVelocity(80,percent);
+  ArmMotor.setVelocity(50,percent);
   arm_down();
   drive_short_distance(-10);
   fast_turn(325);
@@ -782,22 +782,24 @@ void blue_right_7pt_wall_stake_auton_end(){
   drive_short_distance(6.5);
   bouncing_intake_up();
   intake_ring_out();
-  chassis.drive_distance(8, chassis.get_absolute_heading(), 5, 12);
+  chassis.drive_distance(8, chassis.get_absolute_heading(), 7, 12);
   bouncing_intake_down();
   intake_ring_in_skills();
   chain_ring_up_skills();
-  wait(0.25,seconds);
+  wait(0.3,seconds);
   chassis.drive_distance(-30, chassis.get_absolute_heading(), 12, 12);
   fast_turn(221);
   hookOutOnWrongRingTask.stop();
-  chassis.drive_distance(-40, chassis.get_absolute_heading(), 12, 12); 
+  chassis.drive_distance(-30, chassis.get_absolute_heading(), 12, 12);
+  chain_stop();
+  chassis.drive_distance(-11, chassis.get_absolute_heading(), 12, 12); 
 }
 
 void wall_stake_auton_right(){ //slot 7
   ArmMotor.setVelocity(100,percent);
   arm_up();
-  wait(1.4,seconds);
-  ArmMotor.setVelocity(80,percent);
+  wait(1.3,seconds);
+  ArmMotor.setVelocity(50,percent);
   //wait to score preolad on wall stake
   arm_down();
   drive_short_distance(-10);
@@ -809,7 +811,7 @@ void wall_stake_auton_right(){ //slot 7
   drive_short_distance(17.5); 
   //ring is picked up
   bouncing_intake_down();
-  fast_turn(300);
+  fast_turn(306);
   intake_stop();
   hook_out();
   drive_short_distance(-16);
