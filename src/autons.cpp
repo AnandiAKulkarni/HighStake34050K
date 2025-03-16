@@ -388,7 +388,7 @@ intake_ring_in();
 wait(0.25,seconds);
 drive_short_distance(3);
 //Drive back to let go of mogo
-drive_short_distance(-17.5);
+drive_short_distance(-20.5);
 intake_stop();
 hook_out();
 wait(0.1,seconds);
@@ -415,6 +415,7 @@ void one_stake_red(){
 isHookOut = false;
 vex::task hookOutOnWrongRingTask = task(hook_out_on_blue_ring);
 preload_mogo_left_side();
+wait(0.2,seconds);
 drive_short_distance(-2);
 fast_turn(90);
 bouncing_intake_up();
@@ -463,6 +464,7 @@ void one_stake_blue(){
 vex::task hookOutOnWrongRingTask = task(hook_out_on_red_ring);
 //four_point_auton_left without the touch
 preload_mogo_right_side();
+wait(0.2,seconds);
 drive_short_distance(-2);
 fast_turn(270);
 bouncing_intake_up();
@@ -686,7 +688,7 @@ void three_point_auton_left(){
 void wall_stake_auton_left(){  //slot 8
   ArmMotor.setVelocity(100,percent);
   arm_up();
-  wait(1.4,seconds);
+  wait(1.35,seconds);
   //wait to score preolad on wall stakechassis.drive_distance(-26,chassis.get_absolute_heading(),12,12,1.5, skills_drive_settle_time, 1200);
   ArmMotor.setVelocity(80,percent);
   arm_down();
@@ -695,7 +697,7 @@ void wall_stake_auton_left(){  //slot 8
   //turn to pick up top ring in front of wall stake
   bouncing_intake_up();
   //wait(0.2,seconds);
-  drive_short_distance(16.5); 
+  drive_short_distance(15); 
   bouncing_intake_down();
   fast_turn(57);
   intake_stop();
@@ -721,25 +723,28 @@ void wall_stake_auton_left(){  //slot 8
   //grab next ring and score
   drive_short_distance(4);
   //Insert deisred auton end after this c
-  left_default_ladder_wall_stake_auton_end();
+  red_left_7pt_wall_stake_auton_end();
 
 }
 void red_left_7pt_wall_stake_auton_end(){
   isHookOut = false;
   vex::task hookOutOnWrongRingTask = task(hook_out_on_blue_ring);
-  fast_turn(262);
+  fast_turn(261);
   drive_short_distance(6.5);
   bouncing_intake_up();
   intake_ring_out();
-  chassis.drive_distance(8, chassis.get_absolute_heading(), 5, 12);
+  chassis.drive_distance(8, chassis.get_absolute_heading(), 6, 12);
   bouncing_intake_down();
   intake_ring_in_skills();
   chain_ring_up_skills();
-  wait(0.25,seconds);
+  wait(0.2,seconds);
   chassis.drive_distance(-30, chassis.get_absolute_heading(), 12, 12);
   fast_turn(136);
   hookOutOnWrongRingTask.stop();
-  chassis.drive_distance(-39, chassis.get_absolute_heading(), 12, 12);
+  chassis.drive_distance(-30, chassis.get_absolute_heading(), 12, 12);
+  chain_stop();
+  chassis.drive_distance(-12, chassis.get_absolute_heading(), 12, 12);
+  chassis.drive_stop(coast);
 }
 
 void left_pos_corner_wall_stake_auton_end(){
@@ -785,7 +790,7 @@ void blue_right_7pt_wall_stake_auton_end(){
   chassis.drive_distance(-30, chassis.get_absolute_heading(), 12, 12);
   fast_turn(221);
   hookOutOnWrongRingTask.stop();
-  chassis.drive_distance(-39, chassis.get_absolute_heading(), 12, 12);
+  chassis.drive_distance(-40, chassis.get_absolute_heading(), 12, 12); 
 }
 
 void wall_stake_auton_right(){ //slot 7
@@ -798,9 +803,10 @@ void wall_stake_auton_right(){ //slot 7
   drive_short_distance(-10);
   fast_turn(40);
   //turn to pick up top ring in front of wall stake
+  intake_ring_out();
   bouncing_intake_up();
   //intake_ring_in();
-  drive_short_distance(16); 
+  drive_short_distance(17.5); 
   //ring is picked up
   bouncing_intake_down();
   fast_turn(300);
@@ -827,7 +833,7 @@ void wall_stake_auton_right(){ //slot 7
   //grab next ring and score
   drive_short_distance(4);
   //Insert desired end below this comment
-  right_default_ladder_wall_stake_auton_end();
+  blue_right_7pt_wall_stake_auton_end();
 
 }
 
@@ -910,7 +916,7 @@ void manual_skills_corner_1_task(){
   //realeased  1st stake into corner with 5 rings
   drive_short_distance(2);
   fast_turn(45);
-  drive_short_distance(11); //13.6 inch at dublin
+  drive_short_distance(9.5); //13.6 inch at dublin
   fast_turn(-90);
   chassis.turn_to_angle(-90,12,1,220, skills_turn_timeout);
 }
@@ -921,7 +927,7 @@ void skills_corner_2() {
   hook_out();
   intake_ring_in_skills();
   //chain_ring_up();
-  chassis.drive_distance(-55, chassis.get_absolute_heading(), 6, 12);
+  chassis.drive_distance(-56, chassis.get_absolute_heading(), 6, 12);
   chassis.drive_distance(-10, chassis.get_absolute_heading(), 4, 12);
   chassis.drive_distance(-8, chassis.get_absolute_heading(), 4, 12);
   intake_ring_out();
