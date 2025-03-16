@@ -340,8 +340,9 @@ chain_ring_up();
 drive_short_distance(2);
 wait(1.7,seconds);
 fast_turn(315);
+intake_stop();
 //insert auton end below this comment
-goal_rush_ladder_end_red();
+goal_rush_positive_corner_end_red();
 }
 
 void goal_rush_positive_corner_end_red(){
@@ -377,6 +378,12 @@ intake_ring_in();
 drive_short_distance(10.3);
 //pick up bottom ring from stack
 fast_turn(55);
+//drop off middle goal
+drive_short_distance(-5);
+intake_stop();
+hook_out();
+wait(0.1,seconds);
+drive_short_distance(5);
 bouncing_intake_up();
 intake_ring_out();
 drive_short_distance(9.5);
@@ -386,13 +393,9 @@ wait(0.1,seconds);
 bouncing_intake_down();
 intake_ring_in();
 wait(0.25,seconds);
-drive_short_distance(3);
-//Drive back to let go of mogo
-drive_short_distance(-20.5);
-intake_stop();
-hook_out();
-wait(0.1,seconds);
-drive_short_distance(14);
+drive_short_distance(1.5);
+//Drive back to grab mogo
+drive_short_distance(-5.5);
 //pick up mogo 2
 fast_turn(90);
 drive_short_distance(-15.3);
@@ -406,8 +409,9 @@ intake_ring_in();
 chain_ring_up();
 wait(1.7,seconds);
 fast_turn(45);
+intake_stop();
 //insert auton end below this comment
-goal_rush_ladder_end_blue();
+goal_rush_positive_corner_end_blue();
 }
 
 void one_stake_red(){
@@ -697,7 +701,7 @@ void wall_stake_auton_left(){  //slot 8
   //turn to pick up top ring in front of wall stake
   bouncing_intake_up();
   //wait(0.2,seconds);
-  drive_short_distance(15); 
+  drive_short_distance(16); 
   bouncing_intake_down();
   fast_turn(57);
   intake_stop();
@@ -723,7 +727,7 @@ void wall_stake_auton_left(){  //slot 8
   //grab next ring and score
   drive_short_distance(4);
   //Insert deisred auton end after this c
-  red_left_7pt_wall_stake_auton_end();
+  left_default_ladder_wall_stake_auton_end();
 
 }
 void red_left_7pt_wall_stake_auton_end(){
@@ -758,6 +762,7 @@ void left_default_ladder_wall_stake_auton_end(){
   wait(1.8,seconds);
   drive_short_distance(-18);
   fast_turn(132);
+  chain_stop();
   drive_short_distance(-15.5);
 }
 
@@ -765,6 +770,7 @@ void right_default_ladder_wall_stake_auton_end(){
   drive_short_distance(-20);
   wait(1.5,seconds);
   fast_turn(-135);
+  chain_stop();
   drive_short_distance(-15);
 }
 
@@ -778,7 +784,7 @@ void right_pos_corner_wall_stake_auton_end(){
 void blue_right_7pt_wall_stake_auton_end(){
   isHookOut = false;
   vex::task hookOutOnWrongRingTask = task(hook_out_on_red_ring);
-  fast_turn(95);
+  fast_turn(99);
   drive_short_distance(6.5);
   bouncing_intake_up();
   intake_ring_out();
@@ -786,11 +792,12 @@ void blue_right_7pt_wall_stake_auton_end(){
   bouncing_intake_down();
   intake_ring_in_skills();
   chain_ring_up_skills();
-  wait(0.3,seconds);
+  wait(0.35,seconds);
   chassis.drive_distance(-30, chassis.get_absolute_heading(), 12, 12);
-  fast_turn(221);
+  fast_turn(226);
   hookOutOnWrongRingTask.stop();
-  chassis.drive_distance(-30, chassis.get_absolute_heading(), 12, 12);
+  wait(2,seconds);
+  //chassis.drive_distance(-30, chassis.get_absolute_heading(), 12, 12);
   chain_stop();
   chassis.drive_distance(-11, chassis.get_absolute_heading(), 12, 12); 
 }
@@ -798,7 +805,7 @@ void blue_right_7pt_wall_stake_auton_end(){
 void wall_stake_auton_right(){ //slot 7
   ArmMotor.setVelocity(100,percent);
   arm_up();
-  wait(1.3,seconds);
+  wait(1.4,seconds);
   ArmMotor.setVelocity(50,percent);
   //wait to score preolad on wall stake
   arm_down();
@@ -808,7 +815,7 @@ void wall_stake_auton_right(){ //slot 7
   intake_ring_out();
   bouncing_intake_up();
   //intake_ring_in();
-  drive_short_distance(17.5); 
+  drive_short_distance(16); 
   //ring is picked up
   bouncing_intake_down();
   fast_turn(306);
