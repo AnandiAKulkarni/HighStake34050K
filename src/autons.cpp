@@ -10,6 +10,9 @@ aivision::colordesc AIVision__BLUE(3, 53, 190, 229, 30, 0.2);
 aivision::codedesc AIVision__RED_BLUE(1, AIVision__RED, AIVision__BLUE);
 vex::aivision AIVision(PORT5, AIVision__RED, AIVision__BLUE, AIVision__RED_BLUE, aivision::ALL_AIOBJS);
 bool blueRingDetected = false;
+int noBlueRingTimes = 0;
+int blueRingTimes = 0;
+int ringCertaintyLevel = 0;
 bool isHookOut = false;
 bool isSweeperDown = false;
 bool isHangUp = false;
@@ -40,14 +43,15 @@ int look_for_blue_rings() {
     if (AISensor.objectCount > 0) {
       blueRingDetected = true;
       intake_ring_in();
+      chain_ring_up();
     }
     else
     {
       blueRingDetected = false;
       intake_stop();
+      chain_stop();
     }
-    
-    wait(5, msec);
+    wait(7, msec);
   }
     return(0);
 }
@@ -375,14 +379,39 @@ intake_stop();
 goal_rush_positive_corner_end_red();
 }
 
+void turnRight(){
+  LeftBack.spin(reverse);
+  LeftMiddle.spin(reverse);
+  LeftFront.spin(reverse);
+  RightBack.spin(forward);
+  RightMiddle.spin(forward);
+  RightFront.spin(forward);
+}
+
 void AITest(){
   vex::task detectBlueRings = task(look_for_blue_rings);
   while (true) {
     if(blueRingDetected == false){
-      chassis.drive_with_voltage(0,3);
+      noBlueRingTimes += 1;
+      turnRight();
     }
     if(blueRingDetected == true){
-      chassis.drive_with_voltage(3,3);
+      blueRingTimes += 1;
+      ringCertaintyLevel += 1;
+      if (ringCertaintyLevel > 50){
+        chassis.drive_distance(5);
+        ringCertaintyLevel = 0;
+      }
+      
+      //chassis.drive_with_voltage(3,3);
+    }
+    if(blueRingTimes > 1000){
+      chassis.drive_distance(-40);
+      blueRingTimes = 0;
+    }
+    if(noBlueRingTimes > 1000){
+      chassis.drive_distance(-40);
+      noBlueRingTimes = 0;
     }
     wait(5, msec);
   }

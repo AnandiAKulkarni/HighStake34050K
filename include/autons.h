@@ -83,3 +83,4 @@ void right_default_ladder_wall_stake_auton_end();
 void red_left_7pt_wall_stake_auton_end();
 void blue_right_7pt_wall_stake_auton_end();
 void AITest();
+void turnRight();
