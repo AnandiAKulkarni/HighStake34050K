@@ -3,6 +3,13 @@
 extern const float skills_turn_settle_time = 150;
 extern const float skills_turn_timeout = 2500;
 extern const float skills_drive_settle_time = 150;
+// AI Vision Color Descriptions
+aivision::colordesc AIVision__RED(1, 242, 90, 107, 10, 0.2);
+aivision::colordesc AIVision__BLUE(3, 53, 190, 229, 30, 0.2);
+// AI Vision Code Descriptions
+aivision::codedesc AIVision__RED_BLUE(1, AIVision__RED, AIVision__BLUE);
+vex::aivision AIVision(PORT5, AIVision__RED, AIVision__BLUE, AIVision__RED_BLUE, aivision::ALL_AIOBJS);
+bool blueRingDetected = false;
 bool isHookOut = false;
 bool isSweeperDown = false;
 bool isHangUp = false;
@@ -20,6 +27,29 @@ void arm_to_rest(){
       break;
    }   
   }
+}
+
+int look_for_blue_rings() {
+  while (true) {
+    // Get a snapshot of all Blue Color objects.
+    AISensor.takeSnapshot(AIVision__BLUE);
+    Brain.Screen.clearScreen();
+    Brain.Screen.setCursor(1, 1);
+    Brain.Screen.print(AISensor.objectCount);
+    // Check to make sure an object was detected in the snapshot before starting intake.
+    if (AISensor.objectCount > 0) {
+      blueRingDetected = true;
+      intake_ring_in();
+    }
+    else
+    {
+      blueRingDetected = false;
+      intake_stop();
+    }
+    
+    wait(5, msec);
+  }
+    return(0);
 }
 
 int hook_out_on_blue_ring() {
@@ -247,7 +277,7 @@ chassis.drive_stop(hold);
  */
 
 void default_constants(){
-  // Each constant set is in the form of (maxVoltage, kP, kI, kD, startI).
+  // Each constant set is in the form of (maxVoltage, kP, kI, kD, startI).  
   chassis.set_drive_constants(10, 1.5, 2, 10, 0); //  chassis.set_drive_constants(10, 1.5, 0, 10, 0);
   // 0.06 KI - works on stright but not on slanted field
   // 2 KI - works better - 0.5 deviationc inside on down slope 
@@ -345,8 +375,21 @@ intake_stop();
 goal_rush_positive_corner_end_red();
 }
 
+void AITest(){
+  vex::task detectBlueRings = task(look_for_blue_rings);
+  while (true) {
+    if(blueRingDetected == false){
+      chassis.drive_with_voltage(0,3);
+    }
+    if(blueRingDetected == true){
+      chassis.drive_with_voltage(3,3);
+    }
+    wait(5, msec);
+  }
+}
+
 void goal_rush_positive_corner_end_red(){
-  chassis.drive_distance(30, chassis.get_absolute_heading(), 12, 12);
+  chassis.drive_distance(20, chassis.get_absolute_heading(), 12, 12);
 }
 
 void goal_rush_positive_corner_end_blue(){
@@ -727,7 +770,7 @@ void wall_stake_auton_left(){  //slot 8
   //grab next ring and score
   drive_short_distance(4);
   //Insert deisred auton end after this c
-  left_default_ladder_wall_stake_auton_end();
+  left_pos_corner_wall_stake_auton_end();
 
 }
 void red_left_7pt_wall_stake_auton_end(){
@@ -755,6 +798,7 @@ void left_pos_corner_wall_stake_auton_end(){
   wait(1.8,seconds);
   drive_short_distance(-18);
   fast_turn(132);
+  intake_stop();
   drive_short_distance(32);
 }
 
@@ -778,7 +822,7 @@ void right_pos_corner_wall_stake_auton_end(){
   drive_short_distance(-20);
   wait(1.5,seconds);
   fast_turn(-130);
-  drive_short_distance(32);
+  drive_short_distance(20);
 }
 
 void blue_right_7pt_wall_stake_auton_end(){
@@ -842,7 +886,7 @@ void wall_stake_auton_right(){ //slot 7
   //grab next ring and score
   drive_short_distance(4);
   //Insert desired end below this comment
-  blue_right_7pt_wall_stake_auton_end();
+  right_pos_corner_wall_stake_auton_end();
 
 }
 

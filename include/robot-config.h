@@ -20,4 +20,5 @@ extern digital_out BouncingIntakePiston;
 extern digital_out SweeperPiston;
 extern rotation RotationSensor;
 extern optical ColorSensor;
+extern aivision AISensor;
 void  vexcodeInit( void );

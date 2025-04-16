@@ -179,8 +179,8 @@ void pre_auton() {
  */
 
 void autonomous(void) {
+  AITest();
   auto_started = true;
-  wall_stake_auton_right();
 }
 
 /** Outake methods */
