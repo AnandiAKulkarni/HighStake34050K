@@ -48,6 +48,7 @@ int look_for_blue_rings() {
     else
     {
       blueRingDetected = false;
+      wait(2,seconds);
       intake_stop();
       chain_stop();
     }
