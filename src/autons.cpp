@@ -51,7 +51,7 @@ int look_for_blue_rings() {
       intake_stop();
       chain_stop();
     }
-    wait(7, msec);
+    wait(5, msec);
   }
     return(0);
 }
@@ -380,12 +380,12 @@ goal_rush_positive_corner_end_red();
 }
 
 void turnRight(){
-  LeftBack.spin(reverse);
-  LeftMiddle.spin(reverse);
-  LeftFront.spin(reverse);
-  RightBack.spin(forward);
-  RightMiddle.spin(forward);
-  RightFront.spin(forward);
+  LeftBack.spin(reverse,3,volt);
+  LeftMiddle.spin(reverse,3,volt);
+  LeftFront.spin(reverse,3,volt);
+  RightBack.spin(forward,3,volt);
+  RightMiddle.spin(forward,3,volt);
+  RightFront.spin(forward,3,volt);
 }
 
 void AITest(){
@@ -394,6 +394,7 @@ void AITest(){
     if(blueRingDetected == false){
       noBlueRingTimes += 1;
       turnRight();
+      ringCertaintyLevel = 0;
     }
     if(blueRingDetected == true){
       blueRingTimes += 1;
