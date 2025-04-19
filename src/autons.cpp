@@ -79,7 +79,7 @@ int hook_out_on_yellow() {
   {
     ColorSensor.setLightPower(100, percent);
     color DetectedColor = ColorSensor.color();
-    if (DetectedColor == color::yellow || DetectedColor == color::green) {
+    if ((DetectedColor.hue() < 120) && (DetectedColor.hue() > 40)) {
       hook_out();
       break;
     }
