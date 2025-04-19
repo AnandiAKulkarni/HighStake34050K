@@ -179,7 +179,7 @@ void pre_auton() {
  */
 
 void autonomous(void) {
-  AITest();
+  hook_out_on_yellow();
   auto_started = true;
 }
 

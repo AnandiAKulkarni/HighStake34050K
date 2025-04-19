@@ -57,12 +57,29 @@ int look_for_blue_rings() {
     return(0);
 }
 
-int hook_out_on_blue_ring() {
+bool has_mogo() {
+    ColorSensor.setLightPower(100, percent);
+    for(int i = 0;i<5;i++ ) {
+      wait(15, msec);
+      color DetectedColor = ColorSensor.color();
+      if ((DetectedColor == color::green) || (DetectedColor == color::yellow)) {
+        Controller.Screen.clearScreen();
+        Controller.Screen.print("detect green" );
+        return(true);
+      }
+      else {
+        Controller.Screen.print("no green %d", DetectedColor.hue());
+        break;
+      }
+    } 
+  return(false);
+}
+int hook_out_on_yellow() {
   while (true)
   {
     ColorSensor.setLightPower(100, percent);
     color DetectedColor = ColorSensor.color();
-    if (DetectedColor == color::blue) {
+    if (DetectedColor == color::yellow || DetectedColor == color::green) {
       hook_out();
       break;
     }
@@ -70,7 +87,6 @@ int hook_out_on_blue_ring() {
   }
     return(0);
 }
-
 int hook_out_on_red_ring() {
   while (true)
   {
@@ -491,7 +507,7 @@ goal_rush_positive_corner_end_blue();
 void one_stake_red(){
 //four_point_auton_left without the touch
 isHookOut = false;
-vex::task hookOutOnWrongRingTask = task(hook_out_on_blue_ring);
+vex::task hookOutOnWrongRingTask = task(hook_out_on_yellow);
 preload_mogo_left_side();
 wait(0.2,seconds);
 drive_short_distance(-2);
@@ -806,7 +822,7 @@ void wall_stake_auton_left(){  //slot 8
 }
 void red_left_7pt_wall_stake_auton_end(){
   isHookOut = false;
-  vex::task hookOutOnWrongRingTask = task(hook_out_on_blue_ring);
+  vex::task hookOutOnWrongRingTask = task(hook_out_on_yellow);
   fast_turn(263);
   drive_short_distance(7.2);
   bouncing_intake_up();
