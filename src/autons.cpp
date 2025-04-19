@@ -59,7 +59,7 @@ int look_for_blue_rings() {
 
 bool has_mogo() {
     ColorSensor.setLightPower(100, percent);
-    for(int i = 0;i<5;i++ ) {
+    for(int i = 0;i<100;i++ ) {
       wait(15, msec);
       color DetectedColor = ColorSensor.color();
       if ((DetectedColor == color::green) || (DetectedColor == color::yellow)) {
@@ -83,9 +83,11 @@ int hook_out_on_yellow() {
       hook_out();
       break;
     }
+    //Controller.Screen.print(" %d",i);
+    //i=i+1;
     task::sleep(20);
   }
-    return(0);
+    return 0;
 }
 int hook_out_on_red_ring() {
   while (true)
