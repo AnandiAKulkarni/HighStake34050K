@@ -75,20 +75,29 @@ bool has_mogo() {
   return(false);
 }
 int hook_out_on_yellow() {
-  while (true)
+  int returnValue = 0;
+  for (int i = 0;i<=5;i++)
   {
     ColorSensor.setLightPower(100, percent);
     color DetectedColor = ColorSensor.color();
     if ((DetectedColor.hue() < 120) && (DetectedColor.hue() > 40)) {
-      hook_out();
+      //hook_out();
+      returnValue = 1;
       break;
     }
     //Controller.Screen.print(" %d",i);
     //i=i+1;
     task::sleep(20);
   }
-    return 0;
+  if (returnValue == 1){
+    Controller.Screen.print("true");
+  }
+  else {
+    
+  }
+  return returnValue;
 }
+
 int hook_out_on_red_ring() {
   while (true)
   {
